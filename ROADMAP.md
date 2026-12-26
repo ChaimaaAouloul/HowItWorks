@@ -15,7 +15,7 @@
 | Technology | How does a microphone convert sound to voltage? |
 | Human body | Why do valves open and close during a heartbeat? |
 | Nature | What makes the seasons change? |
-| Space | Where does the Moon’s shadow fall during an eclipse? |
+| Space | How does the Sun make light? |
 | Physics | What changes the period of a pendulum? |
 | Infrastructure | Where do the forces in a suspension bridge go? |
 | Everyday objects | How does a zipper slider bring two rows of teeth together? |
