@@ -7,3 +7,7 @@ Initialized the React, TypeScript and Vite project on main. No pre-commit hooks 
 ## 2026-12-26T09:54:52Z
 
 TypeScript and the Vite production build passed for five initial lessons, the shared player, filters, bookmarks and quizzes. Browser checks and diagram annotations are next.
+
+## 2026-12-26T09:56:54Z
+
+GitHub now reports Pages is enabled with the workflow source. After fixing Playwright context options and selector races, all 12 mobile and desktop cases passed locally. Next check the deployment and add labeled diagrams.
