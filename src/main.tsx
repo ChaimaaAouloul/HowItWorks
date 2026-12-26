@@ -151,12 +151,11 @@ function Cards({
 function Player({ item, complete }: { item: Lesson; complete: () => void }) {
   const [label, min, max, defaultValue, unit] = item.parameter;
   const params = new URLSearchParams(location.hash.split("?")[1]);
-  const [value, setValue] = useState(
-    Math.max(
-      min,
-      Math.min(max, Math.round(Number(params.get("p")) || defaultValue)),
-    ),
-  );
+  const [value, setValue] = useState(() => {
+    const raw = params.get("p");
+    if (!raw?.trim() || !Number.isFinite(Number(raw))) return defaultValue;
+    return Math.max(min, Math.min(max, Math.round(Number(raw))));
+  });
   const [answer, choose] = useState("");
   const [notice, notify] = useState("");
   const canvas = useRef<HTMLDivElement>(null);

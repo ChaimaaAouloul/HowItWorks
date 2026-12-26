@@ -1,3 +1,4 @@
+import { topics } from "./topics";
 import { anchors } from "./labels";
 import type { Lesson } from "./lessons";
 const ink = "#1c1b21",
@@ -308,7 +309,11 @@ export function Art({
   p?: number;
   active?: number;
 }) {
-  const point = active === undefined ? null : anchors(lesson.id, t, p)[active];
+  const topic = topics.find((topic) => topic.id === lesson.id);
+  const point =
+    active === undefined
+      ? null
+      : (topic?.points(t, p) ?? anchors(lesson.id, t, p))[active];
   const left = point && point[0] > 210;
   const x = left ? 77 : 343;
   const y = point && point[1] < 130 ? 239 : 39;
@@ -323,7 +328,7 @@ export function Art({
       strokeWidth="3"
       fill="none"
     >
-      {scene(lesson.id, t, p)}
+      {topic ? topic.draw(t, p) : scene(lesson.id, t, p)}
       {point && active !== undefined && (
         <g strokeWidth="2">
           <path

@@ -1,3 +1,4 @@
+import { topics } from "./topics";
 export type Lesson = {
   id: string;
   title: string;
@@ -45,7 +46,8 @@ export const lessons: Lesson[] = [
       "Three",
       "One and a half",
     ],
-    source: "https://www.britannica.com/technology/gear",
+    source:
+      "https://khkgears.net/new/gear_knowledge/gear_technical_reference/calculation_gear_dimensions.html",
     parameter: ["Input speed", 2, 20, 5, "rpm"],
   },
   {
@@ -118,7 +120,7 @@ export const lessons: Lesson[] = [
       "Up",
       "It stays still",
     ],
-    source: "https://www.nhlbi.nih.gov/health/lungs/breathing",
+    source: "https://www.nhlbi.nih.gov/health/lungs/respiratory-system",
     parameter: ["Breath depth", 20, 100, 85, "%"],
   },
   {
@@ -194,4 +196,5 @@ export const lessons: Lesson[] = [
       "https://www.usgs.gov/special-topics/water-science-school/science/water-cycle",
     parameter: ["Drops shown", 4, 40, 24, "drops"],
   },
+  ...topics,
 ];

@@ -88,3 +88,8 @@ test("export real image files and copy parameterized quiz links", async ({
     await download.saveAs(info.outputPath(file));
   }
 });
+test("share a stopped turbine at zero flow", async ({ page }) => {
+  await page.goto("./#dam?p=0");
+  await expect(page.locator(".parameter input")).toHaveValue("0");
+  await expect(page.locator(".stage text").first()).toHaveText("0 kW");
+});
