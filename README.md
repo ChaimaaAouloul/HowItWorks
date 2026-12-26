@@ -29,6 +29,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Field | Investigation |
 | --- | --- |
 | Machines | [Gears](https://chaimaaaouloul.github.io/HowItWorks/#gears) · Compare rotation rates |
+| Machines | [Car engines](https://chaimaaaouloul.github.io/HowItWorks/#engine) · Trace all four strokes |
 | Transportation | [Rockets](https://chaimaaaouloul.github.io/HowItWorks/#rocket?p=90) · Find the liftoff threshold |
 | Human body | [Lungs](https://chaimaaaouloul.github.io/HowItWorks/#lungs) · Follow the diaphragm |
 | Space | [Orbits](https://chaimaaaouloul.github.io/HowItWorks/#orbit) · Change a satellite’s orbital radius |
@@ -80,7 +81,7 @@ For a fork, set **Settings → Pages → Source → GitHub Actions**, adjust the
 ## Add a lesson
 
 1. Start with [the wave lesson](src/topics/waves.tsx). Pick one question, a parameter with units and a credible reference.
-2. Write three short steps. Return the corresponding label positions in the 420 × 280 coordinate system. Draw the same state for the same time and parameter.
+2. Write a short sequence of steps. Return the corresponding label positions in the 420 × 280 coordinate system. Draw the same state for the same time and parameter.
 3. Explain assumptions under **Go deeper**. Put the correct answer first in the quiz data. The player changes its display position.
 4. Register the lesson in [the catalog](src/topics/index.ts). Build and run the suite. Inspect the first, middle and final frames at both slider extremes.
 

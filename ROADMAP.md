@@ -10,7 +10,7 @@
 
 | Area | Question to model |
 | --- | --- |
-| Machines | How do a piston and crankshaft exchange motion? |
+| Machines | What reverses current in a brushed motor? |
 | Transportation | How does a bicycle change the distance traveled per pedal turn? |
 | Technology | How does a camera lens focus an image? |
 | Human body | Why do valves open and close during a heartbeat? |

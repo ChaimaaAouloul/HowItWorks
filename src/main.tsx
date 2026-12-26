@@ -167,7 +167,7 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
   }, [notice]);
   const canvas = useRef<HTMLDivElement>(null);
   const { playing, play, time, seek, speed, setSpeed } = useClock();
-  const active = Math.floor(time * 3);
+  const active = Math.floor(time * item.steps.length);
   const [question, correct, ...wrong] = item.quiz;
   const options = [...wrong];
   options.splice(item.title.length % 3, 0, correct);
@@ -307,7 +307,7 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
               aria-pressed={active === i}
               onClick={() => {
                 play(false);
-                seek((i + 0.5) / 3);
+                seek((i + 0.5) / item.steps.length);
               }}
             >
               <b>
