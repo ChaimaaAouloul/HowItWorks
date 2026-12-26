@@ -1,0 +1,530 @@
+import { useState, useEffect, useRef } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  Bookmark,
+  ChartNoAxesColumn,
+  Compass,
+  Shuffle,
+  Sun,
+  Moon,
+  ArrowRight,
+  ArrowLeft,
+  Play,
+  Pause,
+  RotateCcw,
+  Search,
+  Share2,
+  Download,
+  Lightbulb,
+  Check,
+  ExternalLink,
+  X,
+  Sparkles,
+  ChevronRight,
+} from "lucide-react";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/space-grotesk";
+import "./style.css";
+import { lessons, type Lesson } from "./lessons";
+import { Art } from "./Art";
+
+function useStored<T>(key: string, initial: T) {
+  const [value, set] = useState<T>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(key) ?? "null") ?? initial;
+    } catch {
+      return initial;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      /* Private browsing can block storage. */
+    }
+  }, [key, value]);
+  return [value, set] as const;
+}
+
+function useClock(initial = 0) {
+  const [playing, play] = useState(
+    !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [time, seek] = useState(initial);
+  const [speed, setSpeed] = useState(1);
+  useEffect(() => {
+    if (!playing) return;
+    let last = performance.now();
+    let frame: number;
+    function tick(now: number) {
+      const dt = (Math.max(0, Math.min(100, now - last)) * speed) / 12000;
+      last = now;
+      seek((prev) => (prev + dt) % 1);
+      frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, speed]);
+  return { playing, play, time, seek, speed, setSpeed };
+}
+function Feature() {
+  const { playing, play, time } = useClock(0.18);
+  return (
+    <section className="feature">
+      <div className="intro">
+        <strong>
+          <Sparkles size={16} fill="currentColor" /> Featured explanation
+        </strong>
+        <h1>
+          How do gears <br />
+          work?
+        </h1>
+        <p>{lessons[0].summary}</p>
+        <a className="primary" href="#gears">
+          Explore gears <ArrowRight size={19} />
+        </a>
+      </div>
+      <div className="heroArt">
+        <Art lesson={lessons[0]} t={time} />
+      </div>
+      <button
+        className="toggle"
+        aria-label={playing ? "Pause preview" : "Play preview"}
+        onClick={() => play(!playing)}
+      >
+        {playing ? <Pause /> : <Play />}
+      </button>
+    </section>
+  );
+}
+function Save({ saved, toggle }: { saved: boolean; toggle: () => void }) {
+  return (
+    <button
+      className="save"
+      aria-label={saved ? "Remove bookmark" : "Bookmark"}
+      aria-pressed={saved}
+      onClick={toggle}
+    >
+      <Bookmark fill={saved ? "currentColor" : "none"} />
+    </button>
+  );
+}
+function Cards({
+  items,
+  saved,
+  done,
+  toggle,
+}: {
+  items: Lesson[];
+  saved: string[];
+  done: string[];
+  toggle: (id: string) => void;
+}) {
+  return (
+    <div className="cards">
+      {items.map((item) => (
+        <article key={item.id}>
+          <a href={"#" + item.id}>
+            <div className="art" style={{ backgroundColor: item.color }}>
+              <Art lesson={item} />
+            </div>
+            <div className="info">
+              <small>
+                {item.category}
+                {done.includes(item.id) && " · Completed"}
+              </small>
+              <h3>
+                {item.title}
+                <ArrowRight />
+              </h3>
+            </div>
+          </a>
+          <Save
+            saved={saved.includes(item.id)}
+            toggle={() => toggle(item.id)}
+          />
+        </article>
+      ))}
+    </div>
+  );
+}
+function Player({ item, complete }: { item: Lesson; complete: () => void }) {
+  const [label, min, max, defaultValue, unit] = item.parameter;
+  const params = new URLSearchParams(location.hash.split("?")[1]);
+  const [value, setValue] = useState(
+    Math.max(
+      min,
+      Math.min(max, Math.round(Number(params.get("p")) || defaultValue)),
+    ),
+  );
+  const [answer, choose] = useState("");
+  const [notice, notify] = useState("");
+  const canvas = useRef<HTMLDivElement>(null);
+  const { playing, play, time, seek, speed, setSpeed } = useClock();
+  const active = Math.floor(time * 3);
+  const [question, correct, ...wrong] = item.quiz;
+  const options = [...wrong];
+  options.splice(item.title.length % 3, 0, correct);
+  useEffect(() => {
+    if (params.has("quiz")) document.getElementById("quiz")?.scrollIntoView();
+  }, []);
+  async function share(quiz = false) {
+    const url =
+      location.href.split("?")[0] + "?p=" + value + (quiz ? "&quiz=1" : "");
+    try {
+      await navigator.clipboard.writeText(url);
+      notify("Link copied");
+    } catch {
+      window.prompt("Copy link", url);
+    }
+  }
+  function download() {
+    const svg = canvas
+      .current!.querySelector("svg")!
+      .cloneNode(true) as SVGElement;
+    svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    svg.setAttribute("width", "1260");
+    svg.setAttribute("height", "840");
+    svg.style.backgroundColor = item.color;
+    const link = document.createElement("a");
+    link.href =
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.outerHTML);
+    link.download = item.id + ".svg";
+    link.click();
+  }
+  return (
+    <>
+      <div className="heading">
+        <h1>{item.title}</h1>
+        <button onClick={() => share()}>
+          <Share2 /> Share
+        </button>
+      </div>
+      <p>{item.summary}</p>
+      <div className="player">
+        <div className="panel">
+          <div
+            className="stage"
+            ref={canvas}
+            style={{ backgroundColor: item.color }}
+          >
+            <Art lesson={item} t={time} p={value} />
+          </div>
+          <div className="controls">
+            <button
+              aria-label={playing ? "Pause" : "Play"}
+              onClick={() => play(!playing)}
+            >
+              {playing ? <Pause /> : <Play />}
+            </button>
+            <button
+              aria-label="Replay"
+              onClick={() => {
+                seek(0);
+                play(true);
+              }}
+            >
+              <RotateCcw />
+            </button>
+            <input
+              type="range"
+              aria-label="Timeline"
+              min="0"
+              max="0.999"
+              step=".001"
+              value={time}
+              onChange={(e) => {
+                play(false);
+                seek(+e.target.value);
+              }}
+            />
+            <select
+              aria-label="Speed"
+              value={speed}
+              onChange={(e) => setSpeed(+e.target.value)}
+            >
+              {[0.25, 0.5, 1, 1.5, 2].map((n) => (
+                <option value={n} key={n}>
+                  {n}×
+                </option>
+              ))}
+            </select>
+          </div>
+          <label className="parameter">
+            {label} · {value} {unit}
+            <input
+              type="range"
+              min={min}
+              max={max}
+              value={value}
+              onChange={(e) => setValue(+e.target.value)}
+            />
+          </label>
+        </div>
+        <div className="steps">
+          <h2>Step by step</h2>
+          {item.steps.map(([title, text, part], i) => (
+            <button
+              key={title}
+              aria-pressed={active === i}
+              onClick={() => {
+                play(false);
+                seek((i + 0.5) / 3);
+              }}
+            >
+              <b>
+                {i + 1}. {title}
+              </b>
+              <span>{text}</span>
+              <small>{part}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="actions">
+        <button onClick={download}>
+          <Download /> Diagram
+        </button>
+        <span role="status">{notice}</span>
+      </div>
+      <div className="learn">
+        <div>
+          <h2>
+            <Lightbulb /> Did you know?
+          </h2>
+          <p>{item.fact}</p>
+          <details>
+            <summary>Go deeper</summary>
+            <p>{item.detail}</p>
+          </details>
+          <a
+            className="source"
+            href={item.source}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Source · {new URL(item.source).hostname} <ExternalLink />
+          </a>
+        </div>
+        <div id="quiz">
+          <div className="heading">
+            <h2>Quick quiz</h2>
+            <button aria-label="Share quiz" onClick={() => share(true)}>
+              <Share2 />
+            </button>
+          </div>
+          <p>{question}</p>
+          {options.map((option) => (
+            <button
+              key={option}
+              aria-pressed={answer === option}
+              onClick={() => {
+                choose(option);
+                if (option === correct) complete();
+              }}
+            >
+              {option}
+              {answer === option && (answer === correct ? <Check /> : <X />)}
+            </button>
+          ))}
+          <b role="status">
+            {answer &&
+              (answer === correct
+                ? "Correct! Lesson completed."
+                : "Try again.")}
+          </b>
+        </div>
+      </div>
+    </>
+  );
+}
+function App() {
+  const [hash, go] = useState(location.hash);
+  const [query, search] = useState("");
+  const [category, filter] = useState("All");
+  const [dark, theme] = useStored("dark", false);
+  const [saved, save] = useStored<string[]>("saved", []);
+  const [done, finish] = useStored<string[]>("done", []);
+  const id = hash.slice(1).split("?")[0];
+  const item = lessons.find((l) => l.id === id);
+  const library = id === "saved" || id === "progress";
+  const toggle = (key: string) =>
+    save(
+      saved.includes(key) ? saved.filter((s) => s !== key) : [...saved, key],
+    );
+  useEffect(() => {
+    function change() {
+      go(location.hash);
+      search("");
+      filter("All");
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  }, [dark]);
+  useEffect(() => {
+    document.title = (item?.title ?? "Explore") + " · HowItWorks";
+  }, [item]);
+  const items = lessons.filter(
+    (l) =>
+      (id !== "saved" || saved.includes(l.id)) &&
+      (id !== "progress" || done.includes(l.id)) &&
+      (category === "All" || category === l.category) &&
+      [l.title, l.category, l.summary, l.detail]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
+  const categories = ["All", ...new Set(lessons.map((l) => l.category))];
+  const props = { saved, done, toggle };
+  return (
+    <>
+      <header>
+        <div className="wrap">
+          <a href="#explore" className="logo">
+            <img src={import.meta.env.BASE_URL + "logo.svg"} alt="" />
+            HowItWorks
+          </a>
+          <nav>
+            {[
+              ["explore", "Explore", Compass],
+              ["saved", "Saved", Bookmark],
+              ["progress", "Progress", ChartNoAxesColumn],
+            ].map(([key, title, Icon]) => (
+              <a
+                key={String(key)}
+                aria-current={(id || "explore") === key ? "page" : undefined}
+                href={"#" + String(key)}
+              >
+                <Icon />
+                {String(title)}
+              </a>
+            ))}
+          </nav>
+          <button title="Toggle theme" onClick={() => theme(!dark)}>
+            {dark ? <Sun /> : <Moon />}
+          </button>
+          <button
+            className="random"
+            onClick={() => {
+              const others = lessons.filter((l) => l !== item);
+              location.hash =
+                others[Math.floor(Math.random() * others.length)].id;
+            }}
+          >
+            <Shuffle /> Surprise me
+          </button>
+        </div>
+      </header>
+      <main className="wrap">
+        {item ? (
+          <>
+            <div className="heading">
+              <a href="#explore">
+                <ArrowLeft /> All topics
+              </a>
+              <Save saved={saved.includes(id)} toggle={() => toggle(id)} />
+            </div>
+            <Player
+              key={hash}
+              item={item}
+              complete={() => {
+                if (!done.includes(id)) finish([...done, id]);
+              }}
+            />
+            <h2>Keep exploring</h2>
+            <Cards
+              items={lessons
+                .filter((l) => l !== item)
+                .sort(
+                  (a, b) =>
+                    Number(b.category === item.category) -
+                    Number(a.category === item.category),
+                )
+                .slice(0, 3)}
+              {...props}
+            />
+          </>
+        ) : (
+          <>
+            {!library && <Feature />}
+            <section>
+              <div className="heading catalog">
+                <h2>
+                  {id === "saved"
+                    ? "Saved topics"
+                    : id === "progress"
+                      ? "Your progress"
+                      : "Explore topics"}
+                </h2>
+                <label className="search">
+                  <Search />
+                  <input
+                    type="search"
+                    placeholder="Search topics..."
+                    aria-label="Search topics"
+                    value={query}
+                    onChange={(e) => search(e.target.value)}
+                  />
+                </label>
+              </div>
+              {id === "progress" && (
+                <p>
+                  {done.length} of {lessons.length} quizzes solved{" "}
+                  <progress value={done.length} max={lessons.length} />
+                </p>
+              )}
+              <div className="filters">
+                {categories.map((c) => (
+                  <button
+                    key={c}
+                    aria-pressed={category === c}
+                    onClick={() => filter(c)}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+              {items.length ? (
+                <Cards
+                  {...props}
+                  items={[...items.slice(1), ...items.slice(0, 1)]}
+                />
+              ) : (
+                <div className="empty">
+                  {query || category !== "All" ? (
+                    <button
+                      onClick={() => {
+                        filter("All");
+                        search("");
+                      }}
+                    >
+                      No results · Clear filters
+                    </button>
+                  ) : (
+                    <a href="#explore">
+                      {id === "saved"
+                        ? "Bookmark a topic to save it here"
+                        : "Solve a quiz to track your progress"}
+                      <ChevronRight />
+                    </a>
+                  )}
+                </div>
+              )}
+            </section>
+          </>
+        )}
+      </main>
+      <footer className="wrap">
+        Don’t just read about it. See how it works.
+        <a href="https://github.com/ChaimaaAouloul/HowItWorks">
+          GitHub <ExternalLink />
+        </a>
+      </footer>
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);
