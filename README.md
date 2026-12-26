@@ -1,1 +1,93 @@
+<p align="center"><img src="public/logo.svg" width="82" alt=""></p>
+
 # HowItWorks
+
+**Don't just read about it. See how it works.**
+
+[**Open the live encyclopedia**](https://chaimaaaouloul.github.io/HowItWorks/) · [Surprise a class with a quiz](https://chaimaaaouloul.github.io/HowItWorks/#gears?p=5&quiz=1) · [Build a lesson](#add-a-lesson)
+
+What happens to a turbine when the river stops flowing? Why do astronauts float if gravity still pulls them toward Earth? Change one thing, watch the mechanism respond and check your prediction.
+
+[![Explore HowItWorks with a working pair of gears and illustrated topic cards](docs/home.png)](https://chaimaaaouloul.github.io/HowItWorks/)
+
+## Try an experiment
+
+<table>
+<tr><td width="60%"><img src="docs/gears.gif" alt="Sixteen purple teeth drive eight ivory teeth in the opposite direction"></td><td>
+
+**Count the red dots**
+
+1. Open [Gears](https://chaimaaaouloul.github.io/HowItWorks/#gears?p=5) at five revolutions per minute.
+2. Slow playback to 0.25×.
+3. Count the small gear’s rotations as the large gear completes a turn.
+4. Switch to the 3D model and pull both gears off their shafts.
+
+</td></tr></table>
+
+## Topic gallery
+
+| Field | Investigation |
+| --- | --- |
+| Machines | [Gears](https://chaimaaaouloul.github.io/HowItWorks/#gears) · Compare rotation rates |
+| Transportation | [Rockets](https://chaimaaaouloul.github.io/HowItWorks/#rocket?p=90) · Find the liftoff threshold |
+| Human body | [Lungs](https://chaimaaaouloul.github.io/HowItWorks/#lungs) · Follow the diaphragm |
+| Space | [Orbits](https://chaimaaaouloul.github.io/HowItWorks/#orbit) · Change a satellite’s orbital radius |
+| Nature | [Rain](https://chaimaaaouloul.github.io/HowItWorks/#rain) · Trace water from surface to cloud |
+| Physics | [Traveling waves](https://chaimaaaouloul.github.io/HowItWorks/#waves) · Follow one bead on a rope |
+| Technology | [Speakers](https://chaimaaaouloul.github.io/HowItWorks/#speaker) · Turn up the amplitude |
+| Infrastructure | [Hydroelectric dams](https://chaimaaaouloul.github.io/HowItWorks/#dam?p=0) · Start a turbine from rest |
+| Everyday objects | [Ballpoint pens](https://chaimaaaouloul.github.io/HowItWorks/#pen) · Compare tip diameters |
+| Manufacturing | [Float glass](https://chaimaaaouloul.github.io/HowItWorks/#glass) · Draw a thinner ribbon |
+
+<p align="center"><img width="72%" src="docs/hydropower.png" alt="Hydropower simulation with adjustable flow and calculated electrical power"> <img width="23%" src="docs/mobile.png" alt="Orbital mechanics lesson in a mobile browser"></p>
+
+## Use in a classroom
+
+Select a step to pause at a labeled frame. Drag the timeline or use its arrow keys. Share copies a link with the selected parameter. The quiz share button jumps straight to the question. Bookmarks, solved quizzes and theme preferences stay in the current browser. Reduced motion starts the player paused.
+
+Download the labeled diagram as SVG, the [portrait fact card](docs/gears-fact.png) as PNG or a complete loop as GIF. Exports use the illustrated 2D scene. Everything runs in the browser.
+
+## Quick start
+
+Use Node.js 24 and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Build the site before running the browser suite. Playwright serves the production output under the same project path as GitHub Pages.
+
+```sh
+npx playwright install --with-deps chromium --only-shell
+npm run build
+npm test
+```
+
+## Architecture
+
+| Layer | Implementation |
+| --- | --- |
+| Library | React and TypeScript in [src/main.tsx](src/main.tsx) handle hash links, local state, discovery, quizzes and playback. |
+| Mechanisms | [src/Art.tsx](src/Art.tsx) draws original SVG illustrations from normalized time and one adjustable parameter. [src/topics](src/topics) holds self-contained lesson modules. |
+| 3D | [GearModel.tsx](src/GearModel.tsx) loads Three.js on demand. The 2D player works independently of WebGL. |
+| Export | [src/export.tsx](src/export.tsx) renders frames to Canvas and encodes animated GIFs locally with gifenc. |
+| Verification | [Playwright tests](tests) exercise desktop and mobile layouts. Axe checks selected WCAG A and AA rules across both themes. |
+| Hosting | [GitHub Actions](.github/workflows/pages.yml) builds and tests changes. Successful main builds publish the dist directory to Pages. |
+
+For a fork, set **Settings → Pages → Source → GitHub Actions**, adjust the Vite base in the build script and Playwright configuration to match the repository path, then run the workflow.
+
+## Add a lesson
+
+1. Start with [the wave lesson](src/topics/waves.tsx). Pick one question, a parameter with units and a credible reference.
+2. Write three short steps. Return the corresponding label positions in the 420 × 280 coordinate system. Draw the same state for the same time and parameter.
+3. Explain assumptions under **Go deeper**. Put the correct answer first in the quiz data. The player changes its display position.
+4. Register the lesson in [the catalog](src/topics/index.ts). Build and run the suite. Inspect the first, middle and final frames at both slider extremes.
+
+## Sources and licensing
+
+Each lesson links to its reference. Examples include [NASA’s guide to orbital mechanics](https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/), [NHLBI on the respiratory system](https://www.nhlbi.nih.gov/health/lungs/respiratory-system), [USGS on the water cycle](https://www.usgs.gov/special-topics/water-science-school/science/water-cycle) and [OpenStax on traveling waves](https://openstax.org/books/university-physics-volume-1/pages/16-1-traveling-waves). The models simplify real systems for exploration. Their scale, timing and assumptions are described in the lessons.
+
+Original code and illustrations use the [MIT license](LICENSE). DM Sans and Space Grotesk are served locally through Fontsource under the SIL Open Font License. Interface icons come from [Lucide](https://lucide.dev/license).
+
+[Roadmap](ROADMAP.md) · [Build log](PROGRESS.md) · [Launch drafts](LAUNCH.md)
