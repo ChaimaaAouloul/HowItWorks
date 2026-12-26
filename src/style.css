@@ -491,3 +491,10 @@ input[type="range"] {
     width: 94%;
   }
 }
+.actions {
+  flex-wrap: wrap;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}

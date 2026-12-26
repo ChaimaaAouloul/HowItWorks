@@ -11,3 +11,7 @@ TypeScript and the Vite production build passed for five initial lessons, the sh
 ## 2026-12-26T09:56:54Z
 
 GitHub now reports Pages is enabled with the workflow source. After fixing Playwright context options and selector races, all 12 mobile and desktop cases passed locally. Next check the deployment and add labeled diagrams.
+
+## 2026-12-26T09:58:17Z
+
+Pinned the Actions runner to Ubuntu 24.04 after 26.04 rejected Playwright browser setup. The shared player now labels each step. Added local GIF encoding, portrait fact cards and parameterized quiz links. All 14 local cases passed.

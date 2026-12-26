@@ -18,6 +18,7 @@
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.0",
     "@fontsource-variable/space-grotesk": "^6.0.0",
+    "gifenc": "^1.0.3",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

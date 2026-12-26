@@ -1,3 +1,4 @@
+import { anchors } from "./labels";
 import type { Lesson } from "./lessons";
 const ink = "#1c1b21",
   white = "#fffbed",
@@ -300,11 +301,17 @@ export function Art({
   lesson,
   t = 0.18,
   p = lesson.parameter[3],
+  active,
 }: {
   lesson: Lesson;
   t?: number;
   p?: number;
+  active?: number;
 }) {
+  const point = active === undefined ? null : anchors(lesson.id, t, p)[active];
+  const left = point && point[0] > 210;
+  const x = left ? 77 : 343;
+  const y = point && point[1] < 130 ? 239 : 39;
   return (
     <svg
       viewBox="0 0 420 280"
@@ -317,6 +324,37 @@ export function Art({
       fill="none"
     >
       {scene(lesson.id, t, p)}
+      {point && active !== undefined && (
+        <g strokeWidth="2">
+          <path
+            d={`M${x} ${y} L${point[0]} ${point[1]}`}
+            stroke="#fff"
+            strokeWidth="4"
+          />
+          <path d={`M${x} ${y} L${point[0]} ${point[1]}`} />
+          <circle cx={point[0]} cy={point[1]} r="5" fill="#fff" />
+          <rect
+            x={x - 68}
+            y={y - 16}
+            width="136"
+            height="32"
+            rx="16"
+            fill={ink}
+          />
+          <text
+            x={x}
+            y={y + 5}
+            fill="white"
+            fontSize="14"
+            fontWeight="bold"
+            fontFamily="sans-serif"
+            textAnchor="middle"
+            stroke="none"
+          >
+            {lesson.steps[active][2]}
+          </text>
+        </g>
+      )}
     </svg>
   );
 }

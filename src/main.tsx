@@ -178,6 +178,22 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
       window.prompt("Copy link", url);
     }
   }
+  const [busy, setBusy] = useState(false);
+  async function exportMedia(type: "card" | "gif") {
+    setBusy(true);
+    notify("Preparing " + type + "…");
+    try {
+      const { downloadCard, downloadAnimation } = await import("./export");
+      if (type === "card")
+        await downloadCard(item, canvas.current!.querySelector("svg")!);
+      else await downloadAnimation(item, value, speed);
+      notify("Download ready");
+    } catch {
+      notify("Export failed. Try again in a modern browser.");
+    } finally {
+      setBusy(false);
+    }
+  }
   function download() {
     const svg = canvas
       .current!.querySelector("svg")!
@@ -208,7 +224,7 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
             ref={canvas}
             style={{ backgroundColor: item.color }}
           >
-            <Art lesson={item} t={time} p={value} />
+            <Art lesson={item} t={time} p={value} active={active} />
           </div>
           <div className="controls">
             <button
@@ -284,6 +300,12 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
       <div className="actions">
         <button onClick={download}>
           <Download /> Diagram
+        </button>
+        <button disabled={busy} onClick={() => exportMedia("card")}>
+          <Download /> Fact card
+        </button>
+        <button disabled={busy} onClick={() => exportMedia("gif")}>
+          <Download /> GIF
         </button>
         <span role="status">{notice}</span>
       </div>

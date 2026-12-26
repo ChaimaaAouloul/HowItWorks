@@ -63,3 +63,28 @@ for (const item of lessons) {
     expect(errors).toEqual([]);
   });
 }
+test("export real image files and copy parameterized quiz links", async ({
+  page,
+  context,
+}, info) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("./#gears?p=9");
+  await page.getByLabel("Share quiz").click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    "#gears?p=9&quiz=1",
+  );
+  await page.getByText("Share", { exact: true }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
+    /#gears\?p=9$/,
+  );
+  for (const [button, file] of [
+    ["Fact card", "gears-fact.png"],
+    ["GIF", "gears.gif"],
+  ]) {
+    const pending = page.waitForEvent("download");
+    await page.getByText(button, { exact: true }).click();
+    const download = await pending;
+    expect(download.suggestedFilename()).toBe(file);
+    await download.saveAs(info.outputPath(file));
+  }
+});
