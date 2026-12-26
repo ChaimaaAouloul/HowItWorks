@@ -19,3 +19,7 @@ Pinned the Actions runner to Ubuntu 24.04 after 26.04 rejected Playwright browse
 ## 2026-12-26T10:01:25Z
 
 Verified the live Pages HTML (HTTP 200) after the runner fix. Added waves, speakers, hydroelectric dams, ballpoint pens and float glass. All ten categories have working lessons. All 24 initial cases passed. Two further regression cases verify that zero-flow links keep the turbine stopped. Next expand interaction and documentation.
+
+## 2026-12-26T10:03:27Z
+
+The ten-topic release deployed successfully. All 26 browser cases passed together. Eight additional axe checks passed in light and dark mode on mobile and desktop. The optional Three.js model loads separately. Its two tests passed for switching views, separating the gears from their axles and resetting the assembly. Vite warns about the optional 526 kB model chunk (134 kB gzip).

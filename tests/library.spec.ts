@@ -93,3 +93,23 @@ test("share a stopped turbine at zero flow", async ({ page }) => {
   await expect(page.locator(".parameter input")).toHaveValue("0");
   await expect(page.locator(".stage text").first()).toHaveText("0 kW");
 });
+test("rotate and explode the gear assembly", async ({ page }) => {
+  await page.goto("./#gears");
+  await page.getByText("3D model", { exact: true }).click();
+  const canvas = page.locator("canvas");
+  await expect(canvas).toBeVisible();
+  const before = await canvas.screenshot();
+  await page.getByLabel("Exploded view").press("End");
+  await expect(page.getByLabel("Exploded view")).toHaveValue("80");
+  await expect
+    .poll(async () => !(await canvas.screenshot()).equals(before))
+    .toBe(true);
+  await page.getByText("Reset view").click();
+  await expect(page.getByLabel("Exploded view")).toHaveValue("0");
+  await canvas.dragTo(canvas, {
+    sourcePosition: { x: 45, y: 40 },
+    targetPosition: { x: 132, y: 80 },
+  });
+  await page.getByText("2D diagram").click();
+  await expect(page.locator(".stage")).toBeVisible();
+});

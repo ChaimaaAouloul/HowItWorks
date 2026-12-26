@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Bookmark,
@@ -28,6 +28,7 @@ import "./style.css";
 import { lessons, type Lesson } from "./lessons";
 import { Art } from "./Art";
 
+const GearModel = lazy(() => import("./GearModel"));
 function useStored<T>(key: string, initial: T) {
   const [value, set] = useState<T>(() => {
     try {
@@ -156,8 +157,14 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
     if (!raw?.trim() || !Number.isFinite(Number(raw))) return defaultValue;
     return Math.max(min, Math.min(max, Math.round(Number(raw))));
   });
+  const [model, showModel] = useState(false);
   const [answer, choose] = useState("");
   const [notice, notify] = useState("");
+  useEffect(() => {
+    if (!notice || notice.startsWith("Preparing")) return;
+    const timer = setTimeout(() => notify(""), 3000);
+    return () => clearTimeout(timer);
+  }, [notice]);
   const canvas = useRef<HTMLDivElement>(null);
   const { playing, play, time, seek, speed, setSpeed } = useClock();
   const active = Math.floor(time * 3);
@@ -218,7 +225,23 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
       <p>{item.summary}</p>
       <div className="player">
         <div className="panel">
+          {item.id === "gears" && (
+            <div className="mode">
+              <button aria-pressed={!model} onClick={() => showModel(false)}>
+                2D diagram
+              </button>
+              <button aria-pressed={model} onClick={() => showModel(true)}>
+                3D model
+              </button>
+            </div>
+          )}
+          {model && (
+            <Suspense fallback={<p>Loading model…</p>}>
+              <GearModel angle={(time * value * 2 * Math.PI) / 5} />
+            </Suspense>
+          )}
           <div
+            hidden={model}
             className="stage"
             ref={canvas}
             style={{ backgroundColor: item.color }}
@@ -306,7 +329,9 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
         <button disabled={busy} onClick={() => exportMedia("gif")}>
           <Download /> GIF
         </button>
-        <span role="status">{notice}</span>
+        <span className="notice" role="status">
+          {notice}
+        </span>
       </div>
       <div className="learn">
         <div>
