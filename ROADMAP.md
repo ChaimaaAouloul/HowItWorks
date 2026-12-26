@@ -13,7 +13,7 @@
 | Machines | What reverses current in a brushed motor? |
 | Transportation | How does a bicycle change the distance traveled per pedal turn? |
 | Technology | How does a microphone convert sound to voltage? |
-| Human body | Why do valves open and close during a heartbeat? |
+| Human body | Where does oxygen move from the lungs into the blood? |
 | Nature | What makes the seasons change? |
 | Space | How does the Sun make light? |
 | Physics | How does pressure change force in a hydraulic lift? |

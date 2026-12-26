@@ -1,3 +1,4 @@
+import { heart } from "./heart";
 import { pendulum } from "./pendulum";
 import { eclipse } from "./eclipse";
 import { camera } from "./camera";
@@ -17,4 +18,5 @@ export const topics = [
   camera,
   eclipse,
   pendulum,
+  heart,
 ];

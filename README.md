@@ -32,6 +32,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Machines | [Car engines](https://chaimaaaouloul.github.io/HowItWorks/#engine) · Trace all four strokes |
 | Transportation | [Rockets](https://chaimaaaouloul.github.io/HowItWorks/#rocket?p=90) · Find the liftoff threshold |
 | Human body | [Lungs](https://chaimaaaouloul.github.io/HowItWorks/#lungs) · Follow the diaphragm |
+| Human body | [The heartbeat](https://chaimaaaouloul.github.io/HowItWorks/#heart) · Watch valves open, close and direct blood |
 | Space | [Orbits](https://chaimaaaouloul.github.io/HowItWorks/#orbit) · Change a satellite’s orbital radius |
 | Space | [Solar eclipses](https://chaimaaaouloul.github.io/HowItWorks/#eclipse) · Turn totality into a ring |
 | Nature | [Rain](https://chaimaaaouloul.github.io/HowItWorks/#rain) · Trace water from surface to cloud |
