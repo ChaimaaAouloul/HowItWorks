@@ -1,0 +1,65 @@
+import { test, expect } from "@playwright/test";
+import { lessons } from "../src/lessons";
+test("browse, save, search and discover", async ({ page }, info) => {
+  await page.goto("./");
+  await expect(page.locator("article")).toHaveCount(lessons.length);
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: info.outputPath("home.png") });
+  await page.getByLabel("Play preview").click();
+  await page.getByLabel("Pause preview").click();
+  await page.getByRole("button", { name: "Space", exact: true }).click();
+  await expect(page.locator("article").first()).toContainText("Orbits");
+  await page.getByRole("button", { name: "All", exact: true }).click();
+  await page.getByRole("searchbox").fill("lungs");
+  await expect(page.locator("article")).toHaveCount(1);
+  await page.getByLabel("Bookmark").click();
+  await page.getByText("Saved", { exact: true }).click();
+  await page.reload();
+  await expect(page.locator("article")).toHaveCount(1);
+  await page.getByLabel("Remove bookmark").click();
+  await page.getByTitle("Toggle theme").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByText("Surprise me").click();
+  await expect(page.locator(".stage")).toBeVisible();
+});
+for (const item of lessons) {
+  test(item.id, async ({ page }, info) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("./#" + item.id);
+    await expect(page.locator("h1")).toHaveText(item.title);
+    await expect(page.getByLabel("Play", { exact: true })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: info.outputPath("lesson.png") });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await page.getByLabel("Play", { exact: true }).click();
+    await expect
+      .poll(() => page.getByLabel("Timeline").inputValue())
+      .not.toBe("0");
+    await page.getByLabel("Pause", { exact: true }).click();
+    await page.getByLabel("Speed", { exact: true }).selectOption("2");
+    await page.getByLabel("Replay").click();
+    for (const step of await page.locator(".steps button").all()) {
+      await step.click();
+      await expect(step).toHaveAttribute("aria-pressed", "true");
+    }
+    await page.locator(".parameter input").press("Home");
+    await page.getByLabel("Timeline").press("Home");
+    const download = page.waitForEvent("download");
+    await page.getByText("Diagram", { exact: true }).click();
+    expect((await download).suggestedFilename()).toBe(item.id + ".svg");
+    await page.locator("summary").click();
+    await expect(page.locator("details p")).toBeVisible();
+    await page.getByText(item.quiz[2], { exact: true }).click();
+    await expect(page.getByText("Try again.")).toBeVisible();
+    await page.getByText(item.quiz[1], { exact: true }).click();
+    await page.getByText("Progress", { exact: true }).click();
+    await expect(page.getByText("Your progress")).toBeVisible();
+    await expect(page.locator("article")).toContainText(item.title);
+    expect(errors).toEqual([]);
+  });
+}
