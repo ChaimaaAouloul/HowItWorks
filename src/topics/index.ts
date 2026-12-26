@@ -1,3 +1,4 @@
+import { seasons } from "./seasons";
 import { heart } from "./heart";
 import { pendulum } from "./pendulum";
 import { eclipse } from "./eclipse";
@@ -19,4 +20,5 @@ export const topics = [
   eclipse,
   pendulum,
   heart,
+  seasons,
 ];

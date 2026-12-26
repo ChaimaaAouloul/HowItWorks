@@ -6,6 +6,7 @@ export type Lesson = {
   color: string;
   summary: string;
   steps: [string, string, string][];
+  stepTimes?: number[];
   fact: string;
   detail: string;
   quiz: [string, string, string, string];

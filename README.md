@@ -36,6 +36,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Space | [Orbits](https://chaimaaaouloul.github.io/HowItWorks/#orbit) · Change a satellite’s orbital radius |
 | Space | [Solar eclipses](https://chaimaaaouloul.github.io/HowItWorks/#eclipse) · Turn totality into a ring |
 | Nature | [Rain](https://chaimaaaouloul.github.io/HowItWorks/#rain) · Trace water from surface to cloud |
+| Nature | [Seasons](https://chaimaaaouloul.github.io/HowItWorks/#seasons) · Compare hours of daylight across latitudes |
 | Physics | [Traveling waves](https://chaimaaaouloul.github.io/HowItWorks/#waves) · Follow one bead on a rope |
 | Physics | [Pendulums](https://chaimaaaouloul.github.io/HowItWorks/#pendulum) · Compare the periods of two swinging weights |
 | Technology | [Speakers](https://chaimaaaouloul.github.io/HowItWorks/#speaker) · Turn up the amplitude |

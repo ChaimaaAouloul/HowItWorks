@@ -307,7 +307,7 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
               aria-pressed={active === i}
               onClick={() => {
                 play(false);
-                seek((i + 0.5) / item.steps.length);
+                seek(item.stepTimes?.[i] ?? (i + 0.5) / item.steps.length);
               }}
             >
               <b>
