@@ -36,6 +36,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Nature | [Rain](https://chaimaaaouloul.github.io/HowItWorks/#rain) · Trace water from surface to cloud |
 | Physics | [Traveling waves](https://chaimaaaouloul.github.io/HowItWorks/#waves) · Follow one bead on a rope |
 | Technology | [Speakers](https://chaimaaaouloul.github.io/HowItWorks/#speaker) · Turn up the amplitude |
+| Technology | [Cameras](https://chaimaaaouloul.github.io/HowItWorks/#camera) · Trace light through a thin lens |
 | Infrastructure | [Hydroelectric dams](https://chaimaaaouloul.github.io/HowItWorks/#dam?p=0) · Start a turbine from rest |
 | Everyday objects | [Ballpoint pens](https://chaimaaaouloul.github.io/HowItWorks/#pen) · Compare tip diameters |
 | Manufacturing | [Float glass](https://chaimaaaouloul.github.io/HowItWorks/#glass) · Draw a thinner ribbon |

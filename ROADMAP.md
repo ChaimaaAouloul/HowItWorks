@@ -12,7 +12,7 @@
 | --- | --- |
 | Machines | What reverses current in a brushed motor? |
 | Transportation | How does a bicycle change the distance traveled per pedal turn? |
-| Technology | How does a camera lens focus an image? |
+| Technology | How does a microphone convert sound to voltage? |
 | Human body | Why do valves open and close during a heartbeat? |
 | Nature | What makes the seasons change? |
 | Space | Where does the Moon’s shadow fall during an eclipse? |
