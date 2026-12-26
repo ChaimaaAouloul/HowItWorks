@@ -16,7 +16,7 @@
 | Human body | Why do valves open and close during a heartbeat? |
 | Nature | What makes the seasons change? |
 | Space | How does the Sun make light? |
-| Physics | What changes the period of a pendulum? |
+| Physics | How does pressure change force in a hydraulic lift? |
 | Infrastructure | Where do the forces in a suspension bridge go? |
 | Everyday objects | How does a zipper slider bring two rows of teeth together? |
 | Manufacturing | What makes bread expand in the oven? |
