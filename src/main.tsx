@@ -380,6 +380,7 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
             <input
               type="range"
               aria-label="Timeline"
+              aria-valuetext={`Step ${active + 1} of ${item.steps.length}, ${item.steps[active][0]}, ${Math.round(time * 100)}%`}
               min="0"
               max="0.999"
               step=".001"
@@ -405,6 +406,8 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
             {label} · {value} {unit}
             <input
               type="range"
+              aria-label={label}
+              aria-valuetext={`${value} ${unit}`.trim()}
               min={min}
               max={max}
               value={value}

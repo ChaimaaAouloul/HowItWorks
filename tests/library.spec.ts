@@ -449,3 +449,35 @@ test("refraction preserves normal incidence and bends oblique rays toward the no
   await angle.press("End");
   await expect(stage).toContainText("Water · 47.6°");
 });
+
+test("keyboard users can read the current step, component and parameter units", async ({
+  page,
+}) => {
+  await page.goto("./#toilet?at=0&p=5");
+  const timeline = page.getByRole("slider", { name: "Timeline" });
+  await expect(timeline).toHaveAttribute(
+    "aria-valuetext",
+    "Step 1 of 3, Seal the drain, 0%",
+  );
+  await page.locator(".steps button").nth(1).click();
+  await expect(timeline).toHaveAttribute(
+    "aria-valuetext",
+    "Step 2 of 3, Start a siphon, 53%",
+  );
+  await expect(page.locator(".stage > svg")).toHaveAccessibleDescription(
+    /Trapway.*water fills/,
+  );
+  await timeline.press("End");
+  await expect(timeline).toHaveAttribute(
+    "aria-valuetext",
+    /Step 3 of 3, Refill and stop/,
+  );
+  const water = page.getByRole("slider", {
+    name: "Water per flush",
+    exact: true,
+  });
+  await water.press("Home");
+  await expect(water).toHaveAttribute("aria-valuetext", "4 L");
+  await water.press("End");
+  await expect(water).toHaveAttribute("aria-valuetext", "6 L");
+});

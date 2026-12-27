@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { topics } from "./topics";
 import { anchors } from "./labels";
 import type { Lesson } from "./lessons";
@@ -309,6 +310,7 @@ export function Art({
   p?: number;
   active?: number;
 }) {
+  const descriptionId = useId();
   const topic = topics.find((topic) => topic.id === lesson.id);
   const point =
     active === undefined
@@ -322,12 +324,18 @@ export function Art({
       viewBox="0 0 420 280"
       role="img"
       aria-label={lesson.title + " illustration"}
+      aria-describedby={active === undefined ? undefined : descriptionId}
       stroke={ink}
       strokeLinejoin="round"
       strokeLinecap="round"
       strokeWidth="3"
       fill="none"
     >
+      {active !== undefined && (
+        <desc id={descriptionId}>
+          {lesson.steps[active][2]} — {lesson.steps[active][1]}
+        </desc>
+      )}
       {topic ? topic.draw(t, p) : scene(lesson.id, t, p)}
       {point && active !== undefined && (
         <g strokeWidth="2">
