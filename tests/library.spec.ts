@@ -123,6 +123,10 @@ test("search from a lesson by keyboard and from saved topics by touch", async ({
   await expect(dialog).toBeVisible();
   const search = dialog.getByRole("searchbox");
   await search.fill("focal lens");
+  await expect(
+    dialog.getByRole("link", { name: /Refracting telescopes/ }),
+  ).toBeVisible();
+  await search.fill("camera focal lens");
   await expect(dialog.getByRole("link")).toHaveCount(1);
   await search.press("Enter");
   await expect(page.locator("h1")).toHaveText("Cameras");
