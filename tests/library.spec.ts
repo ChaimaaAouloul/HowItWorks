@@ -161,6 +161,7 @@ test("share a paused hydraulic lift and recover its force and travel", async ({
 
 test("skip the header without changing lessons", async ({ page }) => {
   await page.goto("./#gears");
+  await expect(page.locator("h1")).toHaveText("Gears");
   await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: "Skip to content" });
   await expect(skip).toBeFocused();

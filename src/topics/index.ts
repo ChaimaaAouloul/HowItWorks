@@ -1,3 +1,4 @@
+import { hearing } from "./hearing";
 import { friction } from "./friction";
 import { buoyancy } from "./buoyancy";
 import { bike } from "./bike";
@@ -33,4 +34,5 @@ export const topics = [
   bike,
   buoyancy,
   friction,
+  hearing,
 ];
