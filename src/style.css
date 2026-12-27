@@ -524,3 +524,22 @@ button:disabled {
   background: var(--yellow);
   touch-action: none;
 }
+.heading h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .heading:has(h1) {
+    flex-wrap: wrap;
+    gap: 0 10px;
+  }
+  .heading h1 {
+    font-size: clamp(30px, 8vw, 38px);
+    overflow-wrap: normal;
+    max-width: 100%;
+  }
+  .player,
+  .learn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

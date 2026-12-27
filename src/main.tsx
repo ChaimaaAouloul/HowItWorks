@@ -537,7 +537,11 @@ function App() {
               {items.length ? (
                 <Cards
                   {...props}
-                  items={[...items.slice(1), ...items.slice(0, 1)]}
+                  items={
+                    !library && !query && category === "All"
+                      ? [...items.slice(1), ...items.slice(0, 1)]
+                      : items
+                  }
                 />
               ) : (
                 <div className="empty">

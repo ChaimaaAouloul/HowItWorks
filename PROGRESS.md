@@ -27,3 +27,7 @@ The ten-topic release deployed successfully. All 26 browser cases passed togethe
 ## 2026-12-27T07:50:53.076Z
 
 Chromium endurance run on the eleven-lesson build, revision 8447ec1. Completed 15 two-loop playback checks with 14 fitting the viewport and 1 horizontal overflow observations. Latest case rain at 360 px and 0.25×. Next continue through the viewport and speed matrix.
+
+## 2026-12-27T07:51:48Z
+
+The previous run was interrupted between 10:14 UTC on Dec 26 and 07:50 UTC on Dec 27. No continuous work or 15-minute updates were recorded in that gap. Reproduced a 29 px overflow on Hydroelectric dams at 320 px and a failed Space filter assertion after the second space lesson was added. Fixed title wrapping and retained catalog order for filtered results. All 48 desktop and 320 px checks now pass locally across 16 lessons. Progress-only pushes skip redeploying identical site assets. Next verify deployment and retest the narrow layout over extended playback.

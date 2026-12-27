@@ -2,6 +2,7 @@ name: Test and publish HowItWorks
 on:
   push:
     branches: [main]
+    paths-ignore: [PROGRESS.md]
   pull_request:
   workflow_dispatch:
 permissions:
