@@ -158,3 +158,16 @@ test("share a paused hydraulic lift and recover its force and travel", async ({
   await expect(page.locator(".stage")).toContainText("10 → 2.5 cm");
   await expect(page.getByLabel("Play", { exact: true })).toBeVisible();
 });
+
+test("skip the header without changing lessons", async ({ page }) => {
+  await page.goto("./#gears");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  await expect(skip).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("main")).toBeFocused();
+  await expect(
+    page.getByRole("heading", { name: "Gears", exact: true }),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/#gears$/);
+});

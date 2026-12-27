@@ -442,6 +442,16 @@ function App() {
   const props = { saved, done, toggle };
   return (
     <>
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("main-content")?.focus();
+        }}
+      >
+        Skip to content
+      </a>
       <header>
         <div className="wrap">
           <a href="#explore" className="logo">
@@ -480,7 +490,7 @@ function App() {
           </button>
         </div>
       </header>
-      <main className="wrap">
+      <main id="main-content" className="wrap" tabIndex={-1}>
         {item ? (
           <>
             <div className="heading">
