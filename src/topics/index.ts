@@ -1,3 +1,4 @@
+import { toilet } from "./toilet";
 import { papermaking } from "./papermaking";
 import { earthquake } from "./earthquake";
 import { zipper } from "./zipper";
@@ -49,4 +50,5 @@ export const topics = [
   zipper,
   earthquake,
   papermaking,
+  toilet,
 ];

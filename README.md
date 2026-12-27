@@ -56,6 +56,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Everyday objects | [Zippers](https://chaimaaaouloul.github.io/HowItWorks/#zipper) · Look through a slider to see the teeth mesh |
 | Nature | [Earthquake waves](https://chaimaaaouloul.github.io/HowItWorks/#earthquake?p=90&at=0.4) · Compare P and S wave arrival times |
 | Manufacturing | [Making paper](https://chaimaaaouloul.github.io/HowItWorks/#papermaking) · Reduce the water that a dryer must evaporate |
+| Everyday objects | [Toilet flush](https://chaimaaaouloul.github.io/HowItWorks/#toilet?p=5&at=0.53) · Follow a siphon through the trapway |
 | Everyday objects | [Ballpoint pens](https://chaimaaaouloul.github.io/HowItWorks/#pen) · Compare tip diameters |
 | Manufacturing | [Float glass](https://chaimaaaouloul.github.io/HowItWorks/#glass) · Draw a thinner ribbon |
 

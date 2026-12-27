@@ -101,3 +101,9 @@ Chromium endurance run on the 26-lesson build, revision bc86a62. Completed 76 tw
 ## 2026-12-27T21:55:15.856Z
 
 Chromium endurance run on the 26-lesson build, revision bc86a62. Completed 78 two-loop playback checks with 78 fitting the viewport and 0 horizontal overflow observations. Latest case gears at 375 px and 1×. Next continue through the viewport and speed matrix.
+
+## 2026-12-27T21:56:01Z
+
+The public 30-lesson release passed 240 paused-link round trips across four viewport sizes in both themes, including the parameter endpoints and playback speed. The earlier 28-lesson public audit generated and decoded 112 downloads. The subsequent local speed matrix stopped on Hydraulic lifts at 0.25×. Its clip lasted 41.61 seconds instead of the expected 48 during a gap in execution. A retry is running from that lesson onward. Next check how exports handle long pauses in rendering.
+
+There were 56–120 minute intervals between recorded pushes from 17:59 to 21:55 UTC. The requested 15-minute cadence was missed during these gaps. The new siphon lesson passed both viewport tests after adjusting the water seal and valve.
