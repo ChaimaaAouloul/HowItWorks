@@ -55,22 +55,46 @@ function ModelUnavailable() {
 const GearModel = lazy(() =>
   import("./GearModel").catch(() => ({ default: ModelUnavailable })),
 );
-function useStored<T>(key: string, initial: T) {
-  const [value, set] = useState<T>(() => {
+const lessonIds = new Set(lessons.map(({ id }) => id));
+
+function readLessonIds(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.filter((id) => lessonIds.has(id)))];
+}
+
+function readTheme(value: unknown) {
+  return value === true;
+}
+
+function useStored<T>(key: string, parse: (value: unknown) => T) {
+  // GitHub Pages projects on the same host share local storage.
+  const storageKey = "howitworks:" + key;
+  function read() {
     try {
-      return JSON.parse(localStorage.getItem(key) ?? "null") ?? initial;
+      const raw = localStorage.getItem(storageKey) ?? localStorage.getItem(key);
+      return parse(JSON.parse(raw ?? "null"));
     } catch {
-      return initial;
+      return parse(null);
     }
-  });
+  }
+  const [value, set] = useState<T>(read);
   useEffect(() => {
+    function sync(event: StorageEvent) {
+      if (event.key === storageKey || event.key === null) set(read());
+    }
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, [storageKey, key, parse]);
+
+  function update(next: T) {
+    set(next);
     try {
-      localStorage.setItem(key, JSON.stringify(value));
+      localStorage.setItem(storageKey, JSON.stringify(next));
     } catch {
       /* Private browsing can block storage. */
     }
-  }, [key, value]);
-  return [value, set] as const;
+  }
+  return [value, update] as const;
 }
 
 const playbackSpeeds = [0.25, 0.5, 1, 1.5, 2];
@@ -468,9 +492,9 @@ function App() {
   const [hash, go] = useState(location.hash);
   const [query, search] = useState("");
   const [category, filter] = useState("All");
-  const [dark, theme] = useStored("dark", false);
-  const [saved, save] = useStored<string[]>("saved", []);
-  const [done, finish] = useStored<string[]>("done", []);
+  const [dark, theme] = useStored("dark", readTheme);
+  const [saved, save] = useStored("saved", readLessonIds);
+  const [done, finish] = useStored("done", readLessonIds);
   const id = hash.slice(1).split("?")[0];
   const item = lessons.find((l) => l.id === id);
   const library = id === "saved" || id === "progress";

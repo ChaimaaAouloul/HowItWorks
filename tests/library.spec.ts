@@ -321,3 +321,32 @@ test("zipper reaches its selected travel and reverses", async ({ page }) => {
   await expect(stage).toContainText("17 mm");
   await expect(stage).toContainText("Wedge");
 });
+
+test("recover older progress and sync bookmarks across tabs", async ({
+  page,
+  context,
+}) => {
+  await page.goto("./");
+  await page.evaluate(() => {
+    localStorage.setItem("done", JSON.stringify(["waves", "waves", "unknown"]));
+    localStorage.setItem("saved", JSON.stringify({ other: true }));
+    localStorage.setItem("dark", "true");
+  });
+  await page.goto("./#progress");
+  await page.reload();
+  await expect(page.locator("article")).toHaveCount(1);
+  await expect(page.locator("progress")).toHaveAttribute("value", "1");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  const other = await context.newPage();
+  await other.goto("./#saved");
+  await expect(
+    other.getByText("Bookmark a topic to save it here"),
+  ).toBeVisible();
+  await page.getByLabel("Bookmark").click();
+  await expect(other.locator("article")).toHaveCount(1);
+  await other.getByLabel("Remove bookmark").click();
+  await expect(page.getByLabel("Bookmark", { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem("saved"))).toBe(
+    '{"other":true}',
+  );
+});
