@@ -12,6 +12,7 @@ import {
   Path,
   Scene,
   Shape,
+  Vector3,
   WebGLRenderer,
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -96,6 +97,28 @@ function assemble(canvas: HTMLCanvasElement) {
     axle.position.x = gear.position.x;
     pair.add(axle, gear);
   });
+  // Fit once when the user pulls the wheels apart. Leave subsequent
+  // zoom gestures free to inspect individual teeth.
+  function fitAssembly() {
+    camera.updateMatrixWorld();
+    const center = new Vector3();
+    let zoom = camera.zoom;
+    for (const part of pair.children) {
+      if (!(part instanceof Mesh)) continue;
+      const geometry = part.geometry;
+      if (!geometry.boundingSphere) geometry.computeBoundingSphere();
+      const { radius } = geometry.boundingSphere;
+      part.getWorldPosition(center).applyMatrix4(camera.matrixWorldInverse);
+      zoom = Math.min(
+        zoom,
+        (camera.right - 8) / (Math.abs(center.x) + radius),
+        (camera.top - 8) / (Math.abs(center.y) + radius),
+      );
+    }
+    camera.zoom = zoom;
+    camera.updateProjectionMatrix();
+  }
+
   function render() {
     renderer.render(scene, camera);
   }
@@ -110,7 +133,10 @@ function assemble(canvas: HTMLCanvasElement) {
     draw(angle: number, separation: number) {
       gears[0].rotation.z = -angle;
       gears[1].rotation.z = Math.PI / 8 + angle * 2;
-      gears.forEach((gear) => (gear.position.z = separation));
+      if (gears[0].position.z !== separation) {
+        gears.forEach((gear) => (gear.position.z = separation));
+        if (separation > 0) fitAssembly();
+      }
       render();
     },
     dispose() {
@@ -141,7 +167,7 @@ export default function GearModel({ angle }: { angle: number }) {
   }, []);
   useEffect(() => model.current?.draw(angle, gap), [angle, gap]);
   return failed ? (
-    <p>This device could not start WebGL. Choose Diagram to view the gears.</p>
+    <p>This device could not start WebGL. Choose 2D diagram to view the gears.</p>
   ) : (
     <>
       <canvas
