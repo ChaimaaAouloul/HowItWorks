@@ -186,3 +186,22 @@ test("friction changes from static to kinetic just past the limit", async ({
   await expect(stage).toContainText("At rest");
   await expect(stage).toContainText("Push 0.0 N · Friction 0.0 N");
 });
+
+test("search ranks titles first and supports result navigation by arrow keys", async ({
+  page,
+}) => {
+  await page.goto("./#orbit");
+  await expect(page.locator("h1")).toHaveText("Orbits");
+  await page.keyboard.press("Control+k");
+  const dialog = page.getByRole("dialog");
+  const field = dialog.getByRole("searchbox");
+  await field.fill("pendulum");
+  await field.press("ArrowDown");
+  const top = dialog.getByRole("link").first();
+  await expect(top).toHaveText("PendulumsPhysics");
+  await expect(top).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await expect(field).toBeFocused();
+  await field.press("Enter");
+  await expect(page.locator("h1")).toHaveText("Pendulums");
+});

@@ -55,3 +55,9 @@ Chromium endurance run on the 16-lesson build, revision b7111fb. Completed 97 tw
 ## 2026-12-27T10:55:15.974Z
 
 Chromium endurance run on the 16-lesson build, revision b7111fb. Completed 98 two-loop playback checks with 98 fitting the viewport and 0 horizontal overflow observations. Latest case lungs at 520 px and 1×. Next continue through the viewport and speed matrix.
+
+## 2026-12-27T11:58:28+00:00
+
+Pages served 21 lessons with HTTP 200. Checked wheel turns at 14 and 34 rear teeth, 0 and 19.62 N of buoyancy, and keyboard skip on the live site. The local friction model passed both threshold tests. Global search prioritizes title matches, and the arrow navigation regression passed three repeats per viewport after waiting for the lesson heading before sending Ctrl+K.
+
+The separate 16-lesson playback run recorded 103 cases, with 0 overflow observations. The log shows roughly hourly gaps between checkpoints from 08:54 to 11:55 UTC, so the 15-minute cadence was missed. Next verify the deployed friction model and title ranking.

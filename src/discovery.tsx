@@ -4,6 +4,7 @@ import { lessons, type Lesson } from "./lessons";
 
 const index = lessons.map((item) => ({
   item,
+  title: item.title.toLowerCase(),
   text: [
     item.title,
     item.category,
@@ -16,9 +17,18 @@ const index = lessons.map((item) => ({
     .toLowerCase(),
 }));
 export function findLessons(query: string) {
-  const terms = query.trim().toLowerCase().split(/\s+/);
+  const phrase = query.trim().toLowerCase();
+  if (!phrase) return lessons.slice();
+  const terms = phrase.split(/\s+/);
+  function rank(title: string) {
+    if (title === phrase) return 0;
+    if (title.includes(phrase)) return 1;
+    if (terms.some((term) => title.includes(term))) return 2;
+    return 3;
+  }
   return index
     .filter(({ text }) => terms.every((term) => text.includes(term)))
+    .sort((a, b) => rank(a.title) - rank(b.title))
     .map((entry) => entry.item);
 }
 
@@ -100,7 +110,26 @@ export function GlobalSearch() {
       >
         <Search />
       </button>
-      <dialog ref={dialog} aria-label="Search all topics" className="allSearch">
+      <dialog
+        ref={dialog}
+        aria-label="Search all topics"
+        className="allSearch"
+        onKeyDown={(event) => {
+          if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+          const links = Array.from(event.currentTarget.querySelectorAll("a"));
+          if (!links.length || !input.current) return;
+          const controls: HTMLElement[] = [input.current, ...links];
+          const current = controls.indexOf(
+            document.activeElement as HTMLElement,
+          );
+          if (current < 0) return;
+          event.preventDefault();
+          const step = event.key === "ArrowDown" ? 1 : -1;
+          controls[
+            (current + step + controls.length) % controls.length
+          ].focus();
+        }}
+      >
         <form
           onSubmit={(event) => {
             event.preventDefault();
