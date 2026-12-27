@@ -119,3 +119,7 @@ The production gear retest confirmed framing during rotation, zoom and separatio
 The vacuum release deployed with 36 lessons. Firefox passed 61 checks. WebKit passed 62 of 63 on a run that started before the public catalog updated, then passed the remaining catalog-count check against the deployed release. The Linux WebKit build had no MediaRecorder API. The player now bases video export availability on both canvas capture and an available encoder. Six desktop and mobile checks passed for this change, cancellation and interruption recovery.
 
 The refrigerator cycle passed eight targeted checks, including the 1–5 kJ parameter endpoints and a screen reader description for the expansion step. The public recording matrix has completed 24 lesson recordings at 0.25×. Next verify the refrigerator deployment and continue the speed matrix.
+
+## 2026-12-27T23:55:06.549Z
+
+Chromium endurance run on the 26-lesson build, revision bc86a62. Completed 151 two-loop playback checks with 151 fitting the viewport and 0 horizontal overflow observations. Latest case friction at 480 px and 2×. Next continue through the viewport and speed matrix.
