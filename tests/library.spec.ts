@@ -217,7 +217,7 @@ test("search ranks titles first and supports result navigation by arrow keys", a
 });
 
 test("cancel and retry a portrait video export", async ({ page }, info) => {
-  await page.goto("./#hearing?p=4&speed=2");
+  await page.goto("./#hearing?p=4&speed=0.25");
   const video = page.getByRole("button", { name: "Vertical video" });
   await video.click();
   const progress = page.getByRole("progressbar", { name: "Video recorded" });
@@ -229,6 +229,7 @@ test("cancel and retry a portrait video export", async ({ page }, info) => {
   await expect(page.locator(".actions").getByRole("status")).toHaveText(
     "Video canceled",
   );
+  await page.getByRole("combobox", { name: "Speed" }).selectOption("2");
   const pending = page.waitForEvent("download");
   await video.click();
   const download = await pending;
@@ -570,4 +571,19 @@ test("vacuum fan keeps spinning as bag resistance reduces relative airflow", asy
   await expect(fan).toHaveAttribute("transform", angle!);
   await page.getByLabel("Timeline").press("ArrowRight");
   await expect(fan).not.toHaveAttribute("transform", angle!);
+});
+
+test("video export is hidden when the browser cannot encode a supported format", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    MediaRecorder.isTypeSupported = () => false;
+  });
+  await page.goto("./#vacuum");
+  await expect(
+    page.getByRole("button", { name: "Vertical video", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "GIF", exact: true }),
+  ).toBeVisible();
 });

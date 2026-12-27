@@ -141,6 +141,21 @@ async function portraitFrame(
   wrapText(ctx, explanation, 42, 870, 580, 41);
 }
 
+export function recordingFormat() {
+  if (
+    typeof MediaRecorder === "undefined" ||
+    typeof MediaRecorder.isTypeSupported !== "function" ||
+    typeof HTMLCanvasElement.prototype.captureStream !== "function"
+  )
+    return undefined;
+  return [
+    "video/mp4;codecs=avc1.42E01F",
+    "video/mp4",
+    "video/webm;codecs=vp8",
+    "video/webm",
+  ].find((type) => MediaRecorder.isTypeSupported(type));
+}
+
 export class RecordingInterrupted extends Error {}
 
 export async function downloadVideo(
@@ -150,11 +165,7 @@ export async function downloadVideo(
   signal: AbortSignal,
   reportProgress: (percent: number) => void,
 ) {
-  const mimeType = [
-    "video/mp4;codecs=avc1.42E01F",
-    "video/webm;codecs=vp8",
-    "video/webm",
-  ].find((type) => MediaRecorder.isTypeSupported(type));
+  const mimeType = recordingFormat();
   if (!mimeType) throw new Error("No video encoder available");
   const canvas = document.createElement("canvas");
   canvas.width = 720;

@@ -33,12 +33,10 @@ import {
   downloadAnimation,
   downloadVideo,
   RecordingInterrupted,
+  recordingFormat,
 } from "./export";
 
-const supportsVideo =
-  typeof MediaRecorder !== "undefined" &&
-  typeof HTMLCanvasElement.prototype.captureStream === "function" &&
-  typeof MediaRecorder.isTypeSupported === "function";
+const supportsVideo = Boolean(recordingFormat());
 
 function ModelUnavailable() {
   function refresh() {
