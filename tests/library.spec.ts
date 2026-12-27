@@ -206,3 +206,19 @@ test("search ranks titles first and supports result navigation by arrow keys", a
   await field.press("Enter");
   await expect(page.locator("h1")).toHaveText("Pendulums");
 });
+
+test("cancel and retry a portrait video export", async ({ page }, info) => {
+  await page.goto("./#hearing?p=4&speed=2");
+  const video = page.getByRole("button", { name: "Vertical video" });
+  await video.click();
+  await page.getByRole("button", { name: "Cancel video" }).click();
+  await expect(page.locator(".actions").getByRole("status")).toHaveText(
+    "Video canceled",
+  );
+  const pending = page.waitForEvent("download");
+  await video.click();
+  const download = await pending;
+  expect(download.suggestedFilename()).toMatch(/^hearing\.(webm|mp4)$/);
+  await download.saveAs(info.outputPath(download.suggestedFilename()));
+  await expect(video).toBeEnabled();
+});

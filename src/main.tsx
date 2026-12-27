@@ -29,6 +29,11 @@ import "./style.css";
 import { lessons, type Lesson } from "./lessons";
 import { Art } from "./Art";
 
+const supportsVideo =
+  typeof MediaRecorder !== "undefined" &&
+  typeof HTMLCanvasElement.prototype.captureStream === "function" &&
+  typeof MediaRecorder.isTypeSupported === "function";
+
 const GearModel = lazy(() => import("./GearModel"));
 function useStored<T>(key: string, initial: T) {
   const [value, set] = useState<T>(() => {
@@ -202,20 +207,44 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
       window.prompt("Copy link", url);
     }
   }
-  const [busy, setBusy] = useState(false);
-  async function exportMedia(type: "card" | "gif") {
-    setBusy(true);
-    notify("Preparing " + type + "…");
+  const [busy, setBusy] = useState<"card" | "gif" | "video" | null>(null);
+  const video = useRef<AbortController | null>(null);
+  useEffect(() => {
+    function cancelWhenHidden() {
+      if (document.hidden) video.current?.abort();
+    }
+    document.addEventListener("visibilitychange", cancelWhenHidden);
+    return () => {
+      document.removeEventListener("visibilitychange", cancelWhenHidden);
+      video.current?.abort();
+    };
+  }, []);
+  async function exportMedia(type: "card" | "gif" | "video") {
+    setBusy(type);
+    if (type === "video") video.current = new AbortController();
+    notify(
+      type === "video"
+        ? "Preparing video… Keep this tab open."
+        : "Preparing " + type + "…",
+    );
     try {
-      const { downloadCard, downloadAnimation } = await import("./export");
+      const { downloadCard, downloadAnimation, downloadVideo } =
+        await import("./export");
       if (type === "card")
         await downloadCard(item, canvas.current!.querySelector("svg")!);
+      else if (type === "video")
+        await downloadVideo(item, value, speed, video.current!.signal);
       else await downloadAnimation(item, value, speed);
       notify("Download ready");
     } catch {
-      notify("Export failed. Try again in a modern browser.");
+      notify(
+        video.current?.signal.aborted
+          ? "Video canceled"
+          : "Export failed. Try again in a modern browser.",
+      );
     } finally {
-      setBusy(false);
+      video.current = null;
+      setBusy(null);
     }
   }
   function download() {
@@ -341,12 +370,22 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
         <button onClick={download}>
           <Download /> Diagram
         </button>
-        <button disabled={busy} onClick={() => exportMedia("card")}>
+        <button disabled={!!busy} onClick={() => exportMedia("card")}>
           <Download /> Fact card
         </button>
-        <button disabled={busy} onClick={() => exportMedia("gif")}>
+        <button disabled={!!busy} onClick={() => exportMedia("gif")}>
           <Download /> GIF
         </button>
+        {supportsVideo &&
+          (busy === "video" ? (
+            <button onClick={() => video.current?.abort()}>
+              <X /> Cancel video
+            </button>
+          ) : (
+            <button disabled={!!busy} onClick={() => exportMedia("video")}>
+              <Download /> Vertical video
+            </button>
+          ))}
         <span className="notice" role="status">
           {notice}
         </span>

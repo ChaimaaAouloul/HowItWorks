@@ -58,7 +58,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 
 Press `/` or use the search button to find words across lesson text and labels. Select a step to pause at a labeled frame. Drag the timeline or use its arrow keys. Share copies the selected parameter, playback speed and, when paused, the exact frame. Compare the same stroke with [equal pistons](https://chaimaaaouloul.github.io/HowItWorks/#lift?p=1&at=0.99) and [four times the output area](https://chaimaaaouloul.github.io/HowItWorks/#lift?p=4&at=0.99). The quiz share button jumps straight to the question. Bookmarks, solved quizzes and theme preferences stay in the current browser. Reduced motion starts the player paused.
 
-Download the labeled diagram as SVG, the [portrait fact card](docs/gears-fact.png) as PNG or a complete loop as GIF. Exports use the illustrated 2D scene. Everything runs in the browser.
+Download the labeled diagram as SVG, the [portrait fact card](docs/gears-fact.png) as PNG or a complete loop as GIF. For a captioned 720 × 1280 clip, choose **Vertical video** in a browser with canvas recording support. Keep the tab visible for one loop at your chosen speed. The browser saves MP4 or WebM depending on its encoder. Exports use the illustrated 2D scene. Everything runs in the browser.
 
 ## Quick start
 
