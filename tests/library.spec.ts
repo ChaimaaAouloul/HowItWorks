@@ -215,7 +215,12 @@ test("cancel and retry a portrait video export", async ({ page }, info) => {
   await page.goto("./#hearing?p=4&speed=2");
   const video = page.getByRole("button", { name: "Vertical video" });
   await video.click();
+  const progress = page.getByRole("progressbar", { name: "Video recorded" });
+  await expect
+    .poll(async () => Number(await progress.getAttribute("value")))
+    .toBeGreaterThan(0);
   await page.getByRole("button", { name: "Cancel video" }).click();
+  await expect(progress).toBeHidden();
   await expect(page.locator(".actions").getByRole("status")).toHaveText(
     "Video canceled",
   );

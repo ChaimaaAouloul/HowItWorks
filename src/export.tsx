@@ -148,6 +148,7 @@ export async function downloadVideo(
   value: number,
   speed: number,
   signal: AbortSignal,
+  reportProgress: (percent: number) => void,
 ) {
   const mimeType = [
     "video/mp4;codecs=avc1.42E01F",
@@ -212,6 +213,7 @@ export async function downloadVideo(
         const t = Math.max(0, (now - start) / duration);
         if (t >= 1 || signal.aborted) break;
         await render(t);
+        reportProgress(Math.floor(t * 100));
       }
     } finally {
       if (recorder.state !== "inactive") recorder.stop();

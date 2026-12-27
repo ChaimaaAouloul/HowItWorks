@@ -267,6 +267,7 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
     }
   }
   const [busy, setBusy] = useState<"card" | "gif" | "video" | null>(null);
+  const [recorded, setRecorded] = useState(0);
   const video = useRef<AbortController | null>(null);
   useEffect(() => {
     function cancelWhenHidden() {
@@ -280,7 +281,10 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
   }, []);
   async function exportMedia(type: "card" | "gif" | "video") {
     setBusy(type);
-    if (type === "video") video.current = new AbortController();
+    if (type === "video") {
+      setRecorded(0);
+      video.current = new AbortController();
+    }
     notify(
       type === "video"
         ? "Preparing video… Keep this tab open."
@@ -290,7 +294,13 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
       if (type === "card")
         await downloadCard(item, canvas.current!.querySelector("svg")!);
       else if (type === "video")
-        await downloadVideo(item, value, speed, video.current!.signal);
+        await downloadVideo(
+          item,
+          value,
+          speed,
+          video.current!.signal,
+          setRecorded,
+        );
       else await downloadAnimation(item, value, speed);
       notify("Download ready");
     } catch (error) {
@@ -438,9 +448,19 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
         </button>
         {supportsVideo &&
           (busy === "video" ? (
-            <button onClick={() => video.current?.abort()}>
-              <X /> Cancel video
-            </button>
+            <>
+              <button onClick={() => video.current?.abort()}>
+                <X /> Cancel video
+              </button>
+              <label className="recording">
+                <progress
+                  aria-label="Video recorded"
+                  max="100"
+                  value={recorded}
+                />
+                {recorded}%
+              </label>
+            </>
           ) : (
             <button disabled={!!busy} onClick={() => exportMedia("video")}>
               <Download /> Vertical video

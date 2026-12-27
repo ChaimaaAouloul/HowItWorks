@@ -508,6 +508,16 @@ input[type="range"] {
 .actions {
   flex-wrap: wrap;
 }
+.recording {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.recording progress {
+  width: 120px;
+  accent-color: var(--ink);
+}
 button:disabled {
   opacity: 0.55;
   cursor: wait;
@@ -523,6 +533,7 @@ button:disabled {
   color: var(--paper);
 }
 .notice:not(:empty) {
+  pointer-events: none;
   position: fixed;
   left: 50%;
   bottom: 20px;
