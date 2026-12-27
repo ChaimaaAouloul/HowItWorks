@@ -67,3 +67,7 @@ The separate 16-lesson playback run recorded 103 cases, with 0 overflow observat
 Verified the public friction threshold, search ranking and keyboard results. The local export audit generated 92 valid files across 23 lessons, and a public check verified all four formats on Bicycle gears, Friction and Hearing. Pages deployed Beam bridges after its load-distribution checks passed.
 
 Desktop usability testing exposed a blank screen when a tab from an earlier release tried to load the old 3D module after deployment. Resource timing confirmed the module request returned 404. The fix keeps the navigation and 2D diagram usable, offers a fresh reload that retains simulation parameters and isolates the lazy viewer from lesson code. A build with only the bridge title changed produced a byte-identical 3D module. Eight targeted desktop and mobile checks passed, including simulated 404 recovery. Next verify the public build and rerun the interrupted usability checks.
+
+## 2026-12-27T14:55:08.423Z
+
+Chromium endurance run on the 16-lesson build, revision b7111fb. Completed 134 two-loop playback checks with 134 fitting the viewport and 0 horizontal overflow observations. Latest case speaker at 680 px and 0.5×. Next continue through the viewport and speed matrix.
