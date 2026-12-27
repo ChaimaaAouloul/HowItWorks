@@ -75,7 +75,7 @@ test("export real image files and copy parameterized quiz links", async ({
   );
   await page.getByText("Share", { exact: true }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
-    /#gears\?p=9$/,
+    /#gears\?p=9&at=0$/,
   );
   for (const [button, file] of [
     ["Fact card", "gears-fact.png"],
@@ -134,4 +134,27 @@ test("search from a lesson by keyboard and from saved topics by touch", async ({
   await search.fill("pendulum");
   await dialog.getByRole("link", { name: /Pendulums/ }).click();
   await expect(page.locator("h1")).toHaveText("Pendulums");
+});
+
+test("share a paused hydraulic lift and recover its force and travel", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("./#lift?p=4");
+  await page.getByLabel("Speed", { exact: true }).selectOption("0.5");
+  await page.locator(".steps button").last().click();
+  await page.getByText("Share", { exact: true }).click();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  await page.goto("./#lift?p=1");
+  await expect(page.locator(".stage")).toContainText("100 N → 100 N");
+  await page.goto(link);
+  await expect(page.locator(".steps button").last()).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.getByLabel("Speed", { exact: true })).toHaveValue("0.5");
+  await expect(page.locator(".stage")).toContainText("100 N → 400 N");
+  await expect(page.locator(".stage")).toContainText("10 → 2.5 cm");
+  await expect(page.getByLabel("Play", { exact: true })).toBeVisible();
 });

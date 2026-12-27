@@ -30,6 +30,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | --- | --- |
 | Machines | [Gears](https://chaimaaaouloul.github.io/HowItWorks/#gears) · Compare rotation rates |
 | Machines | [Car engines](https://chaimaaaouloul.github.io/HowItWorks/#engine) · Trace all four strokes |
+| Machines | [Hydraulic lifts](https://chaimaaaouloul.github.io/HowItWorks/#lift?p=4&at=0.82) · Trade distance for force |
 | Transportation | [Rockets](https://chaimaaaouloul.github.io/HowItWorks/#rocket?p=90) · Find the liftoff threshold |
 | Human body | [Lungs](https://chaimaaaouloul.github.io/HowItWorks/#lungs) · Follow the diaphragm |
 | Human body | [The heartbeat](https://chaimaaaouloul.github.io/HowItWorks/#heart) · Watch valves open, close and direct blood |
@@ -37,6 +38,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Space | [Solar eclipses](https://chaimaaaouloul.github.io/HowItWorks/#eclipse) · Turn totality into a ring |
 | Nature | [Rain](https://chaimaaaouloul.github.io/HowItWorks/#rain) · Trace water from surface to cloud |
 | Nature | [Seasons](https://chaimaaaouloul.github.io/HowItWorks/#seasons) · Compare hours of daylight across latitudes |
+| Nature | [Photosynthesis](https://chaimaaaouloul.github.io/HowItWorks/#photosynthesis) · Follow water and carbon through a leaf |
 | Physics | [Traveling waves](https://chaimaaaouloul.github.io/HowItWorks/#waves) · Follow one bead on a rope |
 | Physics | [Pendulums](https://chaimaaaouloul.github.io/HowItWorks/#pendulum) · Compare the periods of two swinging weights |
 | Technology | [Speakers](https://chaimaaaouloul.github.io/HowItWorks/#speaker) · Turn up the amplitude |
@@ -49,7 +51,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 
 ## Use in a classroom
 
-Select a step to pause at a labeled frame. Drag the timeline or use its arrow keys. Share copies a link with the selected parameter. The quiz share button jumps straight to the question. Bookmarks, solved quizzes and theme preferences stay in the current browser. Reduced motion starts the player paused.
+Press `/` or use the search button to find words across lesson text and labels. Select a step to pause at a labeled frame. Drag the timeline or use its arrow keys. Share copies the selected parameter, playback speed and, when paused, the exact frame. Compare the same stroke with [equal pistons](https://chaimaaaouloul.github.io/HowItWorks/#lift?p=1&at=0.99) and [four times the output area](https://chaimaaaouloul.github.io/HowItWorks/#lift?p=4&at=0.99). The quiz share button jumps straight to the question. Bookmarks, solved quizzes and theme preferences stay in the current browser. Reduced motion starts the player paused.
 
 Download the labeled diagram as SVG, the [portrait fact card](docs/gears-fact.png) as PNG or a complete loop as GIF. Exports use the illustrated 2D scene. Everything runs in the browser.
 

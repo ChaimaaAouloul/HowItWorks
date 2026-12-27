@@ -48,12 +48,14 @@ function useStored<T>(key: string, initial: T) {
   return [value, set] as const;
 }
 
-function useClock(initial = 0) {
+const playbackSpeeds = [0.25, 0.5, 1, 1.5, 2];
+
+function useClock(initial = 0, initialSpeed = 1, paused = false) {
   const [playing, play] = useState(
-    !matchMedia("(prefers-reduced-motion: reduce)").matches,
+    !paused && !matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [time, seek] = useState(initial);
-  const [speed, setSpeed] = useState(1);
+  const [speed, setSpeed] = useState(initialSpeed);
   useEffect(() => {
     if (!playing) return;
     let last = performance.now();
@@ -167,7 +169,15 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
     return () => clearTimeout(timer);
   }, [notice]);
   const canvas = useRef<HTMLDivElement>(null);
-  const { playing, play, time, seek, speed, setSpeed } = useClock();
+  const position = Number(params.get("at"));
+  const snapshot =
+    Boolean(params.get("at")?.trim()) && position >= 0 && position < 1;
+  const requestedSpeed = Number(params.get("speed"));
+  const { playing, play, time, seek, speed, setSpeed } = useClock(
+    snapshot ? position : 0,
+    playbackSpeeds.includes(requestedSpeed) ? requestedSpeed : 1,
+    snapshot,
+  );
   const active = Math.floor(time * item.steps.length);
   const [question, correct, ...wrong] = item.quiz;
   const options = [...wrong];
@@ -176,8 +186,15 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
     if (params.has("quiz")) document.getElementById("quiz")?.scrollIntoView();
   }, []);
   async function share(quiz = false) {
-    const url =
-      location.href.split("?")[0] + "?p=" + value + (quiz ? "&quiz=1" : "");
+    const link = new URL(location.href);
+    const settings = new URLSearchParams({ p: String(value) });
+    if (quiz) settings.set("quiz", "1");
+    else {
+      if (!playing) settings.set("at", String(time));
+      if (speed !== 1) settings.set("speed", String(speed));
+    }
+    link.hash = item.id + "?" + settings;
+    const url = link.href;
     try {
       await navigator.clipboard.writeText(url);
       notify("Link copied");
@@ -282,7 +299,7 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
               value={speed}
               onChange={(e) => setSpeed(+e.target.value)}
             >
-              {[0.25, 0.5, 1, 1.5, 2].map((n) => (
+              {playbackSpeeds.map((n) => (
                 <option value={n} key={n}>
                   {n}×
                 </option>

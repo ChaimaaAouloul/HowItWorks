@@ -2,6 +2,7 @@
 
 ## Available
 
+- Compare force and travel in a hydraulic lift or trace the inputs and outputs of photosynthesis.
 - Explore all ten subject areas, bookmark lessons and track solved quizzes.
 - Pause at a labeled step, adjust a model and share a simulation or quiz.
 - Inspect a gear assembly in 3D and download 2D diagrams, fact cards and GIFs.
@@ -16,7 +17,7 @@
 | Human body | Where does oxygen move from the lungs into the blood? |
 | Nature | Why do thunderstorms build tall clouds? |
 | Space | How does the Sun make light? |
-| Physics | How does pressure change force in a hydraulic lift? |
+| Physics | How does buoyancy change with displaced volume? |
 | Infrastructure | Where do the forces in a suspension bridge go? |
 | Everyday objects | How does a zipper slider bring two rows of teeth together? |
 | Manufacturing | What makes bread expand in the oven? |
