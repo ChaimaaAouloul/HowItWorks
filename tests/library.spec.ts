@@ -222,3 +222,14 @@ test("cancel and retry a portrait video export", async ({ page }, info) => {
   await download.saveAs(info.outputPath(download.suggestedFilename()));
   await expect(video).toBeEnabled();
 });
+
+test("a bridge distributes a truck load between the supports", async ({
+  page,
+}) => {
+  await page.goto("./#bridge?p=10&at=0.5");
+  const stage = page.locator(".stage");
+  await expect(stage.getByText("49.1 kN", { exact: true })).toHaveCount(2);
+  await page.getByLabel("Timeline").press("Home");
+  await expect(stage.getByText("98.1 kN", { exact: true })).toBeVisible();
+  await expect(stage.getByText("0.0 kN", { exact: true })).toBeVisible();
+});

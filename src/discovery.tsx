@@ -48,6 +48,7 @@ const connections: Record<string, string[]> = {
   hearing: ["speaker", "waves", "lungs"],
   circuit: ["dam", "speaker", "lift"],
   dam: ["rain", "gears", "engine"],
+  bridge: ["lift", "friction", "dam"],
   pen: ["gears", "glass", "camera"],
   glass: ["camera", "pen", "engine"],
   engine: ["gears", "rocket", "heart"],
