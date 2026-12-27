@@ -296,3 +296,17 @@ test("microphone voltage changes sign and vanishes at a turning point", async ({
   await page.getByLabel("Vibration amplitude").press("Home");
   await expect(stage.getByText("0% of peak", { exact: true })).toBeVisible();
 });
+
+test("motor torque falls to zero and recovers after commutation", async ({
+  page,
+}) => {
+  await page.goto("./#motor?p=10&at=0.2");
+  const steps = page.locator(".steps button");
+  for (const [i, torque] of ["50.0", "0.0", "50.0"].entries()) {
+    await steps.nth(i).click();
+    await expect(steps.nth(i)).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      page.locator(".stage").getByText(torque + " mN·m", { exact: true }),
+    ).toBeVisible();
+  }
+});

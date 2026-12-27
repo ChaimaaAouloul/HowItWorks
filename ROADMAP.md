@@ -13,7 +13,7 @@
 
 | Area | Question to model |
 | --- | --- |
-| Machines | What reverses current in a brushed motor? |
+| Machines | How does a reciprocating pump move water? |
 | Transportation | How does a train switch route at a junction? |
 | Technology | How does a battery drive an electric circuit? |
 | Human body | Where does oxygen move from the lungs into the blood? |
