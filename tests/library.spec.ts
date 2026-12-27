@@ -394,3 +394,13 @@ test("earthquake arrival gap increases with station distance", async ({
   await expect(stage).toContainText("S · 50.0 s");
   await expect(stage).toContainText("Gap · 20.0 s");
 });
+
+test("paper dryer conserves dry fiber mass", async ({ page }) => {
+  await page.goto("./#papermaking?p=50&at=0.8");
+  const stage = page.locator(".stage");
+  await expect(stage).toContainText("90.0 g");
+  await page.getByLabel("Water after pressing").press("Home");
+  await expect(stage).toContainText("72.7 g");
+  await page.getByLabel("Water after pressing").press("End");
+  await expect(stage).toContainText("171.4 g");
+});
