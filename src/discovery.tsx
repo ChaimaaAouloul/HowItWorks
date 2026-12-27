@@ -2,23 +2,61 @@ import { useRef, useEffect, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { lessons, type Lesson } from "./lessons";
 
+const aliases: Record<string, string> = {
+  alveoli: "oxygen exchange air sacs",
+  bike: "bike gear ratios pedaling",
+  buoyancy: "ships boats floating sinking",
+  circuit: "electricity wiring ohm's law",
+  dam: "hydropower power station",
+  earthquake: "seismic waves seismology",
+  engine: "four stroke internal combustion gasoline petrol",
+  hearing: "ears sound eardrums",
+  heart: "blood circulation cardiac pump",
+  lift: "hydraulics car jack",
+  lungs: "breathing inhaling exhaling",
+  microphone: "mic recording audio",
+  motor: "dc motor electromagnetism",
+  orbit: "satellites gravity",
+  pen: "ball point writing ink",
+  photosynthesis: "plants sunlight",
+  pump: "reciprocating water pump",
+  rain: "water cycle rainfall",
+  refraction: "refraction snell's law bent straw",
+  speaker: "loudspeakers audio",
+  turnout: "railroad track train switch points",
+  zipper: "zip fastener",
+};
+
+function normalize(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[’']/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
 const index = lessons.map((item) => ({
   item,
-  title: item.title.toLowerCase(),
-  text: [
-    item.title,
-    item.category,
-    item.summary,
-    item.fact,
-    item.detail,
-    ...item.steps.flat(),
-  ]
-    .join(" ")
-    .toLowerCase(),
+  title: normalize(item.title),
+  text: normalize(
+    [
+      item.title,
+      aliases[item.id],
+      item.parameter[0],
+      item.category,
+      item.summary,
+      item.fact,
+      item.detail,
+      ...item.steps.flat(),
+    ].join(" "),
+  ),
 }));
 export function findLessons(query: string) {
-  const phrase = query.trim().toLowerCase();
-  if (!phrase) return lessons.slice();
+  if (!query.trim()) return lessons.slice();
+  const phrase = normalize(query)
+    .replace(/^how (?:does|do) (?:an? |the )?(.+) work$/, "$1")
+    .replace(/^how (?:an? |the )?(.+) works?$/, "$1");
+  if (!phrase) return [];
   const terms = phrase.split(/\s+/);
   function rank(title: string) {
     if (title === phrase) return 0;

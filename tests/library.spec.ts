@@ -536,3 +536,23 @@ test("railway switch routes share the approach and diverge after the blades", as
   await expect(stage).toContainText("1 · Straight");
   await expect(axle).toHaveAttribute("transform", / 114\)/);
 });
+
+test("both search boxes understand common names and how-it-works questions", async ({
+  page,
+}) => {
+  await page.goto("./#explore");
+  const catalog = page.getByRole("searchbox");
+  await catalog.fill("How does a bike work?");
+  await expect(page.locator("article h3").first()).toHaveText("Bicycle gears");
+  await catalog.fill("Snell's law");
+  await expect(page.locator("article h3").first()).toHaveText(
+    "Light entering water",
+  );
+  await catalog.fill("four-stroke petrol");
+  await expect(page.locator("article h3").first()).toHaveText("Car engines");
+  await page.getByRole("button", { name: "Search all topics" }).click();
+  const global = page.getByRole("dialog").getByRole("searchbox");
+  await global.fill("How do railroad switches work?");
+  await global.press("Enter");
+  await expect(page.locator("h1")).toHaveText("Railway switches");
+});
