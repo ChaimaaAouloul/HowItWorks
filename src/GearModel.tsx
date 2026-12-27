@@ -126,14 +126,20 @@ function assemble(canvas: HTMLCanvasElement) {
     render();
   });
   resize.observe(canvas);
-  controls.addEventListener("change", () => {
+  function updateView() {
     fitAssembly();
     render();
-  });
+  }
+  controls.addEventListener("change", updateView);
   return {
     reset() {
       gears.forEach((gear) => (gear.position.z = 0));
+      // OrbitControls emits change before restoring the camera orientation.
+      // Fit once the saved position, rotation and zoom are all in effect.
+      controls.removeEventListener("change", updateView);
       controls.reset();
+      controls.addEventListener("change", updateView);
+      updateView();
     },
     draw(angle: number, separation: number) {
       gears[0].rotation.z = -angle;

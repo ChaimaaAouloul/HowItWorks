@@ -107,3 +107,9 @@ Chromium endurance run on the 26-lesson build, revision bc86a62. Completed 78 tw
 The public 30-lesson release passed 240 paused-link round trips across four viewport sizes in both themes, including the parameter endpoints and playback speed. The earlier 28-lesson public audit generated and decoded 112 downloads. The subsequent local speed matrix stopped on Hydraulic lifts at 0.25×. Its clip lasted 41.61 seconds instead of the expected 48 during a gap in execution. A retry is running from that lesson onward. Next check how exports handle long pauses in rendering.
 
 There were 56–120 minute intervals between recorded pushes from 17:59 to 21:55 UTC. The requested 15-minute cadence was missed during these gaps. The new siphon lesson passed both viewport tests after adjusting the water seal and valve.
+
+## 2026-12-27T22:09:39Z
+
+The 32-lesson release passed all 118 local tests in an isolated snapshot after two tests compared a stale 31-lesson build to newer source. The public 320 px export check validated 128 files across those 32 lessons. GitHub Actions then deployed the screen reader updates and piston pump. The older local 0.25× video run retried Hydraulic lifts at 48.006 s but stopped on Zippers at 46.174 s. A fresh public recording check on the guarded build is running.
+
+The production gear retest confirmed framing during rotation, zoom and separation but exposed a first-reset zoom error. The new one-click screenshot comparison failed before the fix at both widths and passed after fitting the assembly only once OrbitControls finished resetting. Both missing-module recovery checks passed. Next retest the deployment.

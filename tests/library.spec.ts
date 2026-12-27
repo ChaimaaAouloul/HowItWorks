@@ -99,6 +99,12 @@ test("rotate and explode the gear assembly", async ({ page }) => {
   const canvas = page.locator("canvas");
   await expect(canvas).toBeVisible();
   const before = await canvas.screenshot();
+  const { width, height } = (await canvas.boundingBox())!;
+  await canvas.dragTo(canvas, {
+    sourcePosition: { x: width / 2, y: height / 2 },
+    targetPosition: { x: width / 2, y: height * 0.82 },
+  });
+  await page.mouse.wheel(0, -300);
   await page.getByLabel("Exploded view").press("End");
   await expect(page.getByLabel("Exploded view")).toHaveValue("80");
   await expect
@@ -106,10 +112,9 @@ test("rotate and explode the gear assembly", async ({ page }) => {
     .toBe(true);
   await page.getByText("Reset view").click();
   await expect(page.getByLabel("Exploded view")).toHaveValue("0");
-  await canvas.dragTo(canvas, {
-    sourcePosition: { x: 45, y: 40 },
-    targetPosition: { x: 132, y: 80 },
-  });
+  await expect
+    .poll(async () => (await canvas.screenshot()).equals(before))
+    .toBe(true);
   await page.getByText("2D diagram").click();
   await expect(page.locator(".stage")).toBeVisible();
 });
