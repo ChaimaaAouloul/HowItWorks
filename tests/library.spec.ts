@@ -258,3 +258,11 @@ test("recover from an unavailable 3D module after a deployment", async ({
   await expect(page.locator("canvas")).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("a shorter eyepiece increases angular magnification", async ({ page }) => {
+  await page.goto("./#telescope?p=60&at=0.8");
+  const stage = page.locator(".stage");
+  await expect(stage).toContainText("60 mm · 3.0×");
+  await page.getByLabel("Eyepiece focal length").press("Home");
+  await expect(stage).toContainText("20 mm · 9.0×");
+});
