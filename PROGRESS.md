@@ -81,3 +81,7 @@ Pages run 52106790417 succeeded. On the public site, intercepting the first gear
 Verified live gear framing at 320 and 1440 px after rotating and zooming, and verified that selecting a Hearing step at 320 px brings the diagram back into view. The telescope build initially failed a search test because “focal lens” now matches two topics. The updated test narrows the query before opening Cameras. All 86 local checks on that build passed after the fixes.
 
 Pages returned HTTP 200 with 27 lessons. Verified microphone polarity, telescope magnification and motor torque on the live build. Local axe scans of the 27 lessons in two themes at two widths returned zero violations under the selected WCAG tags across 108 scans. The previous 16-lesson endurance run ended with a playback timeout after the Seasons check. Its cause is unresolved. A new run on bc86a62 tracks frame gaps on the 26-lesson build. Next verify the zipper cutaway on Pages.
+
+## 2026-12-27T17:41:11.321Z
+
+Chromium endurance run on the 26-lesson build, revision bc86a62. Completed 43 two-loop playback checks with 43 fitting the viewport and 0 horizontal overflow observations. Latest case lift at 360 px and 1×. Next continue through the viewport and speed matrix.
