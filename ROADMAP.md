@@ -4,6 +4,7 @@
 
 - Follow light across an air–water boundary and compare angles using Snell’s law.
 - Follow a refrigerant through a compression cycle and compare heat removed with heat released.
+- Follow forces through a suspension bridge and vary the main cable sag.
 - Compare a moving-coil microphone with a speaker.
 - Change eyepieces in a refracting telescope and compare angular magnification.
 - Compare force and travel in a hydraulic lift or trace the inputs and outputs of photosynthesis.
@@ -22,7 +23,7 @@
 | Nature | Why do thunderstorms build tall clouds? |
 | Space | How does the Sun make light? |
 | Physics | When does light reflect completely inside glass? |
-| Infrastructure | Where do the forces in a suspension bridge go? |
+| Infrastructure | How does a water treatment plant remove suspended particles? |
 | Everyday objects | How does a microwave heat food? |
 | Manufacturing | What makes bread expand in the oven? |
 

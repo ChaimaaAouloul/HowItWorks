@@ -604,3 +604,16 @@ test("refrigerator releases the heat it removes plus compressor work", async ({
     /Expansion restriction.*pressure drops/i,
   );
 });
+
+test("suspension cable pull falls as sag increases", async ({ page }) => {
+  await page.goto("./#suspension?p=10&at=0.55");
+  const stage = page.locator(".stage");
+  const sag = page.getByRole("slider", { name: "Cable sag" });
+  await expect(stage).toContainText("10000 kN");
+  await sag.press("End");
+  await expect(stage).toContainText("2500 kN");
+  await page.getByLabel("Timeline").press("Home");
+  await expect(stage.locator("svg").first()).toHaveAccessibleDescription(
+    /Deck.*weight/i,
+  );
+});

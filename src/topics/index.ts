@@ -1,5 +1,6 @@
 import { vacuum } from "./vacuum";
 import { fridge } from "./fridge";
+import { suspension } from "./suspension";
 import { turnout } from "./turnout";
 import { alveoli } from "./alveoli";
 import { pump } from "./pump";
@@ -63,4 +64,5 @@ export const topics = [
   turnout,
   vacuum,
   fridge,
+  suspension,
 ];

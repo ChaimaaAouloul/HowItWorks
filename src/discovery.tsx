@@ -24,6 +24,7 @@ const aliases: Record<string, string> = {
   rain: "water cycle rainfall",
   refraction: "refraction snell's law bent straw",
   speaker: "loudspeakers audio",
+  suspension: "cable bridge golden gate bridge cable sag tension",
   turnout: "railroad track train switch points",
   zipper: "zip fastener",
 };
@@ -96,7 +97,8 @@ const connections: Record<string, string[]> = {
   dam: ["rain", "gears", "toilet"],
   toilet: ["dam", "lift", "buoyancy"],
   vacuum: ["pump", "lungs", "motor"],
-  bridge: ["lift", "friction", "dam"],
+  bridge: ["suspension", "lift", "dam"],
+  suspension: ["bridge", "lift", "turnout"],
   pen: ["gears", "glass", "zipper"],
   zipper: ["gears", "pen", "friction"],
   glass: ["camera", "pen", "papermaking"],
