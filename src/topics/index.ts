@@ -1,3 +1,4 @@
+import { pump } from "./pump";
 import { refraction } from "./refraction";
 import { toilet } from "./toilet";
 import { papermaking } from "./papermaking";
@@ -53,4 +54,5 @@ export const topics = [
   papermaking,
   toilet,
   refraction,
+  pump,
 ];

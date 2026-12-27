@@ -481,3 +481,22 @@ test("keyboard users can read the current step, component and parameter units", 
   await water.press("End");
   await expect(water).toHaveAttribute("aria-valuetext", "6 L");
 });
+
+test("piston pump valves alternate and swept volume scales with stroke", async ({
+  page,
+}) => {
+  await page.goto("./#pump?p=50&at=0.25");
+  const stage = page.locator(".stage");
+  const balls = stage.locator('circle[r="14"]');
+  await expect(stage).toContainText("62.8 mL per cycle");
+  await expect(balls.first()).toHaveAttribute("cy", "-9");
+  await expect(balls.last()).toHaveAttribute("cy", "-28");
+  await page.locator(".steps button").nth(1).click();
+  await expect(balls.last()).toHaveAttribute("cy", "-9");
+  await page.locator(".steps button").last().click();
+  await expect(balls.first()).toHaveAttribute("cy", "-28");
+  await page.getByLabel("Stroke length").press("Home");
+  await expect(stage).toContainText("12.6 mL per cycle");
+  await page.getByLabel("Stroke length").press("End");
+  await expect(stage).toContainText("75.4 mL per cycle");
+});

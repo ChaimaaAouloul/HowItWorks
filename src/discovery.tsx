@@ -35,7 +35,8 @@ export function findLessons(query: string) {
 const connections: Record<string, string[]> = {
   gears: ["engine", "pendulum", "bike"],
   bike: ["gears", "lift", "engine"],
-  lift: ["dam", "engine", "gears"],
+  lift: ["dam", "engine", "pump"],
+  pump: ["lift", "engine", "toilet"],
   buoyancy: ["lift", "dam", "rain"],
   friction: ["bike", "lift", "pendulum"],
   rocket: ["orbit", "engine", "seasons"],

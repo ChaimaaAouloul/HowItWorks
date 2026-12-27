@@ -14,7 +14,7 @@
 
 | Area | Question to model |
 | --- | --- |
-| Machines | How does a reciprocating pump move water? |
+| Machines | How does a refrigerator transfer heat out of its cabinet? |
 | Transportation | How does a train switch route at a junction? |
 | Technology | How does a battery drive an electric circuit? |
 | Human body | Where does oxygen move from the lungs into the blood? |
