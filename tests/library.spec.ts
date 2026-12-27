@@ -404,3 +404,30 @@ test("paper dryer conserves dry fiber mass", async ({ page }) => {
   await page.getByLabel("Water after pressing").press("End");
   await expect(stage).toContainText("171.4 g");
 });
+
+test("discard an interrupted recording when the device sleeps", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const now = Date.now;
+    const start = MediaRecorder.prototype.start;
+    MediaRecorder.prototype.start = function (timeslice) {
+      start.call(this, timeslice);
+      setTimeout(() => {
+        Date.now = () => now() + 5000;
+      }, 100);
+    };
+  });
+  const downloads: string[] = [];
+  page.on("download", (download) =>
+    downloads.push(download.suggestedFilename()),
+  );
+  await page.goto("./#lift?speed=0.25");
+  const button = page.getByRole("button", { name: "Vertical video" });
+  await button.click();
+  await expect(page.locator(".actions").getByRole("status")).toContainText(
+    "Recording interrupted",
+  );
+  await expect(button).toBeEnabled();
+  expect(downloads).toEqual([]);
+});

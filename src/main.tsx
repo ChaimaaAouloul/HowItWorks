@@ -28,7 +28,12 @@ import "@fontsource-variable/space-grotesk";
 import "./style.css";
 import { lessons, type Lesson } from "./lessons";
 import { Art } from "./Art";
-import { downloadCard, downloadAnimation, downloadVideo } from "./export";
+import {
+  downloadCard,
+  downloadAnimation,
+  downloadVideo,
+  RecordingInterrupted,
+} from "./export";
 
 const supportsVideo =
   typeof MediaRecorder !== "undefined" &&
@@ -288,12 +293,11 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
         await downloadVideo(item, value, speed, video.current!.signal);
       else await downloadAnimation(item, value, speed);
       notify("Download ready");
-    } catch {
-      notify(
-        video.current?.signal.aborted
-          ? "Video canceled"
-          : "Export failed. Try again in a modern browser.",
-      );
+    } catch (error) {
+      if (video.current?.signal.aborted) notify("Video canceled");
+      else if (error instanceof RecordingInterrupted)
+        notify("Recording interrupted. Keep the tab active and try again.");
+      else notify("Export failed. Try again in a modern browser.");
     } finally {
       video.current = null;
       setBusy(null);

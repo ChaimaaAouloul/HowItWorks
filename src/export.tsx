@@ -141,6 +141,8 @@ async function portraitFrame(
   wrapText(ctx, explanation, 42, 870, 580, 41);
 }
 
+export class RecordingInterrupted extends Error {}
+
 export async function downloadVideo(
   item: Lesson,
   value: number,
@@ -195,9 +197,18 @@ export async function downloadVideo(
     recorder.start();
     try {
       const start = performance.now();
+      let previous = start;
+      let wallTime = Date.now();
       while (!signal.aborted && !failed) {
         await new Promise((resolve) => setTimeout(resolve, 1000 / 24));
         const now = performance.now();
+        const currentWallTime = Date.now();
+        // Some browsers pause the monotonic clock while the device sleeps.
+        // A long gap would skip a portion of the real-time recording.
+        if (now - previous > 1000 || currentWallTime - wallTime > 1000)
+          throw new RecordingInterrupted();
+        previous = now;
+        wallTime = currentWallTime;
         const t = Math.max(0, (now - start) / duration);
         if (t >= 1 || signal.aborted) break;
         await render(t);
