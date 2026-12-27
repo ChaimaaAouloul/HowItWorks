@@ -28,13 +28,33 @@ import "@fontsource-variable/space-grotesk";
 import "./style.css";
 import { lessons, type Lesson } from "./lessons";
 import { Art } from "./Art";
+import { downloadCard, downloadAnimation, downloadVideo } from "./export";
 
 const supportsVideo =
   typeof MediaRecorder !== "undefined" &&
   typeof HTMLCanvasElement.prototype.captureStream === "function" &&
   typeof MediaRecorder.isTypeSupported === "function";
 
-const GearModel = lazy(() => import("./GearModel"));
+function ModelUnavailable() {
+  function refresh() {
+    const url = new URL(location.href);
+    url.searchParams.set("refresh", Date.now().toString());
+    location.replace(url);
+  }
+  return (
+    <div className="model-error">
+      <p role="alert">
+        The 3D model couldn’t load. Choose the 2D diagram above or reload for
+        the latest version.
+      </p>
+      <button onClick={refresh}>Reload lesson</button>
+    </div>
+  );
+}
+
+const GearModel = lazy(() =>
+  import("./GearModel").catch(() => ({ default: ModelUnavailable })),
+);
 function useStored<T>(key: string, initial: T) {
   const [value, set] = useState<T>(() => {
     try {
@@ -228,8 +248,6 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
         : "Preparing " + type + "…",
     );
     try {
-      const { downloadCard, downloadAnimation, downloadVideo } =
-        await import("./export");
       if (type === "card")
         await downloadCard(item, canvas.current!.querySelector("svg")!);
       else if (type === "video")

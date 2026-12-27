@@ -61,3 +61,9 @@ Chromium endurance run on the 16-lesson build, revision b7111fb. Completed 98 tw
 Pages served 21 lessons with HTTP 200. Checked wheel turns at 14 and 34 rear teeth, 0 and 19.62 N of buoyancy, and keyboard skip on the live site. The local friction model passed both threshold tests. Global search prioritizes title matches, and the arrow navigation regression passed three repeats per viewport after waiting for the lesson heading before sending Ctrl+K.
 
 The separate 16-lesson playback run recorded 103 cases, with 0 overflow observations. The log shows roughly hourly gaps between checkpoints from 08:54 to 11:55 UTC, so the 15-minute cadence was missed. Next verify the deployed friction model and title ranking.
+
+## 2026-12-27T12:13:10Z
+
+Verified the public friction threshold, search ranking and keyboard results. The local export audit generated 92 valid files across 23 lessons, and a public check verified all four formats on Bicycle gears, Friction and Hearing. Pages deployed Beam bridges after its load-distribution checks passed.
+
+Desktop usability testing exposed a blank screen when a tab from an earlier release tried to load the old 3D module after deployment. Resource timing confirmed the module request returned 404. The fix keeps the navigation and 2D diagram usable, offers a fresh reload that retains simulation parameters and isolates the lazy viewer from lesson code. A build with only the bridge title changed produced a byte-identical 3D module. Eight targeted desktop and mobile checks passed, including simulated 404 recovery. Next verify the public build and rerun the interrupted usability checks.

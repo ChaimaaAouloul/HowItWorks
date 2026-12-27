@@ -233,3 +233,28 @@ test("a bridge distributes a truck load between the supports", async ({
   await expect(stage.getByText("98.1 kN", { exact: true })).toBeVisible();
   await expect(stage.getByText("0.0 kN", { exact: true })).toBeVisible();
 });
+
+test("recover from an unavailable 3D module after a deployment", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.route(
+    "**/GearModel-*.js",
+    (route) => route.fulfill({ status: 404, body: "Missing" }),
+    { times: 1 },
+  );
+  await page.goto("./#gears?p=7&at=0.25");
+  await page.getByText("3D model", { exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText("couldn’t load");
+  await expect(page.getByRole("navigation")).toBeVisible();
+  await page.getByText("2D diagram", { exact: true }).click();
+  await expect(page.locator(".stage")).toBeVisible();
+  await page.getByText("3D model", { exact: true }).click();
+  await page.getByText("Reload lesson").click();
+  await expect(page).toHaveURL(/refresh=\d+#gears\?p=7&at=0.25/);
+  await expect(page.locator(".parameter input")).toHaveValue("7");
+  await page.getByText("3D model", { exact: true }).click();
+  await expect(page.locator("canvas")).toBeVisible();
+  expect(errors).toEqual([]);
+});
