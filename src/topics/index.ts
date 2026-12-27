@@ -1,3 +1,4 @@
+import { earthquake } from "./earthquake";
 import { zipper } from "./zipper";
 import { motor } from "./motor";
 import { microphone } from "./microphone";
@@ -45,4 +46,5 @@ export const topics = [
   microphone,
   motor,
   zipper,
+  earthquake,
 ];

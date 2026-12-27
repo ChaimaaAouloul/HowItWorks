@@ -54,6 +54,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Technology | [Dynamic microphones](https://chaimaaaouloul.github.io/HowItWorks/#microphone?p=100&at=0.125) · Pause at the instant the moving coil reverses |
 | Machines | [Electric motors](https://chaimaaaouloul.github.io/HowItWorks/#motor?p=6&at=0.2) · Follow a split ring through a half turn |
 | Everyday objects | [Zippers](https://chaimaaaouloul.github.io/HowItWorks/#zipper) · Look through a slider to see the teeth mesh |
+| Nature | [Earthquake waves](https://chaimaaaouloul.github.io/HowItWorks/#earthquake?p=90&at=0.4) · Compare P and S wave arrival times |
 | Everyday objects | [Ballpoint pens](https://chaimaaaouloul.github.io/HowItWorks/#pen) · Compare tip diameters |
 | Manufacturing | [Float glass](https://chaimaaaouloul.github.io/HowItWorks/#glass) · Draw a thinner ribbon |
 

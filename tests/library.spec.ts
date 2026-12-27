@@ -382,3 +382,15 @@ test("catalog filters survive reload and Back from a lesson", async ({
   await expect(page).toHaveURL(/#explore$/);
   await expect(page.locator("article")).toHaveCount(lessons.length);
 });
+
+test("earthquake arrival gap increases with station distance", async ({
+  page,
+}) => {
+  await page.goto("./#earthquake?p=30&at=0.4");
+  const stage = page.locator(".stage");
+  await expect(stage).toContainText("Gap · 4.0 s");
+  await page.getByLabel("Station distance").press("End");
+  await expect(stage).toContainText("P · 30.0 s");
+  await expect(stage).toContainText("S · 50.0 s");
+  await expect(stage).toContainText("Gap · 20.0 s");
+});
