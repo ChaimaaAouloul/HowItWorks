@@ -89,3 +89,7 @@ Chromium endurance run on the 26-lesson build, revision bc86a62. Completed 43 tw
 ## 2026-12-27T17:54:23.843Z
 
 Chromium endurance run on the 26-lesson build, revision bc86a62. Completed 63 two-loop playback checks with 63 fitting the viewport and 0 horizontal overflow observations. Latest case camera at 375 px and 1×. Next continue through the viewport and speed matrix.
+
+## 2026-12-27T18:55:07.933Z
+
+Chromium endurance run on the 26-lesson build, revision bc86a62. Completed 75 two-loop playback checks with 75 fitting the viewport and 0 horizontal overflow observations. Latest case bridge at 375 px and 0.25×. Next continue through the viewport and speed matrix.
