@@ -587,3 +587,20 @@ test("video export is hidden when the browser cannot encode a supported format",
     page.getByRole("button", { name: "GIF", exact: true }),
   ).toBeVisible();
 });
+
+test("refrigerator releases the heat it removes plus compressor work", async ({
+  page,
+}) => {
+  await page.goto("./#fridge?p=3");
+  const stage = page.locator(".stage");
+  const removed = page.getByRole("slider", { name: "Heat removed" });
+  await expect(stage).toContainText("3 kJ removed + 1 kJ work = 4 kJ released");
+  await removed.press("Home");
+  await expect(stage).toContainText("1 kJ removed + 1 kJ work = 2 kJ released");
+  await removed.press("End");
+  await expect(stage).toContainText("5 kJ removed + 1 kJ work = 6 kJ released");
+  await page.getByRole("button", { name: /drop the pressure/i }).click();
+  await expect(stage.locator("svg").first()).toHaveAccessibleDescription(
+    /Expansion restriction.*pressure drops/i,
+  );
+});

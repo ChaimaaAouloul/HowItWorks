@@ -113,3 +113,9 @@ There were 56–120 minute intervals between recorded pushes from 17:59 to 21:55
 The 32-lesson release passed all 118 local tests in an isolated snapshot after two tests compared a stale 31-lesson build to newer source. The public 320 px export check validated 128 files across those 32 lessons. GitHub Actions then deployed the screen reader updates and piston pump. The older local 0.25× video run retried Hydraulic lifts at 48.006 s but stopped on Zippers at 46.174 s. A fresh public recording check on the guarded build is running.
 
 The production gear retest confirmed framing during rotation, zoom and separation but exposed a first-reset zoom error. The new one-click screenshot comparison failed before the fix at both widths and passed after fitting the assembly only once OrbitControls finished resetting. Both missing-module recovery checks passed. Next retest the deployment.
+
+## 2026-12-27T22:39:43Z
+
+The vacuum release deployed with 36 lessons. Firefox passed 61 checks. WebKit passed 62 of 63 on a run that started before the public catalog updated, then passed the remaining catalog-count check against the deployed release. The Linux WebKit build had no MediaRecorder API. The player now bases video export availability on both canvas capture and an available encoder. Six desktop and mobile checks passed for this change, cancellation and interruption recovery.
+
+The refrigerator cycle passed eight targeted checks, including the 1–5 kJ parameter endpoints and a screen reader description for the expansion step. The public recording matrix has completed 24 lesson recordings at 0.25×. Next verify the refrigerator deployment and continue the speed matrix.
