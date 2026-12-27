@@ -556,3 +556,18 @@ test("both search boxes understand common names and how-it-works questions", asy
   await global.press("Enter");
   await expect(page.locator("h1")).toHaveText("Railway switches");
 });
+
+test("vacuum fan keeps spinning as bag resistance reduces relative airflow", async ({
+  page,
+}) => {
+  await page.goto("./#vacuum?p=1&at=0.7");
+  const stage = page.locator(".stage");
+  await expect(stage).toContainText("100% of baseline");
+  const fan = stage.locator('g[transform^="translate(307 115)"]');
+  const angle = await fan.getAttribute("transform");
+  await page.getByRole("slider", { name: "Bag resistance" }).press("End");
+  await expect(stage).toContainText("17% of baseline");
+  await expect(fan).toHaveAttribute("transform", angle!);
+  await page.getByLabel("Timeline").press("ArrowRight");
+  await expect(fan).not.toHaveAttribute("transform", angle!);
+});

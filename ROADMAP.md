@@ -22,7 +22,7 @@
 | Space | How does the Sun make light? |
 | Physics | When does light reflect completely inside glass? |
 | Infrastructure | Where do the forces in a suspension bridge go? |
-| Everyday objects | How does a vacuum cleaner move dust? |
+| Everyday objects | How does a microwave heat food? |
 | Manufacturing | What makes bread expand in the oven? |
 
 ## Quality goals

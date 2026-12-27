@@ -93,6 +93,7 @@ const connections: Record<string, string[]> = {
   motor: ["circuit", "speaker", "gears"],
   dam: ["rain", "gears", "toilet"],
   toilet: ["dam", "lift", "buoyancy"],
+  vacuum: ["pump", "lungs", "motor"],
   bridge: ["lift", "friction", "dam"],
   pen: ["gears", "glass", "zipper"],
   zipper: ["gears", "pen", "friction"],
