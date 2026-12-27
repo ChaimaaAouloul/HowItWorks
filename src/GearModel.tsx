@@ -75,7 +75,7 @@ function assemble(canvas: HTMLCanvasElement) {
   camera.position.set(40, 210, 540);
   const controls = new OrbitControls(camera, canvas);
   controls.enablePan = false;
-  controls.minZoom = 0.7;
+  controls.minZoom = 0.6;
   controls.maxZoom = 2.4;
   controls.update();
   controls.saveState();
@@ -97,8 +97,7 @@ function assemble(canvas: HTMLCanvasElement) {
     axle.position.x = gear.position.x;
     pair.add(axle, gear);
   });
-  // Fit once when the user pulls the wheels apart. Leave subsequent
-  // zoom gestures free to inspect individual teeth.
+  // Limit zoom using the projected bounds of the rotating wheels and shafts.
   function fitAssembly() {
     camera.updateMatrixWorld();
     const center = new Vector3();
@@ -127,15 +126,21 @@ function assemble(canvas: HTMLCanvasElement) {
     render();
   });
   resize.observe(canvas);
-  controls.addEventListener("change", render);
+  controls.addEventListener("change", () => {
+    fitAssembly();
+    render();
+  });
   return {
-    reset: () => controls.reset(),
+    reset() {
+      gears.forEach((gear) => (gear.position.z = 0));
+      controls.reset();
+    },
     draw(angle: number, separation: number) {
       gears[0].rotation.z = -angle;
       gears[1].rotation.z = Math.PI / 8 + angle * 2;
       if (gears[0].position.z !== separation) {
         gears.forEach((gear) => (gear.position.z = separation));
-        if (separation > 0) fitAssembly();
+        fitAssembly();
       }
       render();
     },

@@ -270,3 +270,14 @@ test("a shorter eyepiece increases angular magnification", async ({ page }) => {
   await page.getByLabel("Eyepiece focal length").press("Home");
   await expect(stage).toContainText("20 mm · 9.0×");
 });
+
+test("selecting a step brings its illustration back into view", async ({
+  page,
+}) => {
+  await page.goto("./#hearing");
+  const step = page.locator(".steps button").last();
+  await step.evaluate((button) => button.scrollIntoView());
+  await step.click();
+  await expect(step).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".stage")).toBeInViewport({ ratio: 0.99 });
+});

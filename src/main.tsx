@@ -193,6 +193,7 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
     const timer = setTimeout(() => notify(""), 3000);
     return () => clearTimeout(timer);
   }, [notice]);
+  const panel = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
   const position = Number(params.get("at"));
   const snapshot =
@@ -289,7 +290,7 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
       </div>
       <p>{item.summary}</p>
       <div className="player">
-        <div className="panel">
+        <div className="panel" ref={panel}>
           {item.id === "gears" && (
             <div className="mode">
               <button aria-pressed={!model} onClick={() => showModel(false)}>
@@ -372,6 +373,10 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
               aria-pressed={active === i}
               onClick={() => {
                 play(false);
+                const diagram = panel.current?.querySelector(
+                  model ? "canvas" : ".stage",
+                );
+                diagram?.scrollIntoView({ block: "nearest" });
                 seek(item.stepTimes?.[i] ?? (i + 0.5) / item.steps.length);
               }}
             >
