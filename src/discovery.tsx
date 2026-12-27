@@ -26,6 +26,7 @@ const connections: Record<string, string[]> = {
   gears: ["engine", "pendulum", "bike"],
   bike: ["gears", "lift", "engine"],
   lift: ["dam", "engine", "gears"],
+  buoyancy: ["lift", "dam", "rain"],
   rocket: ["orbit", "engine", "seasons"],
   lungs: ["heart", "speaker", "waves"],
   orbit: ["rocket", "eclipse", "seasons"],

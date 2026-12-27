@@ -1,3 +1,4 @@
+import { buoyancy } from "./buoyancy";
 import { bike } from "./bike";
 import { circuit } from "./circuit";
 import { lift } from "./lift";
@@ -29,4 +30,5 @@ export const topics = [
   lift,
   circuit,
   bike,
+  buoyancy,
 ];

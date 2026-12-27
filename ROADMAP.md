@@ -12,12 +12,12 @@
 | Area | Question to model |
 | --- | --- |
 | Machines | What reverses current in a brushed motor? |
-| Transportation | How does a bicycle change the distance traveled per pedal turn? |
+| Transportation | How does a train switch route at a junction? |
 | Technology | How does a microphone convert sound to voltage? |
 | Human body | Where does oxygen move from the lungs into the blood? |
 | Nature | Why do thunderstorms build tall clouds? |
 | Space | How does the Sun make light? |
-| Physics | How does buoyancy change with displaced volume? |
+| Physics | How does static friction respond to a growing push? |
 | Infrastructure | Where do the forces in a suspension bridge go? |
 | Everyday objects | How does a zipper slider bring two rows of teeth together? |
 | Manufacturing | What makes bread expand in the oven? |
