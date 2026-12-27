@@ -2,6 +2,7 @@
 
 ## Available
 
+- Follow light across an air–water boundary and compare angles using Snell’s law.
 - Compare a moving-coil microphone with a speaker.
 - Change eyepieces in a refracting telescope and compare angular magnification.
 - Compare force and travel in a hydraulic lift or trace the inputs and outputs of photosynthesis.
@@ -19,7 +20,7 @@
 | Human body | Where does oxygen move from the lungs into the blood? |
 | Nature | Why do thunderstorms build tall clouds? |
 | Space | How does the Sun make light? |
-| Physics | Why does light bend at a water surface? |
+| Physics | When does light reflect completely inside glass? |
 | Infrastructure | Where do the forces in a suspension bridge go? |
 | Everyday objects | How does a vacuum cleaner move dust? |
 | Manufacturing | What makes bread expand in the oven? |

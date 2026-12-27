@@ -431,3 +431,16 @@ test("discard an interrupted recording when the device sleeps", async ({
   await expect(button).toBeEnabled();
   expect(downloads).toEqual([]);
 });
+
+test("refraction preserves normal incidence and bends oblique rays toward the normal", async ({
+  page,
+}) => {
+  await page.goto("./#refraction?p=30&at=0.3");
+  const stage = page.locator(".stage");
+  await expect(stage).toContainText("Water · 22.0°");
+  const angle = page.locator(".parameter input");
+  await angle.press("Home");
+  await expect(stage).toContainText("Water · 0.0°");
+  await angle.press("End");
+  await expect(stage).toContainText("Water · 47.6°");
+});
