@@ -1,3 +1,4 @@
+import { zipper } from "./zipper";
 import { motor } from "./motor";
 import { microphone } from "./microphone";
 import { telescope } from "./telescope";
@@ -43,4 +44,5 @@ export const topics = [
   telescope,
   microphone,
   motor,
+  zipper,
 ];

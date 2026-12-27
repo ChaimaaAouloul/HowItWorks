@@ -21,7 +21,7 @@
 | Space | How does the Sun make light? |
 | Physics | Why does light bend at a water surface? |
 | Infrastructure | Where do the forces in a suspension bridge go? |
-| Everyday objects | How does a zipper slider bring two rows of teeth together? |
+| Everyday objects | How does a vacuum cleaner move dust? |
 | Manufacturing | What makes bread expand in the oven? |
 
 ## Quality goals

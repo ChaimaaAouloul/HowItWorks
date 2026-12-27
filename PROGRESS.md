@@ -75,3 +75,9 @@ Chromium endurance run on the 16-lesson build, revision b7111fb. Completed 134 t
 ## 2026-12-27T16:55:51Z
 
 Pages run 52106790417 succeeded. On the public site, intercepting the first gear module request produced a 404 followed by a real 200 after recovery, with no page errors. A separate same-profile tab blanked before a hard reload. Its asset revision is unknown. After reload the controls worked, but rotation, zoom and full separation clipped the wheels. Next fit the exploded assembly to the viewport and check the new build. The interval since 14:55 UTC exceeded the requested 15 minutes.
+
+## 2026-12-27T17:20:35Z
+
+Verified live gear framing at 320 and 1440 px after rotating and zooming, and verified that selecting a Hearing step at 320 px brings the diagram back into view. The telescope build initially failed a search test because “focal lens” now matches two topics. The updated test narrows the query before opening Cameras. All 86 local checks on that build passed after the fixes.
+
+Pages returned HTTP 200 with 27 lessons. Verified microphone polarity, telescope magnification and motor torque on the live build. Local axe scans of the 27 lessons in two themes at two widths returned zero violations under the selected WCAG tags across 108 scans. The previous 16-lesson endurance run ended with a playback timeout after the Seasons check. Its cause is unresolved. A new run on bc86a62 tracks frame gaps on the 26-lesson build. Next verify the zipper cutaway on Pages.

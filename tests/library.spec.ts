@@ -310,3 +310,14 @@ test("motor torque falls to zero and recovers after commutation", async ({
     ).toBeVisible();
   }
 });
+
+test("zipper reaches its selected travel and reverses", async ({ page }) => {
+  await page.goto("./#zipper?p=290&at=0.5");
+  const stage = page.locator(".stage");
+  await expect(stage).toContainText("290 mm");
+  await page.getByLabel("Maximum travel").press("Home");
+  await expect(stage).toContainText("50 mm");
+  await page.locator(".steps button").last().click();
+  await expect(stage).toContainText("17 mm");
+  await expect(stage).toContainText("Wedge");
+});
