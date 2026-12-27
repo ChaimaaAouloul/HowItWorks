@@ -1,3 +1,4 @@
+import { circuit } from "./circuit";
 import { lift } from "./lift";
 import { photosynthesis } from "./photosynthesis";
 import { seasons } from "./seasons";
@@ -25,4 +26,5 @@ export const topics = [
   seasons,
   photosynthesis,
   lift,
+  circuit,
 ];
