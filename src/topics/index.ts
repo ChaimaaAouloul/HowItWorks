@@ -1,3 +1,4 @@
+import { microphone } from "./microphone";
 import { telescope } from "./telescope";
 import { bridge } from "./bridge";
 import { hearing } from "./hearing";
@@ -39,4 +40,5 @@ export const topics = [
   hearing,
   bridge,
   telescope,
+  microphone,
 ];

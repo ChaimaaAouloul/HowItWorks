@@ -2,6 +2,7 @@
 
 ## Available
 
+- Compare a moving-coil microphone with a speaker.
 - Change eyepieces in a refracting telescope and compare angular magnification.
 - Compare force and travel in a hydraulic lift or trace the inputs and outputs of photosynthesis.
 - Explore all ten subject areas, bookmark lessons and track solved quizzes.
@@ -14,7 +15,7 @@
 | --- | --- |
 | Machines | What reverses current in a brushed motor? |
 | Transportation | How does a train switch route at a junction? |
-| Technology | How does a microphone convert sound to voltage? |
+| Technology | How does a battery drive an electric circuit? |
 | Human body | Where does oxygen move from the lungs into the blood? |
 | Nature | Why do thunderstorms build tall clouds? |
 | Space | How does the Sun make light? |

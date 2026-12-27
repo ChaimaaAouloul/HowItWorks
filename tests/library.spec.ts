@@ -281,3 +281,18 @@ test("selecting a step brings its illustration back into view", async ({
   await expect(step).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".stage")).toBeInViewport({ ratio: 0.99 });
 });
+
+test("microphone voltage changes sign and vanishes at a turning point", async ({
+  page,
+}) => {
+  const stage = page.locator(".stage");
+  await page.goto("./#microphone?p=100&at=0.125");
+  await expect(stage.getByText("0% of peak", { exact: true })).toBeVisible();
+  await page.getByLabel("Timeline").press("Home");
+  await expect(stage.getByText("100% of peak", { exact: true })).toBeVisible();
+  await page.goto("./#microphone?p=100&at=0.25");
+  await page.reload();
+  await expect(stage.getByText("-100% of peak", { exact: true })).toBeVisible();
+  await page.getByLabel("Vibration amplitude").press("Home");
+  await expect(stage.getByText("0% of peak", { exact: true })).toBeVisible();
+});
