@@ -71,3 +71,7 @@ Desktop usability testing exposed a blank screen when a tab from an earlier rele
 ## 2026-12-27T14:55:08.423Z
 
 Chromium endurance run on the 16-lesson build, revision b7111fb. Completed 134 two-loop playback checks with 134 fitting the viewport and 0 horizontal overflow observations. Latest case speaker at 680 px and 0.5×. Next continue through the viewport and speed matrix.
+
+## 2026-12-27T16:55:51Z
+
+Pages run 52106790417 succeeded. On the public site, intercepting the first gear module request produced a 404 followed by a real 200 after recovery, with no page errors. A separate same-profile tab blanked before a hard reload. Its asset revision is unknown. After reload the controls worked, but rotation, zoom and full separation clipped the wheels. Next fit the exploded assembly to the viewport and check the new build. The interval since 14:55 UTC exceeded the requested 15 minutes.
