@@ -1,3 +1,4 @@
+import { friction } from "./friction";
 import { buoyancy } from "./buoyancy";
 import { bike } from "./bike";
 import { circuit } from "./circuit";
@@ -31,4 +32,5 @@ export const topics = [
   circuit,
   bike,
   buoyancy,
+  friction,
 ];

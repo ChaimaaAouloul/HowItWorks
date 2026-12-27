@@ -42,6 +42,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Nature | [Photosynthesis](https://chaimaaaouloul.github.io/HowItWorks/#photosynthesis) · Follow water and carbon through a leaf |
 | Physics | [Electric circuits](https://chaimaaaouloul.github.io/HowItWorks/#circuit?p=3) · Double the voltage and compare heating power |
 | Physics | [Buoyancy](https://chaimaaaouloul.github.io/HowItWorks/#buoyancy?p=20&at=0.999) · Weigh the displaced water |
+| Physics | [Friction](https://chaimaaaouloul.github.io/HowItWorks/#friction?p=100&at=0.5) · Step past the threshold for sliding |
 | Physics | [Traveling waves](https://chaimaaaouloul.github.io/HowItWorks/#waves) · Follow one bead on a rope |
 | Physics | [Pendulums](https://chaimaaaouloul.github.io/HowItWorks/#pendulum) · Compare the periods of two swinging weights |
 | Technology | [Speakers](https://chaimaaaouloul.github.io/HowItWorks/#speaker) · Turn up the amplitude |

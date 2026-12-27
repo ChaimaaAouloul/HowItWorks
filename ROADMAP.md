@@ -17,7 +17,7 @@
 | Human body | Where does oxygen move from the lungs into the blood? |
 | Nature | Why do thunderstorms build tall clouds? |
 | Space | How does the Sun make light? |
-| Physics | How does static friction respond to a growing push? |
+| Physics | How do lenses combine in a telescope? |
 | Infrastructure | Where do the forces in a suspension bridge go? |
 | Everyday objects | How does a zipper slider bring two rows of teeth together? |
 | Manufacturing | What makes bread expand in the oven? |

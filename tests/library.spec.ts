@@ -171,3 +171,18 @@ test("skip the header without changing lessons", async ({ page }) => {
   ).toBeVisible();
   await expect(page).toHaveURL(/#gears$/);
 });
+
+test("friction changes from static to kinetic just past the limit", async ({
+  page,
+}) => {
+  await page.goto("./#friction?p=100&at=0.5");
+  const stage = page.locator(".stage");
+  await expect(stage).toContainText("At rest");
+  await expect(stage).toContainText("Push 50.0 N · Friction 50.0 N");
+  await page.getByLabel("Timeline").press("ArrowRight");
+  await expect(stage).toContainText("Sliding");
+  await expect(stage).toContainText("Push 50.1 N · Friction 30.0 N");
+  await page.locator(".parameter input").press("Home");
+  await expect(stage).toContainText("At rest");
+  await expect(stage).toContainText("Push 0.0 N · Friction 0.0 N");
+});
