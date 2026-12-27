@@ -150,11 +150,19 @@ function Feature() {
     </section>
   );
 }
-function Save({ saved, toggle }: { saved: boolean; toggle: () => void }) {
+function Save({
+  saved,
+  toggle,
+  title,
+}: {
+  saved: boolean;
+  toggle: () => void;
+  title: string;
+}) {
   return (
     <button
       className="save"
-      aria-label={saved ? "Remove bookmark" : "Bookmark"}
+      aria-label={saved ? "Remove bookmark for " + title : "Bookmark " + title}
       aria-pressed={saved}
       onClick={toggle}
     >
@@ -193,6 +201,7 @@ function Cards({
             </div>
           </a>
           <Save
+            title={item.title}
             saved={saved.includes(item.id)}
             toggle={() => toggle(item.id)}
           />
@@ -488,10 +497,11 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
     </>
   );
 }
+const categories = ["All", ...new Set(lessons.map((l) => l.category))];
+
 function App() {
   const [hash, go] = useState(location.hash);
-  const [query, search] = useState("");
-  const [category, filter] = useState("All");
+
   const [dark, theme] = useStored("dark", readTheme);
   const [saved, save] = useStored("saved", readLessonIds);
   const [done, finish] = useStored("done", readLessonIds);
@@ -505,8 +515,6 @@ function App() {
   useEffect(() => {
     function change() {
       go(location.hash);
-      search("");
-      filter("All");
       window.scrollTo(0, 0);
     }
     window.addEventListener("hashchange", change);
@@ -518,13 +526,29 @@ function App() {
   useEffect(() => {
     document.title = (item?.title ?? "Explore") + " · HowItWorks";
   }, [item]);
+  const filters = new URLSearchParams(hash.split("?")[1]);
+  const query = filters.get("q") ?? "";
+  const category =
+    categories.find((c) => c === filters.get("category")) ?? "All";
+
+  function updateFilters(term: string, selected: string) {
+    const params = new URLSearchParams();
+    if (selected !== "All") params.set("category", selected);
+    if (term) params.set("q", term);
+    const route = library ? id : "explore";
+    const next = "#" + route + (params.size ? "?" + params : "");
+    // Keep a single history entry for edits, so Back restores the full search.
+    history.replaceState(history.state, "", next);
+    go(next);
+  }
+
   const items = findLessons(query).filter(
     (l) =>
       (id !== "saved" || saved.includes(l.id)) &&
       (id !== "progress" || done.includes(l.id)) &&
       (category === "All" || category === l.category),
   );
-  const categories = ["All", ...new Set(lessons.map((l) => l.category))];
+
   const props = { saved, done, toggle };
   return (
     <>
@@ -583,7 +607,11 @@ function App() {
               <a href="#explore">
                 <ArrowLeft /> All topics
               </a>
-              <Save saved={saved.includes(id)} toggle={() => toggle(id)} />
+              <Save
+                title={item.title}
+                saved={saved.includes(id)}
+                toggle={() => toggle(id)}
+              />
             </div>
             <Player
               key={hash}
@@ -614,22 +642,30 @@ function App() {
                     placeholder="Search topics..."
                     aria-label="Search topics"
                     value={query}
-                    onChange={(e) => search(e.target.value)}
+                    onChange={(e) => updateFilters(e.target.value, category)}
                   />
                 </label>
               </div>
               {id === "progress" && (
                 <p>
                   {done.length} of {lessons.length} quizzes solved{" "}
-                  <progress value={done.length} max={lessons.length} />
+                  <progress
+                    aria-label="Quizzes solved"
+                    value={done.length}
+                    max={lessons.length}
+                  />
                 </p>
               )}
-              <div className="filters">
+              <div
+                className="filters"
+                role="group"
+                aria-label="Filter by category"
+              >
                 {categories.map((c) => (
                   <button
                     key={c}
                     aria-pressed={category === c}
-                    onClick={() => filter(c)}
+                    onClick={() => updateFilters(query, c)}
                   >
                     {c}
                   </button>
@@ -647,12 +683,7 @@ function App() {
               ) : (
                 <div className="empty">
                   {query || category !== "All" ? (
-                    <button
-                      onClick={() => {
-                        filter("All");
-                        search("");
-                      }}
-                    >
+                    <button onClick={() => updateFilters("", "All")}>
                       No results · Clear filters
                     </button>
                   ) : (

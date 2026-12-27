@@ -345,8 +345,40 @@ test("recover older progress and sync bookmarks across tabs", async ({
   await page.getByLabel("Bookmark").click();
   await expect(other.locator("article")).toHaveCount(1);
   await other.getByLabel("Remove bookmark").click();
-  await expect(page.getByLabel("Bookmark", { exact: true })).toBeVisible();
+  await expect(
+    page.getByLabel("Bookmark Traveling waves", { exact: true }),
+  ).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem("saved"))).toBe(
     '{"other":true}',
   );
+});
+
+test("catalog filters survive reload and Back from a lesson", async ({
+  page,
+}) => {
+  await page.goto("./#explore");
+  await page.getByRole("button", { name: "Physics", exact: true }).click();
+  const search = page.getByRole("searchbox");
+  await search.fill("refracting telescope");
+  await expect(page).toHaveURL(
+    /#explore\?category=Physics&q=refracting\+telescope$/,
+  );
+  await page.reload();
+  await page
+    .getByRole("button", {
+      name: "Bookmark Refracting telescopes",
+      exact: true,
+    })
+    .click();
+  await page.locator("article a").click();
+  await expect(page.locator("h1")).toHaveText("Refracting telescopes");
+  await page.goBack();
+  await expect(search).toHaveValue("refracting telescope");
+  await expect(
+    page.getByRole("button", { name: "Physics", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await search.fill("nothing here & more?");
+  await page.getByText("No results · Clear filters").click();
+  await expect(page).toHaveURL(/#explore$/);
+  await expect(page.locator("article")).toHaveCount(lessons.length);
 });

@@ -46,3 +46,9 @@ Lead with the [portrait fact card](docs/gears-fact.png), then show the two label
 Open [Hearing](https://chaimaaaouloul.github.io/HowItWorks/#hearing?p=1&speed=0.5), export a vertical video, then repeat at six cycles per loop. Cut between the two cochlea views with the yellow marker visible.
 
 “Where does a high note land in your ear? Follow the yellow dot. Low notes peak farther along the coil. High notes peak closer to the entrance. Try it yourself with the pitch slider.”
+
+## Classroom activity for a shared link
+
+Can you make a microphone produce zero voltage while its diaphragm is far from the center? Pause at a turning point, then drag the timeline until the yellow coil passes through the middle. Compare the voltage readings. Switch to the speaker to follow the same energy conversion in reverse.
+
+[Open the paused microphone](https://chaimaaaouloul.github.io/HowItWorks/#microphone?p=100&at=0.125) · [Explore sound in technology](https://chaimaaaouloul.github.io/HowItWorks/#explore?category=Technology&q=sound)
