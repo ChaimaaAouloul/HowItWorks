@@ -1,3 +1,4 @@
+import { alveoli } from "./alveoli";
 import { pump } from "./pump";
 import { refraction } from "./refraction";
 import { toilet } from "./toilet";
@@ -55,4 +56,5 @@ export const topics = [
   toilet,
   refraction,
   pump,
+  alveoli,
 ];

@@ -40,7 +40,8 @@ const connections: Record<string, string[]> = {
   buoyancy: ["lift", "dam", "rain"],
   friction: ["bike", "lift", "pendulum"],
   rocket: ["orbit", "engine", "seasons"],
-  lungs: ["heart", "speaker", "waves"],
+  lungs: ["heart", "alveoli", "waves"],
+  alveoli: ["lungs", "heart", "photosynthesis"],
   orbit: ["rocket", "eclipse", "seasons"],
   rain: ["dam", "seasons", "photosynthesis"],
   photosynthesis: ["rain", "seasons", "lungs"],
@@ -64,7 +65,7 @@ const connections: Record<string, string[]> = {
   refraction: ["telescope", "camera", "glass"],
   eclipse: ["orbit", "seasons", "camera"],
   pendulum: ["waves", "gears", "orbit"],
-  heart: ["lungs", "engine", "dam"],
+  heart: ["lungs", "alveoli", "pump"],
   seasons: ["orbit", "eclipse", "rain"],
 };
 export function relatedLessons(item: Lesson) {

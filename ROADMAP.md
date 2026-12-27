@@ -17,7 +17,7 @@
 | Machines | How does a refrigerator transfer heat out of its cabinet? |
 | Transportation | How does a train switch route at a junction? |
 | Technology | How does a battery drive an electric circuit? |
-| Human body | Where does oxygen move from the lungs into the blood? |
+| Human body | How do opposing muscles move an elbow? |
 | Nature | Why do thunderstorms build tall clouds? |
 | Space | How does the Sun make light? |
 | Physics | When does light reflect completely inside glass? |

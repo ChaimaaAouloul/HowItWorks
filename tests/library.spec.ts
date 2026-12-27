@@ -505,3 +505,18 @@ test("piston pump valves alternate and swept volume scales with stroke", async (
   await page.getByLabel("Stroke length").press("End");
   await expect(stage).toContainText("75.4 mL per cycle");
 });
+
+test("matching oxygen pressures stop net oxygen transfer while carbon dioxide still crosses", async ({
+  page,
+}) => {
+  await page.goto("./#alveoli?p=100&at=0.5");
+  const stage = page.locator(".stage");
+  await expect(stage).toContainText("60 mmHg");
+  const oxygen = stage.locator('circle[cx="-5"]');
+  const carbon = stage.locator('circle[cx="-10"]');
+  await expect(oxygen).toHaveCount(6);
+  await page.getByLabel("Air sac oxygen pressure").press("Home");
+  await expect(stage).toContainText("· 0 mmHg");
+  await expect(oxygen).toHaveCount(0);
+  await expect(carbon).toHaveCount(2);
+});
