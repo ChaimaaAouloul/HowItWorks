@@ -1,0 +1,146 @@
+import { useRef, useEffect, useState } from "react";
+import { ArrowRight, Search, X } from "lucide-react";
+import { lessons, type Lesson } from "./lessons";
+
+const index = lessons.map((item) => ({
+  item,
+  text: [
+    item.title,
+    item.category,
+    item.summary,
+    item.fact,
+    item.detail,
+    ...item.steps.flat(),
+  ]
+    .join(" ")
+    .toLowerCase(),
+}));
+export function findLessons(query: string) {
+  const terms = query.trim().toLowerCase().split(/\s+/);
+  return index
+    .filter(({ text }) => terms.every((term) => text.includes(term)))
+    .map((entry) => entry.item);
+}
+
+const connections: Record<string, string[]> = {
+  gears: ["engine", "pendulum", "dam"],
+  rocket: ["orbit", "engine", "seasons"],
+  lungs: ["heart", "speaker", "waves"],
+  orbit: ["rocket", "eclipse", "seasons"],
+  rain: ["dam", "seasons", "glass"],
+  waves: ["speaker", "pendulum", "camera"],
+  speaker: ["waves", "lungs", "pendulum"],
+  dam: ["rain", "gears", "engine"],
+  pen: ["gears", "glass", "camera"],
+  glass: ["camera", "pen", "engine"],
+  engine: ["gears", "rocket", "heart"],
+  camera: ["glass", "eclipse", "waves"],
+  eclipse: ["orbit", "seasons", "camera"],
+  pendulum: ["waves", "gears", "orbit"],
+  heart: ["lungs", "engine", "dam"],
+  seasons: ["orbit", "eclipse", "rain"],
+};
+export function relatedLessons(item: Lesson) {
+  const featured = connections[item.id] ?? [];
+  const rank = (candidate: Lesson) => {
+    const selected = featured.indexOf(candidate.id);
+    if (selected >= 0) return selected;
+    return candidate.category === item.category ? 3 : 4;
+  };
+  return lessons
+    .filter((candidate) => candidate !== item)
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, 3);
+}
+
+export function GlobalSearch() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const [value, setValue] = useState("");
+  const results = findLessons(value);
+  function open() {
+    setValue("");
+    dialog.current?.showModal();
+    input.current?.focus();
+  }
+  useEffect(() => {
+    function key(event: KeyboardEvent) {
+      if (dialog.current?.open || event.target instanceof HTMLInputElement)
+        return;
+      if (
+        event.key === "/" ||
+        ((event.metaKey || event.ctrlKey) && event.key === "k")
+      ) {
+        event.preventDefault();
+        open();
+      }
+    }
+    function close() {
+      dialog.current?.close();
+    }
+    window.addEventListener("keydown", key);
+    window.addEventListener("hashchange", close);
+    return () => {
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("hashchange", close);
+    };
+  }, []);
+  return (
+    <>
+      <button
+        aria-label="Search all topics"
+        title="Search all topics (/)"
+        onClick={open}
+      >
+        <Search />
+      </button>
+      <dialog ref={dialog} aria-label="Search all topics" className="allSearch">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (results.length) {
+              dialog.current?.close();
+              location.hash = results[0].id;
+            }
+          }}
+        >
+          <Search />
+          <input
+            ref={input}
+            aria-label="Find a lesson"
+            type="search"
+            placeholder="Search all topics"
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+          />
+          <button
+            type="button"
+            aria-label="Close search"
+            onClick={() => dialog.current?.close()}
+          >
+            <X />
+          </button>
+        </form>
+        <div className="results">
+          {results.map((lesson) => (
+            <a
+              href={"#" + lesson.id}
+              key={lesson.id}
+              onClick={() => dialog.current?.close()}
+            >
+              <span style={{ backgroundColor: lesson.color }} />
+              <div>
+                {lesson.title}
+                <small>{lesson.category}</small>
+              </div>
+              <ArrowRight />
+            </a>
+          ))}
+          {!results.length && (
+            <p role="status">No matching topics. Try a shorter search.</p>
+          )}
+        </div>
+      </dialog>
+    </>
+  );
+}

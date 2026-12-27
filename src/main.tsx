@@ -1,3 +1,4 @@
+import { GlobalSearch, findLessons, relatedLessons } from "./discovery";
 import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -414,15 +415,11 @@ function App() {
   useEffect(() => {
     document.title = (item?.title ?? "Explore") + " · HowItWorks";
   }, [item]);
-  const items = lessons.filter(
+  const items = findLessons(query).filter(
     (l) =>
       (id !== "saved" || saved.includes(l.id)) &&
       (id !== "progress" || done.includes(l.id)) &&
-      (category === "All" || category === l.category) &&
-      [l.title, l.category, l.summary, l.detail]
-        .join(" ")
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
+      (category === "All" || category === l.category),
   );
   const categories = ["All", ...new Set(lessons.map((l) => l.category))];
   const props = { saved, done, toggle };
@@ -449,6 +446,7 @@ function App() {
                 {String(title)}
               </a>
             ))}
+            <GlobalSearch />
           </nav>
           <button title="Toggle theme" onClick={() => theme(!dark)}>
             {dark ? <Sun /> : <Moon />}
@@ -482,17 +480,7 @@ function App() {
               }}
             />
             <h2>Keep exploring</h2>
-            <Cards
-              items={lessons
-                .filter((l) => l !== item)
-                .sort(
-                  (a, b) =>
-                    Number(b.category === item.category) -
-                    Number(a.category === item.category),
-                )
-                .slice(0, 3)}
-              {...props}
-            />
+            <Cards items={relatedLessons(item)} {...props} />
           </>
         ) : (
           <>

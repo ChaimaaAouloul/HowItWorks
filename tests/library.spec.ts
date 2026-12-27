@@ -10,7 +10,7 @@ test("browse, save, search and discover", async ({ page }, info) => {
   await page.getByRole("button", { name: "Space", exact: true }).click();
   await expect(page.locator("article").first()).toContainText("Orbits");
   await page.getByRole("button", { name: "All", exact: true }).click();
-  await page.getByRole("searchbox").fill("lungs");
+  await page.getByRole("searchbox").fill("lungs diaphragm");
   await expect(page.locator("article")).toHaveCount(1);
   await page.getByLabel("Bookmark").click();
   await page.getByText("Saved", { exact: true }).click();
@@ -112,4 +112,26 @@ test("rotate and explode the gear assembly", async ({ page }) => {
   });
   await page.getByText("2D diagram").click();
   await expect(page.locator(".stage")).toBeVisible();
+});
+test("search from a lesson by keyboard and from saved topics by touch", async ({
+  page,
+}) => {
+  await page.goto("./#gears");
+  await expect(page.locator("h1")).toHaveText("Gears");
+  await page.keyboard.press("/");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  const search = dialog.getByRole("searchbox");
+  await search.fill("focal lens");
+  await expect(dialog.getByRole("link")).toHaveCount(1);
+  await search.press("Enter");
+  await expect(page.locator("h1")).toHaveText("Cameras");
+  await page.getByText("Saved", { exact: true }).click();
+  await expect(page.locator("h2").first()).toHaveText("Saved topics");
+  await page.getByRole("button", { name: "Search all topics" }).click();
+  await search.fill("zzzzmissing");
+  await expect(dialog.getByRole("status")).toContainText("No matching");
+  await search.fill("pendulum");
+  await dialog.getByRole("link", { name: /Pendulums/ }).click();
+  await expect(page.locator("h1")).toHaveText("Pendulums");
 });
