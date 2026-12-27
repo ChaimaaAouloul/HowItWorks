@@ -15,7 +15,7 @@
 | Area | Question to model |
 | --- | --- |
 | Machines | How does a refrigerator transfer heat out of its cabinet? |
-| Transportation | How does a train switch route at a junction? |
+| Transportation | How does a helicopter control lift? |
 | Technology | How does a battery drive an electric circuit? |
 | Human body | How do opposing muscles move an elbow? |
 | Nature | Why do thunderstorms build tall clouds? |

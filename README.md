@@ -32,6 +32,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Machines | [Car engines](https://chaimaaaouloul.github.io/HowItWorks/#engine) · Trace all four strokes |
 | Machines | [Hydraulic lifts](https://chaimaaaouloul.github.io/HowItWorks/#lift?p=4&at=0.82) · Trade distance for force |
 | Transportation | [Rockets](https://chaimaaaouloul.github.io/HowItWorks/#rocket?p=90) · Find the liftoff threshold |
+| Transportation | [Railway switches](https://chaimaaaouloul.github.io/HowItWorks/#turnout?p=2) · Route a wheelset through a junction |
 | Transportation | [Bicycle gears](https://chaimaaaouloul.github.io/HowItWorks/#bike?p=14) · Compare wheel turns per pedal turn |
 | Human body | [Lungs](https://chaimaaaouloul.github.io/HowItWorks/#lungs) · Follow the diaphragm |
 | Human body | [Gas exchange in the lungs](https://chaimaaaouloul.github.io/HowItWorks/#alveoli?p=100) · Compare oxygen and carbon dioxide transfer |

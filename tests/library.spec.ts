@@ -520,3 +520,19 @@ test("matching oxygen pressures stop net oxygen transfer while carbon dioxide st
   await expect(oxygen).toHaveCount(0);
   await expect(carbon).toHaveCount(2);
 });
+
+test("railway switch routes share the approach and diverge after the blades", async ({
+  page,
+}) => {
+  await page.goto("./#turnout?p=2&at=0");
+  const route = page.locator(".parameter input");
+  const stage = page.locator(".stage");
+  const axle = stage.locator('g[transform^="translate"]:has(> rect)');
+  await expect(axle).toHaveAttribute("transform", "translate(30 114)");
+  await page.getByLabel("Timeline").press("End");
+  await expect(stage).toContainText("2 · Branch");
+  await expect(axle).toHaveAttribute("transform", / 210\./);
+  await route.press("Home");
+  await expect(stage).toContainText("1 · Straight");
+  await expect(axle).toHaveAttribute("transform", / 114\)/);
+});
