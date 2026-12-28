@@ -11,6 +11,7 @@ import { digestion } from "./digestion";
 import { vision } from "./vision";
 import { washer } from "./washer";
 import { transformer } from "./transformer";
+import { thunder } from "./thunder";
 import { thunderstorm } from "./thunderstorm";
 import { moon } from "./moon";
 import { settling } from "./settling";
@@ -96,6 +97,7 @@ export const topics = [
   washer,
   transformer,
   thunderstorm,
+  thunder,
   moon,
   banking,
   settling,

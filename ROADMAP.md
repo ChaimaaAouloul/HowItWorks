@@ -13,6 +13,7 @@
 - Follow water from the perforated drum of a washing machine to its drain.
 - Compare the voltage on each side of a transformer during one AC cycle.
 - Follow the growth and decay of a single thunderstorm cell.
+- Measure the delay between lightning and thunder at different distances.
 - Compare a top-down lunar orbit to the illuminated fraction seen from Earth.
 - Compare straight flight and banked turns using the rear and overhead views of an airplane.
 - Track a gas pocket as bread rises and its crumb sets.
@@ -37,7 +38,7 @@
 | Transportation | How does a helicopter control lift? |
 | Technology | How does a battery drive an electric circuit? |
 | Human body | How do platelets help stop bleeding after a cut? |
-| Nature | Why does lightning arrive before thunder? |
+| Nature | Why do ocean waves slow down in shallow water? |
 | Space | How does the Sun make light? |
 | Physics | How does a converging lens form real and virtual images? |
 | Infrastructure | How does a storm drain handle heavy rain? |

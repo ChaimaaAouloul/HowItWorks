@@ -80,6 +80,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Infrastructure | [Electrical transformers](https://chaimaaaouloul.github.io/HowItWorks/#transformer?p=12&at=0.25) · Compare input and output voltages as the number of turns changes |
 | Nature | [Thunderstorms](https://chaimaaaouloul.github.io/HowItWorks/#thunderstorm?p=10&at=0.54) · Trace rising warm air and the spreading, rain-cooled downdraft |
 | Space | [Phases of the Moon](https://chaimaaaouloul.github.io/HowItWorks/#moon?at=0.125) · Compare the Moon’s position in orbit with its appearance from Earth |
+| Nature | [Why thunder follows lightning](https://chaimaaaouloul.github.io/HowItWorks/#thunder?p=3&at=0.5) · Follow a sound wave from a lightning channel to a house |
 | Infrastructure | [Wastewater settling tanks](https://chaimaaaouloul.github.io/HowItWorks/#settling?p=12&at=0.98) · Change the flow speed and see which particles settle before the outlet |
 | Transportation | [How airplanes turn](https://chaimaaaouloul.github.io/HowItWorks/#banking?p=45&at=0.87) · Tilt the wings and see how the direction of lift curves the flight path |
 | Manufacturing | [Float glass](https://chaimaaaouloul.github.io/HowItWorks/#glass) · Draw a thinner ribbon |

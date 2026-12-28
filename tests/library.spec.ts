@@ -1115,3 +1115,22 @@ test("quiz practice skips solved lessons, wraps around and links to completed pr
   await quiz.getByRole("link", { name: /All quizzes solved/ }).click();
   await expect(page.locator("article")).toHaveCount(lessons.length);
 });
+
+test("thunder arrives when the pressure wave reaches the listener", async ({
+  page,
+}) => {
+  await page.goto("./#thunder?p=3&at=0.5");
+  const diagram = page.locator(".stage svg").first();
+  await expect(diagram).toHaveAccessibleDescription(
+    /8.7 seconds. Sound is still traveling/,
+  );
+  const distance = page.locator(".parameter input");
+  await distance.press("Home");
+  await expect(diagram).toHaveAccessibleDescription(/2.9 seconds/);
+  await page.locator(".steps button").last().click();
+  await expect(diagram).toHaveAccessibleDescription(/Thunder has arrived/);
+  await distance.press("End");
+  await expect(diagram).toHaveAccessibleDescription(
+    /14.6 seconds. Thunder has arrived/,
+  );
+});
