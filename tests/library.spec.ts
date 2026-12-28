@@ -54,9 +54,9 @@ for (const item of lessons) {
     expect((await download).suggestedFilename()).toBe(item.id + ".svg");
     await page.locator("summary").click();
     await expect(page.locator("details p")).toBeVisible();
-    await page.getByText(item.quiz[2], { exact: true }).click();
+    await page.getByRole("button", { name: item.quiz[2], exact: true }).click();
     await expect(page.getByText("Try again.")).toBeVisible();
-    await page.getByText(item.quiz[1], { exact: true }).click();
+    await page.getByRole("button", { name: item.quiz[1], exact: true }).click();
     await page.getByText("Progress", { exact: true }).click();
     await expect(page.getByText("Your progress")).toBeVisible();
     await expect(page.locator("article")).toContainText(item.title);
@@ -615,5 +615,22 @@ test("suspension cable pull falls as sag increases", async ({ page }) => {
   await page.getByLabel("Timeline").press("Home");
   await expect(stage.locator("svg").first()).toHaveAccessibleDescription(
     /Deck.*weight/i,
+  );
+});
+
+test("arm muscles alternate as the forearm bends and straightens", async ({
+  page,
+}) => {
+  await page.goto("./#muscles?p=90&at=0.2");
+  const stage = page.locator(".stage");
+  await expect(stage).toContainText("Biceps flex · 54° bend");
+  await page.getByRole("slider", { name: "Maximum bend" }).press("End");
+  await expect(stage).toContainText("Biceps flex · 72° bend");
+  await page.getByRole("button", { name: /pause at the bend/i }).click();
+  await expect(stage).toContainText("Hold · 120° bend");
+  await page.getByRole("button", { name: /extend the elbow/i }).click();
+  await expect(stage).toContainText("Triceps extend · 72° bend");
+  await expect(stage.locator("svg").first()).toHaveAccessibleDescription(
+    /Triceps.*cannot push/i,
   );
 });

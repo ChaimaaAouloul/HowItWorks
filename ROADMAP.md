@@ -5,6 +5,7 @@
 - Follow light across an air–water boundary and compare angles using Snell’s law.
 - Follow a refrigerant through a compression cycle and compare heat removed with heat released.
 - Follow forces through a suspension bridge and vary the main cable sag.
+- Compare biceps-driven flexion and triceps-driven extension at the elbow.
 - Compare a moving-coil microphone with a speaker.
 - Change eyepieces in a refracting telescope and compare angular magnification.
 - Compare force and travel in a hydraulic lift or trace the inputs and outputs of photosynthesis.
@@ -19,7 +20,7 @@
 | Machines | How do gears turn the hands of a mechanical clock? |
 | Transportation | How does a helicopter control lift? |
 | Technology | How does a battery drive an electric circuit? |
-| Human body | How do opposing muscles move an elbow? |
+| Human body | How does digestion turn starch into absorbable sugar? |
 | Nature | Why do thunderstorms build tall clouds? |
 | Space | How does the Sun make light? |
 | Physics | When does light reflect completely inside glass? |

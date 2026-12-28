@@ -38,6 +38,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Human body | [Gas exchange in the lungs](https://chaimaaaouloul.github.io/HowItWorks/#alveoli?p=100) · Compare oxygen and carbon dioxide transfer |
 | Human body | [Hearing](https://chaimaaaouloul.github.io/HowItWorks/#hearing) · Follow sound from the eardrum into the cochlea |
 | Human body | [The heartbeat](https://chaimaaaouloul.github.io/HowItWorks/#heart) · Watch valves open, close and direct blood |
+| Human body | [Opposing arm muscles](https://chaimaaaouloul.github.io/HowItWorks/#muscles?p=90) · Flex and extend the elbow |
 | Space | [Orbits](https://chaimaaaouloul.github.io/HowItWorks/#orbit) · Change a satellite’s orbital radius |
 | Space | [Solar eclipses](https://chaimaaaouloul.github.io/HowItWorks/#eclipse) · Turn totality into a ring |
 | Nature | [Rain](https://chaimaaaouloul.github.io/HowItWorks/#rain) · Trace water from surface to cloud |

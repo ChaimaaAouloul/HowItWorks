@@ -16,6 +16,7 @@ const aliases: Record<string, string> = {
   lift: "hydraulics car jack",
   lungs: "breathing inhaling exhaling",
   microphone: "mic recording audio",
+  muscles: "biceps triceps arm elbow flex extension",
   motor: "dc motor electromagnetism",
   orbit: "satellites gravity",
   pen: "ball point writing ink",
@@ -110,6 +111,7 @@ const connections: Record<string, string[]> = {
   eclipse: ["orbit", "seasons", "camera"],
   pendulum: ["waves", "gears", "orbit"],
   heart: ["lungs", "alveoli", "pump"],
+  muscles: ["heart", "lift", "motor"],
   seasons: ["orbit", "eclipse", "rain"],
 };
 export function relatedLessons(item: Lesson) {
