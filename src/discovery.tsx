@@ -5,6 +5,7 @@ import { lessons, type Lesson } from "./lessons";
 const aliases: Record<string, string> = {
   alveoli: "oxygen exchange air sacs",
   battery: "batteries emf voltage internal resistance energy current cell terminal load",
+  touchscreen: "touch screen smartphone phone tablet tap sensor finger mutual capacitance electrodes",
   bike: "bike gear ratios pedaling",
   buoyancy: "ships boats floating sinking",
   circuit: "electricity wiring ohm's law",
@@ -130,6 +131,7 @@ const connections: Record<string, string[]> = {
   prism: ["refraction", "reflection", "camera"],
   circuit: ["battery", "speaker", "motor"],
   battery: ["circuit", "motor", "transformer"],
+  touchscreen: ["circuit", "camera", "microphone"],
   motor: ["circuit", "speaker", "gears"],
   dam: ["rain", "detention", "treatment"],
   treatment: ["tower", "settling", "pump"],

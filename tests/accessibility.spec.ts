@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "@playwright/test";
-for (const route of ["explore", "gears", "saved", "progress"]) {
+for (const route of ["explore", "gears", "touchscreen", "saved", "progress"]) {
   test("accessibility on " + route, async ({ page }) => {
     await page.goto("./#" + route);
     await page.waitForSelector("main");

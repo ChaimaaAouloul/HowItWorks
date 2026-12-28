@@ -40,6 +40,7 @@ import { friction } from "./friction";
 import { buoyancy } from "./buoyancy";
 import { bike } from "./bike";
 import { battery } from "./battery";
+import { touchscreen } from "./touchscreen";
 import { circuit } from "./circuit";
 import { lift } from "./lift";
 import { photosynthesis } from "./photosynthesis";
@@ -74,6 +75,7 @@ export const topics = [
   lift,
   circuit,
   battery,
+  touchscreen,
   bike,
   buoyancy,
   friction,

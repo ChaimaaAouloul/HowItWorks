@@ -11,6 +11,7 @@
 - Trace a glucose unit from a starch fragment through the intestinal lining.
 - Focus the eye on near objects by increasing its optical power.
 - Follow water from the perforated drum of a washing machine to its drain.
+- Tap a sensor grid to explore how a capacitive touchscreen locates a finger.
 - See platelets bind to damaged vessel walls and fibrin reinforce a plug.
 - Compare storm inflow, stored runoff and overflow from a detention basin.
 - Trace rays through a converging lens to locate real and virtual images.
@@ -43,7 +44,7 @@
 | --- | --- |
 | Machines | How does an escapement regulate a pendulum clock? |
 | Transportation | How does a helicopter control lift? |
-| Technology | How does a capacitive touchscreen detect a finger? |
+| Technology | How does a phone detect rotation? |
 | Human body | How do the kidneys filter blood? |
 | Nature | How does a sea breeze develop? |
 | Space | How does the Sun make light? |

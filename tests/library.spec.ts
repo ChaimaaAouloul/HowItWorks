@@ -682,7 +682,13 @@ test("glass stops transmitting a ray between 41 and 42 degrees", async ({
 test("component labels clear the live readings at each step", async ({
   page,
 }) => {
-  for (const id of ["fridge", "muscles", "suspension", "reflection"]) {
+  for (const id of [
+    "fridge",
+    "muscles",
+    "suspension",
+    "reflection",
+    "touchscreen",
+  ]) {
     await page.goto("./#" + id + "?at=0");
     const steps = page.locator(".steps button");
     await expect(steps.first()).toBeVisible();
@@ -1296,4 +1302,29 @@ test("platelets attach at a break and fibrin then reinforces the plug", async ({
   await expect(svg).toHaveAccessibleDescription(
     /Illustrated break width 94 units/,
   );
+});
+
+test("a tapped crossing changes the touchscreen scan and stays in sync with keyboard controls", async ({
+  page,
+}) => {
+  await page.goto("./#touchscreen?p=6&at=0.4");
+  const svg = page.locator(".stage svg");
+  const finger = page.getByRole("slider", { name: "Finger position" });
+  await expect(svg).toHaveAccessibleDescription(
+    /Scanning row 2. Drop detected at Row 2, column 2/,
+  );
+  const last = page.getByRole("radio", { name: "Row 3, column 4" });
+  await last.click();
+  await expect(finger).toHaveValue("12");
+  await expect(svg).toHaveAccessibleDescription(/No drop detected yet/);
+  await last.press("ArrowLeft");
+  await expect(finger).toHaveValue("11");
+  await page.locator(".steps button").last().click();
+  await expect(svg).toHaveAccessibleDescription(
+    /Scan complete. Drop detected at Row 3, column 3/,
+  );
+  await finger.press("Home");
+  await expect(
+    page.getByRole("radio", { name: "Row 1, column 1" }),
+  ).toBeChecked();
 });

@@ -7,6 +7,13 @@ export type Lesson = {
   summary: string;
   steps: [string, string, string][];
   stepTimes?: number[];
+  targets?: {
+    x: number;
+    y: number;
+    size: number;
+    value: number;
+    label: string;
+  }[];
   fact: string;
   detail: string;
   quiz: [string, string, string, string];

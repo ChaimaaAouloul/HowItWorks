@@ -387,6 +387,27 @@ function Player({
             style={{ backgroundColor: item.color }}
           >
             <Art lesson={item} t={time} p={value} active={active} />
+            {item.targets && (
+              <div role="radiogroup" aria-label={label}>
+                {item.targets.map((target) => (
+                  <input
+                    key={target.value}
+                    type="radio"
+                    className="diagram-target"
+                    name="diagram-target"
+                    aria-label={target.label}
+                    checked={target.value === value}
+                    onChange={() => setValue(target.value)}
+                    style={{
+                      left: (target.x / 420) * 100 + "%",
+                      top: (target.y / 280) * 100 + "%",
+                      width: (target.size / 420) * 100 + "%",
+                      height: (target.size / 280) * 100 + "%",
+                    }}
+                  />
+                ))}
+              </div>
+            )}
           </div>
           <div className="controls">
             <button
