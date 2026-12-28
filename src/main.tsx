@@ -238,14 +238,18 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
   const { playing, play, time, seek, speed, setSpeed } = useClock(
     snapshot ? position : 0,
     playbackSpeeds.includes(requestedSpeed) ? requestedSpeed : 1,
-    snapshot,
+    snapshot || params.has("quiz"),
   );
   const active = Math.floor(time * item.steps.length);
   const [question, correct, ...wrong] = item.quiz;
   const options = [...wrong];
   options.splice(item.title.length % 3, 0, correct);
   useEffect(() => {
-    if (params.has("quiz")) document.getElementById("quiz")?.scrollIntoView();
+    if (params.has("quiz")) {
+      const quiz = document.getElementById("quiz");
+      quiz?.focus({ preventScroll: true });
+      quiz?.scrollIntoView({ block: "center" });
+    }
   }, []);
   async function share(quiz = false) {
     const link = new URL(location.href);
@@ -490,14 +494,20 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
             Source · {new URL(item.source).hostname} <ExternalLink />
           </a>
         </div>
-        <div id="quiz">
+        <div
+          id="quiz"
+          role="group"
+          aria-labelledby="quiz-heading"
+          aria-describedby="quiz-question"
+          tabIndex={-1}
+        >
           <div className="heading">
-            <h2>Quick quiz</h2>
+            <h2 id="quiz-heading">Quick quiz</h2>
             <button aria-label="Share quiz" onClick={() => share(true)}>
               <Share2 />
             </button>
           </div>
-          <p>{question}</p>
+          <p id="quiz-question">{question}</p>
           {options.map((option) => (
             <button
               key={option}

@@ -634,3 +634,21 @@ test("arm muscles alternate as the forearm bends and straightens", async ({
     /Triceps.*cannot push/i,
   );
 });
+
+test("shared quizzes focus the question and pause offscreen playback", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./#muscles?p=90&quiz=1");
+  const quiz = page.getByRole("group", { name: "Quick quiz" });
+  await expect(quiz).toBeFocused();
+  await expect(quiz).toHaveAccessibleDescription(/Which muscle can straighten/);
+  await expect(quiz).toBeInViewport({ ratio: 0.9 });
+  await expect(
+    page.getByRole("button", { name: "Play", exact: true }),
+  ).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(page.getByLabel("Share quiz")).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(quiz.getByRole("button").nth(1)).toBeFocused();
+});
