@@ -948,3 +948,33 @@ test("transformer voltage follows the turns ratio and vanishes at peak flux", as
   await expect(stage).toContainText("Out -4.0 V");
   await expect(stage).toContainText("Step down");
 });
+
+test("unsolved quizzes keep category and search on return from a lesson", async ({
+  page,
+}) => {
+  await page.goto("./#progress");
+  const unsolved = page.getByRole("button", { name: "Unsolved", exact: true });
+  await unsolved.click();
+  await expect(page.locator("article")).toHaveCount(lessons.length);
+  await page
+    .getByRole("button", { name: "Infrastructure", exact: true })
+    .click();
+  await page.getByRole("searchbox").fill("transformer");
+  await page.reload();
+  await expect(unsolved).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("article")).toHaveCount(1);
+  await page.locator("article a").click();
+  await page.getByRole("button", { name: "Twelve", exact: true }).click();
+  await expect(page.getByText("Correct! Lesson completed.")).toBeVisible();
+  await page.goBack();
+  await expect(page.getByRole("searchbox")).toHaveValue("transformer");
+  await expect(
+    page.getByRole("button", { name: "Infrastructure", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("No results · Clear filters")).toBeVisible();
+  await page.getByRole("button", { name: "Solved", exact: true }).click();
+  await expect(page.locator("article")).toContainText(
+    "Electrical transformers",
+  );
+  await expect(page.locator("progress")).toHaveAttribute("value", "1");
+});

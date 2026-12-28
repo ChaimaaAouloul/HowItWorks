@@ -559,15 +559,27 @@ function App() {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
   }, [dark]);
   useEffect(() => {
-    document.title = (item?.title ?? "Explore") + " · HowItWorks";
-  }, [item]);
+    const catalogTitle =
+      id === "progress"
+        ? "Your progress"
+        : id === "saved"
+          ? "Saved topics"
+          : "Explore";
+    document.title = (item?.title ?? catalogTitle) + " · HowItWorks";
+  }, [id, item]);
   const filters = new URLSearchParams(hash.split("?")[1]);
   const query = filters.get("q") ?? "";
+  const unsolved = id === "progress" && filters.get("quiz") === "unsolved";
   const category =
     categories.find((c) => c === filters.get("category")) ?? "All";
 
-  function updateFilters(term: string, selected: string) {
+  function updateFilters(
+    term: string,
+    selected: string,
+    showUnsolved = unsolved,
+  ) {
     const params = new URLSearchParams();
+    if (showUnsolved) params.set("quiz", "unsolved");
     if (selected !== "All") params.set("category", selected);
     if (term) params.set("q", term);
     const route = library ? id : "explore";
@@ -580,7 +592,7 @@ function App() {
   const items = findLessons(query).filter(
     (l) =>
       (id !== "saved" || saved.includes(l.id)) &&
-      (id !== "progress" || done.includes(l.id)) &&
+      (id !== "progress" || done.includes(l.id) !== unsolved) &&
       (category === "All" || category === l.category),
   );
 
@@ -682,14 +694,34 @@ function App() {
                 </label>
               </div>
               {id === "progress" && (
-                <p>
-                  {done.length} of {lessons.length} quizzes solved{" "}
-                  <progress
-                    aria-label="Quizzes solved"
-                    value={done.length}
-                    max={lessons.length}
-                  />
-                </p>
+                <div className="quiz-progress">
+                  <div>
+                    {done.length} of {lessons.length} quizzes solved
+                    <progress
+                      aria-label="Quizzes solved"
+                      value={done.length}
+                      max={lessons.length}
+                    />
+                  </div>
+                  <div
+                    className="filters"
+                    role="group"
+                    aria-label="Quiz status"
+                  >
+                    <button
+                      aria-pressed={!unsolved}
+                      onClick={() => updateFilters(query, category, false)}
+                    >
+                      Solved
+                    </button>
+                    <button
+                      aria-pressed={unsolved}
+                      onClick={() => updateFilters(query, category, true)}
+                    >
+                      Unsolved
+                    </button>
+                  </div>
+                </div>
               )}
               <div
                 className="filters"
@@ -720,6 +752,10 @@ function App() {
                   {query || category !== "All" ? (
                     <button onClick={() => updateFilters("", "All")}>
                       No results · Clear filters
+                    </button>
+                  ) : unsolved ? (
+                    <button onClick={() => updateFilters("", "All", false)}>
+                      All quizzes solved · Review topics
                     </button>
                   ) : (
                     <a href="#explore">
