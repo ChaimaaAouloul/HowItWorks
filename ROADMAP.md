@@ -9,6 +9,7 @@
 - Compare water pressure at different depths and along a level pipe.
 - Trace a glucose unit from a starch fragment through the intestinal lining.
 - Focus the eye on near objects by increasing its optical power.
+- Follow water from the perforated drum of a washing machine to its drain.
 - Track a gas pocket as bread rises and its crumb sets.
 - Compare rays just below and above the critical angle at a glass–air boundary.
 - Compare pitch at two listeners on opposite sides of a moving source.

@@ -76,6 +76,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Manufacturing | [Baking bread](https://chaimaaaouloul.github.io/HowItWorks/#bread?p=7) · Track a gas pocket through oven spring |
 | Human body | [Digesting starch](https://chaimaaaouloul.github.io/HowItWorks/#digestion?p=4) · Follow a sugar unit from starch to the bloodstream |
 | Human body | [How the eye focuses](https://chaimaaaouloul.github.io/HowItWorks/#vision?p=25) · See the lens change shape to bring near objects into focus |
+| Machines | [Washing machine spin cycle](https://chaimaaaouloul.github.io/HowItWorks/#washer?p=800) · Follow water from the spinning drum through a hole to the drain |
 | Manufacturing | [Float glass](https://chaimaaaouloul.github.io/HowItWorks/#glass) · Draw a thinner ribbon |
 
 <p align="center"><img width="72%" src="docs/hydropower.png" alt="Hydropower simulation with adjustable flow and calculated electrical power"> <img width="23%" src="docs/mobile.png" alt="Orbital mechanics lesson in a mobile browser"></p>

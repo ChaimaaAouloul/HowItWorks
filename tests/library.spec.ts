@@ -898,3 +898,32 @@ test("eye accommodation puts light from near objects in focus on the retina", as
     /Focused on the retina/,
   );
 });
+
+test("the washer drop leaves the drum and drains while rim acceleration scales with speed squared", async ({
+  page,
+}) => {
+  await page.goto("./#washer?p=400&at=0.15");
+  const stage = page.locator(".stage");
+  const drop = stage.locator("[data-drop]");
+  const radius = async () =>
+    Math.hypot(
+      Number(await drop.getAttribute("cx")) - 194,
+      Number(await drop.getAttribute("cy")) - 115,
+    );
+  await expect(stage).toContainText("44.7 × gravity");
+  expect(await radius()).toBeLessThan(68);
+  await page.locator(".steps button").nth(1).click();
+  expect(await radius()).toBeGreaterThan(68);
+  await page.locator(".steps button").last().click();
+  await expect(drop).toHaveAttribute("cy", "224");
+  const slider = page.locator(".parameter input");
+  await slider.focus();
+  await slider.press("Home");
+  await slider.press("ArrowRight");
+  const max = Number(await slider.getAttribute("max"));
+  expect(max).toBe(1200);
+  await slider.press("End");
+  await expect(stage.locator("svg")).toHaveAccessibleDescription(
+    /402.4 times standard gravity/,
+  );
+});
