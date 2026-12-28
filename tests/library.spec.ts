@@ -755,3 +755,23 @@ test("clock hands move continuously at a twelve-to-one ratio", async ({
   await page.getByRole("slider", { name: "Starting hour" }).press("End");
   await expect(stage).toContainText("1:30");
 });
+
+test("settled flocs stay below the outlet as fine specks reach the sand", async ({
+  page,
+}) => {
+  await page.goto("./#treatment?p=1&at=0.1");
+  const stage = page.locator(".stage");
+  const flocs = stage.locator("[data-floc]");
+  await expect(flocs).toHaveCount(1);
+  await page.getByRole("slider", { name: "Clumps formed" }).press("End");
+  await expect(flocs).toHaveCount(6);
+  await expect(flocs.first()).toHaveAttribute(
+    "transform",
+    "translate(121 105)",
+  );
+  await page.locator(".steps button").last().click();
+  for (const floc of await flocs.all())
+    await expect(floc).toHaveAttribute("transform", / 210\)$/);
+  await expect(stage.locator('[data-speck="0"]')).toHaveAttribute("cy", "162");
+  await expect(stage.locator('[data-speck="1"]')).toHaveAttribute("cy", "170");
+});

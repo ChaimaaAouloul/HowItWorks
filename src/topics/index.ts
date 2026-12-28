@@ -3,6 +3,7 @@ import { fridge } from "./fridge";
 import { suspension } from "./suspension";
 import { doppler } from "./doppler";
 import { clock } from "./clock";
+import { treatment } from "./treatment";
 import { bread } from "./bread";
 import { reflection } from "./reflection";
 import { muscles } from "./muscles";
@@ -75,4 +76,5 @@ export const topics = [
   bread,
   doppler,
   clock,
+  treatment,
 ];
