@@ -822,3 +822,19 @@ test("search prefers a word starting with lock over the middle of clock", async 
   await field.press("Enter");
   await expect(page.locator("h1")).toHaveText("Canal locks");
 });
+
+test("water tower gauge depends on depth and stays steady along a horizontal pipe", async ({
+  page,
+}) => {
+  await page.goto("./#tower?p=20&at=0");
+  const stage = page.locator(".stage");
+  await expect(stage).toContainText("0.0 kPa");
+  await page.locator(".steps button").nth(1).click();
+  await expect(stage).toContainText("147.2 kPa");
+  await page.locator(".steps button").last().click();
+  await expect(stage).toContainText("196.2 kPa");
+  await page.getByRole("slider", { name: "Surface above tap" }).press("End");
+  await expect(stage).toContainText("392.4 kPa");
+  await page.goto("./#tower?p=40&at=0.7");
+  await expect(stage).toContainText("392.4 kPa");
+});

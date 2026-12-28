@@ -6,6 +6,7 @@ import { clock } from "./clock";
 import { treatment } from "./treatment";
 import { prism } from "./prism";
 import { lock } from "./lock";
+import { tower } from "./tower";
 import { bread } from "./bread";
 import { reflection } from "./reflection";
 import { muscles } from "./muscles";
@@ -81,4 +82,5 @@ export const topics = [
   treatment,
   prism,
   lock,
+  tower,
 ];

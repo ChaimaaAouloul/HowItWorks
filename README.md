@@ -57,6 +57,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Infrastructure | [Hydroelectric dams](https://chaimaaaouloul.github.io/HowItWorks/#dam?p=0) · Start a turbine from rest |
 | Infrastructure | [Drinking water treatment](https://chaimaaaouloul.github.io/HowItWorks/#treatment?p=6) · Track flocs and fine particles through settling and filtration |
 | Infrastructure | [Canal locks](https://chaimaaaouloul.github.io/HowItWorks/#lock?p=3) · Follow a boat up a water-filled chamber |
+| Infrastructure | [Water tower pressure](https://chaimaaaouloul.github.io/HowItWorks/#tower?p=30) · Move a gauge from the water surface to a closed tap |
 | Infrastructure | [Beam bridges](https://chaimaaaouloul.github.io/HowItWorks/#bridge?p=10&at=0.5) · Balance a moving truck between two supports |
 | Infrastructure | [Suspension bridges](https://chaimaaaouloul.github.io/HowItWorks/#suspension?p=25) · Compare cable sag with horizontal tension |
 | Physics | [Refracting telescopes](https://chaimaaaouloul.github.io/HowItWorks/#telescope?p=20) · Trace two beams through a pair of lenses |

@@ -6,6 +6,7 @@
 - Trace suspended dirt through flocculation, sedimentation and sand filtration.
 - Separate white light into a spectrum by varying a flint-glass prism’s wedge angle.
 - Raise a boat by filling a canal lock chamber from the upper canal.
+- Compare water pressure at different depths and along a level pipe.
 - Track a gas pocket as bread rises and its crumb sets.
 - Compare rays just below and above the critical angle at a glass–air boundary.
 - Compare pitch at two listeners on opposite sides of a moving source.
@@ -31,7 +32,7 @@
 | Nature | Why do thunderstorms build tall clouds? |
 | Space | How does the Sun make light? |
 | Physics | How does a converging lens form real and virtual images? |
-| Infrastructure | How does a gravity-fed water tower maintain pressure? |
+| Infrastructure | How does a transformer step voltage up or down? |
 | Everyday objects | How does a microwave heat food? |
 | Manufacturing | How is scrap glass recycled into bottles? |
 
