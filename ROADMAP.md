@@ -2,6 +2,8 @@
 
 ## Available
 
+- Compare rays just below and above the critical angle at a glass–air boundary.
+
 - Follow light across an air–water boundary and compare angles using Snell’s law.
 - Follow a refrigerant through a compression cycle and compare heat removed with heat released.
 - Follow forces through a suspension bridge and vary the main cable sag.
@@ -23,7 +25,7 @@
 | Human body | How does digestion turn starch into absorbable sugar? |
 | Nature | Why do thunderstorms build tall clouds? |
 | Space | How does the Sun make light? |
-| Physics | When does light reflect completely inside glass? |
+| Physics | Why does a moving sound source change pitch? |
 | Infrastructure | How does a water treatment plant remove suspended particles? |
 | Everyday objects | How does a microwave heat food? |
 | Manufacturing | What makes bread expand in the oven? |

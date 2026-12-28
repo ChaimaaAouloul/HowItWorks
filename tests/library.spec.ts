@@ -652,3 +652,20 @@ test("shared quizzes focus the question and pause offscreen playback", async ({
   await page.keyboard.press("Tab");
   await expect(quiz.getByRole("button").nth(1)).toBeFocused();
 });
+
+test("glass stops transmitting a ray between 41 and 42 degrees", async ({
+  page,
+}) => {
+  await page.goto("./#reflection?p=41&at=0.5");
+  const stage = page.locator(".stage");
+  await expect(stage).toContainText("Critical angle · 41.81°");
+  await expect(stage).toContainText("Refracted · 79.8°");
+  const angle = page.getByRole("slider", { name: "Angle in glass" });
+  await angle.press("ArrowRight");
+  await expect(stage).toContainText("No escaping beam");
+  await expect(stage).not.toContainText("Refracted ·");
+  await angle.press("End");
+  await expect(stage).toContainText("No escaping beam");
+  await angle.press("Home");
+  await expect(stage).toContainText("Refracted · 1.5°");
+});

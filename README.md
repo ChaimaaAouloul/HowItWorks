@@ -55,6 +55,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Infrastructure | [Beam bridges](https://chaimaaaouloul.github.io/HowItWorks/#bridge?p=10&at=0.5) · Balance a moving truck between two supports |
 | Infrastructure | [Suspension bridges](https://chaimaaaouloul.github.io/HowItWorks/#suspension?p=25) · Compare cable sag with horizontal tension |
 | Physics | [Refracting telescopes](https://chaimaaaouloul.github.io/HowItWorks/#telescope?p=20) · Trace two beams through a pair of lenses |
+| Physics | [Total internal reflection](https://chaimaaaouloul.github.io/HowItWorks/#reflection?p=41) · Move one degree past the glass-to-air threshold |
 | Physics | [Light entering water](https://chaimaaaouloul.github.io/HowItWorks/#refraction?p=60) · Change the beam angle and compare pulse spacing |
 | Technology | [Dynamic microphones](https://chaimaaaouloul.github.io/HowItWorks/#microphone?p=100&at=0.125) · Pause at the instant the moving coil reverses |
 | Machines | [Electric motors](https://chaimaaaouloul.github.io/HowItWorks/#motor?p=6&at=0.2) · Follow a split ring through a half turn |
