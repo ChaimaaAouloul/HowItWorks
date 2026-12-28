@@ -12,6 +12,7 @@
 - Follow water from the perforated drum of a washing machine to its drain.
 - Compare the voltage on each side of a transformer during one AC cycle.
 - Follow the growth and decay of a single thunderstorm cell.
+- Compare a top-down lunar orbit to the illuminated fraction seen from Earth.
 - Track a gas pocket as bread rises and its crumb sets.
 - Compare rays just below and above the critical angle at a glass–air boundary.
 - Compare pitch at two listeners on opposite sides of a moving source.

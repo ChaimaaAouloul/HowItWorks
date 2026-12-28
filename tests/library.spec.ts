@@ -1019,3 +1019,30 @@ test("a thunderstorm develops a downdraft before the rising current fades", asyn
   await expect(rising).toHaveCount(0);
   await expect(stage.locator('[data-air="out"]')).toBeVisible();
 });
+
+test("lunar phases follow the orbit while view rotation preserves illumination", async ({
+  page,
+}) => {
+  await page.goto("./#moon?at=0.125");
+  const stage = page.locator(".stage");
+  const diagram = stage.locator("svg");
+  await expect(diagram).toHaveAccessibleDescription(
+    /Waxing crescent. About 15 percent/,
+  );
+  const steps = page.locator(".steps button");
+  for (const [index, expected] of [
+    "New Moon. About 0 percent",
+    "First quarter. About 50 percent",
+    "Full Moon. About 100 percent",
+    "Third quarter. About 50 percent",
+  ].entries()) {
+    await steps.nth(index).click();
+    await expect(diagram).toHaveAccessibleDescription(new RegExp(expected));
+  }
+  await page.locator(".parameter input").press("End");
+  await expect(stage.locator("[data-sky]")).toHaveAttribute(
+    "transform",
+    /rotate\(180\)/,
+  );
+  await expect(diagram).toHaveAccessibleDescription(/50 percent.*180 degrees/);
+});

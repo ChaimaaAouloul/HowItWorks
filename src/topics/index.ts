@@ -12,6 +12,7 @@ import { vision } from "./vision";
 import { washer } from "./washer";
 import { transformer } from "./transformer";
 import { thunderstorm } from "./thunderstorm";
+import { moon } from "./moon";
 import { bread } from "./bread";
 import { reflection } from "./reflection";
 import { muscles } from "./muscles";
@@ -93,4 +94,5 @@ export const topics = [
   washer,
   transformer,
   thunderstorm,
+  moon,
 ];
