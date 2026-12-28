@@ -703,3 +703,20 @@ test("component labels clear the live readings at each step", async ({
     }
   }
 });
+
+test("a selected pocket expands during oven spring and stops as the crumb sets", async ({
+  page,
+}) => {
+  await page.goto("./#bread?p=1&at=0");
+  const stage = page.locator(".stage");
+  const pocket = stage.locator("ellipse").first();
+  const before = Number(await pocket.getAttribute("ry"));
+  await page.getByRole("button", { name: /Watch oven spring/i }).click();
+  expect(Number(await pocket.getAttribute("ry"))).toBeGreaterThan(before);
+  await page.getByRole("button", { name: /Set the crumb/i }).click();
+  const after = await pocket.getAttribute("ry");
+  await page.getByLabel("Timeline").press("End");
+  await expect(pocket).toHaveAttribute("ry", after!);
+  await page.getByRole("slider", { name: "Tracked pocket" }).press("End");
+  await expect(stage).toContainText("Pocket 12");
+});

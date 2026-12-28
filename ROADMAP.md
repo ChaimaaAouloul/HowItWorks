@@ -2,6 +2,7 @@
 
 ## Available
 
+- Track a gas pocket as bread rises and its crumb sets.
 - Compare rays just below and above the critical angle at a glass–air boundary.
 
 - Follow light across an air–water boundary and compare angles using Snell’s law.
@@ -28,7 +29,7 @@
 | Physics | Why does a moving sound source change pitch? |
 | Infrastructure | How does a water treatment plant remove suspended particles? |
 | Everyday objects | How does a microwave heat food? |
-| Manufacturing | What makes bread expand in the oven? |
+| Manufacturing | How is scrap glass recycled into bottles? |
 
 ## Quality goals
 
