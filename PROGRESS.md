@@ -153,3 +153,7 @@ Chromium endurance run on the 39-lesson build, revision fdd2d7a. Completed 25 tw
 Doppler and mechanical-clock releases deployed. The isolated 42- and 43-lesson suites passed 168 and 172 tests, respectively. On GitHub Pages, four WebKit checks passed on the Doppler release and six Firefox checks passed on the clock release. Axe reported no violations across 168 scans of the 42 lesson pages in both themes at 320 and 1440 px. Chromium verified 172 downloads from the public 43-lesson build at 320 px (SVG, PNG, GIF and portrait video at 2× for each lesson).
 
 The drinking-water treatment lesson passed 12 targeted tests and Pages deployed it. Public interactions and exports are next. The flint-glass prism passed its 12 targeted desktop and mobile checks and was pushed for deployment. All 41 lessons in the earlier slow-export matrix now have measurements at 0.25× and 0.5×. The 1×, 1.5× and 2× continuation is still running. The 39-lesson endurance run completed 47 two-loop cases without horizontal overflow, including an observed 1.617-second frame gap. The most recent feature pushes were less than seven minutes apart.
+
+## 2026-12-28T08:55:11.250Z
+
+Chromium endurance run on the 39-lesson build, revision fdd2d7a. Completed 50 two-loop playback checks with 50 fitting the viewport and 0 horizontal overflow observations. Latest case camera at 360 px and 0.25×. Next continue through the viewport and speed matrix.
