@@ -7,6 +7,8 @@ const aliases: Record<string, string> = {
   bike: "bike gear ratios pedaling",
   buoyancy: "ships boats floating sinking",
   circuit: "electricity wiring ohm's law",
+  clock: "watch clockwork motion work hands",
+  doppler: "siren pitch frequency shift",
   dam: "hydropower power station",
   earthquake: "seismic waves seismology",
   engine: "four stroke internal combustion gasoline petrol",
@@ -74,7 +76,8 @@ export function findLessons(query: string) {
 }
 
 const connections: Record<string, string[]> = {
-  gears: ["engine", "pendulum", "bike"],
+  gears: ["engine", "clock", "bike"],
+  clock: ["gears", "pendulum", "bike"],
   bike: ["gears", "turnout", "engine"],
   turnout: ["bike", "bridge", "friction"],
   lift: ["dam", "engine", "pump"],

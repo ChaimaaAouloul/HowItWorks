@@ -737,3 +737,21 @@ test("Doppler shift vanishes at rest and increases ahead of a moving source", as
   await expect(fronts.nth(1)).toHaveAttribute("cx", "203");
   await expect(fronts.nth(2)).toHaveAttribute("cx", "196");
 });
+
+test("clock hands move continuously at a twelve-to-one ratio", async ({
+  page,
+}) => {
+  await page.goto("./#clock?p=2&at=0.125");
+  const stage = page.locator(".stage");
+  await expect(stage).toContainText("3:30");
+  await expect(stage.locator('[data-hand="hour"]')).toHaveAttribute(
+    "transform",
+    "rotate(105)",
+  );
+  await expect(stage.locator('[data-hand="minute"]')).toHaveAttribute(
+    "transform",
+    "rotate(540)",
+  );
+  await page.getByRole("slider", { name: "Starting hour" }).press("End");
+  await expect(stage).toContainText("1:30");
+});

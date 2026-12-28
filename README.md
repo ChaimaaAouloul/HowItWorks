@@ -29,6 +29,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Field | Investigation |
 | --- | --- |
 | Machines | [Gears](https://chaimaaaouloul.github.io/HowItWorks/#gears) · Compare rotation rates |
+| Machines | [Mechanical clock hands](https://chaimaaaouloul.github.io/HowItWorks/#clock?p=3) · Trace a 12-to-1 reduction through two gear pairs |
 | Machines | [Car engines](https://chaimaaaouloul.github.io/HowItWorks/#engine) · Trace all four strokes |
 | Machines | [Hydraulic lifts](https://chaimaaaouloul.github.io/HowItWorks/#lift?p=4&at=0.82) · Trade distance for force |
 | Transportation | [Rockets](https://chaimaaaouloul.github.io/HowItWorks/#rocket?p=90) · Find the liftoff threshold |

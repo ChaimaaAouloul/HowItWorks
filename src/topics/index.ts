@@ -2,6 +2,7 @@ import { vacuum } from "./vacuum";
 import { fridge } from "./fridge";
 import { suspension } from "./suspension";
 import { doppler } from "./doppler";
+import { clock } from "./clock";
 import { bread } from "./bread";
 import { reflection } from "./reflection";
 import { muscles } from "./muscles";
@@ -73,4 +74,5 @@ export const topics = [
   reflection,
   bread,
   doppler,
+  clock,
 ];

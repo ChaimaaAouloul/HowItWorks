@@ -2,6 +2,7 @@
 
 ## Available
 
+- Trace the two reductions that drive a mechanical clock’s hour hand.
 - Track a gas pocket as bread rises and its crumb sets.
 - Compare rays just below and above the critical angle at a glass–air boundary.
 - Compare pitch at two listeners on opposite sides of a moving source.
@@ -20,7 +21,7 @@
 
 | Area | Question to model |
 | --- | --- |
-| Machines | How do gears turn the hands of a mechanical clock? |
+| Machines | How does an escapement regulate a pendulum clock? |
 | Transportation | How does a helicopter control lift? |
 | Technology | How does a battery drive an electric circuit? |
 | Human body | How does digestion turn starch into absorbable sugar? |
