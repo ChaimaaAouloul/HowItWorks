@@ -173,3 +173,7 @@ Chromium endurance run on the 39-lesson build, revision fdd2d7a. Completed 79 tw
 ## 2026-12-28T15:55:19Z
 
 The isolated digestion and vision builds passed 196 and 200 tests. The public digestion build completed 384 unique share-link checks across 48 lessons, four widths and two themes. GitHub Actions deployed the washer build. Its first isolated run hit a busy preview port and the retry is running on port 4318. Execution gaps interrupted video captures and left the last two checkpoint intervals over 100 minutes. Next verify the public eye and spin cycle lessons and repeat interrupted exports.
+
+## 2026-12-28T16:55:23.144Z
+
+Chromium endurance run on the 39-lesson build, revision fdd2d7a. Completed 100 two-loop playback checks with 100 fitting the viewport and 0 horizontal overflow observations. Latest case hearing at 375 px and 0.25×. Next continue through the viewport and speed matrix.
