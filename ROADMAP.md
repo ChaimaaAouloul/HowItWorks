@@ -8,6 +8,7 @@
 - Raise a boat by filling a canal lock chamber from the upper canal.
 - Compare water pressure at different depths and along a level pipe.
 - Trace a glucose unit from a starch fragment through the intestinal lining.
+- Focus the eye on near objects by increasing its optical power.
 - Track a gas pocket as bread rises and its crumb sets.
 - Compare rays just below and above the critical angle at a glass–air boundary.
 - Compare pitch at two listeners on opposite sides of a moving source.
@@ -29,7 +30,7 @@
 | Machines | How does an escapement regulate a pendulum clock? |
 | Transportation | How does a helicopter control lift? |
 | Technology | How does a battery drive an electric circuit? |
-| Human body | How does the eye bring nearby objects into focus? |
+| Human body | How do platelets help stop bleeding after a cut? |
 | Nature | Why do thunderstorms build tall clouds? |
 | Space | How does the Sun make light? |
 | Physics | How does a converging lens form real and virtual images? |

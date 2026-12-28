@@ -881,3 +881,20 @@ test("digestion releases single glucose units before absorption", async ({
     "3",
   );
 });
+
+test("eye accommodation puts light from near objects in focus on the retina", async ({
+  page,
+}) => {
+  await page.goto("./#vision?p=25&at=0.15");
+  const stage = page.locator(".stage");
+  await expect(stage).toContainText("58.8 diopters");
+  await expect(stage).toContainText("1.24 mm behind retina");
+  await page.locator(".steps button").last().click();
+  await expect(stage).toContainText("62.8 diopters");
+  await expect(stage).toContainText("Focus on retina");
+  await page.locator(".parameter input").press("End");
+  await expect(stage).toContainText("59.3 diopters");
+  await expect(stage.locator("svg")).toHaveAccessibleDescription(
+    /Focused on the retina/,
+  );
+});
