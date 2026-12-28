@@ -54,6 +54,8 @@ export const prism: Topic = {
   source:
     "https://openstax.org/books/college-physics-2e/pages/25-5-dispersion-the-rainbow-and-prisms",
   parameter: ["Wedge angle", 0, 32, 27, "°"],
+  describeReading: (_, wedge) =>
+    `Red turns ${(deflection(spectrum[0][0], wedge) / degree).toFixed(1)} degrees and violet turns ${(deflection(spectrum[5][0], wedge) / degree).toFixed(1)} degrees.`,
   labelPositions: [
     [108, 23],
     [235, 23],

@@ -336,7 +336,8 @@ export function Art({
     >
       {active !== undefined && (
         <desc id={descriptionId}>
-          {lesson.steps[active][2]} — {lesson.steps[active][1]}
+          {lesson.steps[active][2]} — {lesson.steps[active][1]}{" "}
+          {topic?.describeReading?.(t, p)}
         </desc>
       )}
       {topic ? topic.draw(t, p) : scene(lesson.id, t, p)}

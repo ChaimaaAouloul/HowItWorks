@@ -838,3 +838,23 @@ test("water tower gauge depends on depth and stays steady along a horizontal pip
   await page.goto("./#tower?p=40&at=0.7");
   await expect(stage).toContainText("392.4 kPa");
 });
+
+test("accessible descriptions include readings after changing parameters", async ({
+  page,
+}) => {
+  const diagram = page.locator(".stage > svg");
+  await page.goto("./#tower?p=20&at=0.8");
+  await expect(diagram).toHaveAccessibleDescription(/196.2 kilopascals/);
+  await page.locator(".parameter input").press("End");
+  await expect(diagram).toHaveAccessibleDescription(/392.4 kilopascals/);
+  await page.goto("./#doppler?p=100&at=0.5");
+  await expect(diagram).toHaveAccessibleDescription(/341 hertz.*621 hertz/);
+  await page.goto("./#prism?p=32&at=0.8");
+  await expect(diagram).toHaveAccessibleDescription(
+    /29.7 degrees.*32.1 degrees/,
+  );
+  await page.goto("./#reflection?p=41&at=0.5");
+  await expect(diagram).toHaveAccessibleDescription(/79.8 degrees/);
+  await page.locator(".parameter input").press("ArrowRight");
+  await expect(diagram).toHaveAccessibleDescription(/No light beam escapes/);
+});

@@ -62,6 +62,12 @@ export const reflection: Topic = {
   source:
     "https://openstax.org/books/college-physics-2e/pages/25-4-total-internal-reflection",
   parameter: ["Angle in glass", 1, 80, 50, "°"],
+  describeReading(_, angle) {
+    const outgoing = airAngle(angle);
+    return outgoing === null
+      ? "Total internal reflection. No light beam escapes into air."
+      : `The refracted angle in air is ${outgoing.toFixed(1)} degrees.`;
+  },
   labelPositions: [
     [334, 34],
     [334, 34],

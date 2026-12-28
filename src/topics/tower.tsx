@@ -50,6 +50,10 @@ export const tower: Topic = {
   source:
     "https://openstax.org/books/college-physics-2e/pages/11-4-variation-of-pressure-with-depth-in-a-fluid",
   parameter: ["Surface above tap", 10, 40, 30, "m"],
+  describeReading(t, height) {
+    const { depth, pressure } = reading(t, height);
+    return `At ${depth.toFixed(1)} meters deep the gauge reads ${pressure.toFixed(1)} kilopascals.`;
+  },
   labelPositions: [
     [102, 24],
     [212, 24],

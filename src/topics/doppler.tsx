@@ -44,6 +44,8 @@ export const doppler: Topic = {
   source:
     "https://openstax.org/books/college-physics-2e/pages/17-4-doppler-effect-and-sonic-booms",
   parameter: ["Source speed", 0, 100, 50, "m/s"],
+  describeReading: (_, speed) =>
+    `The left listener receives ${frequency(-speed)} hertz and the right listener receives ${frequency(speed)} hertz.`,
   labelPositions: [
     [210, 26],
     [322, 26],
