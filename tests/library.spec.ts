@@ -601,7 +601,7 @@ test("refrigerator releases the heat it removes plus compressor work", async ({
   await expect(stage).toContainText("5 kJ removed + 1 kJ work = 6 kJ released");
   await page.getByRole("button", { name: /drop the pressure/i }).click();
   await expect(stage.locator("svg").first()).toHaveAccessibleDescription(
-    /Expansion restriction.*pressure drops/i,
+    /Expansion valve.*pressure drops/i,
   );
 });
 
@@ -668,4 +668,38 @@ test("glass stops transmitting a ray between 41 and 42 degrees", async ({
   await expect(stage).toContainText("No escaping beam");
   await angle.press("Home");
   await expect(stage).toContainText("Refracted · 1.5°");
+});
+
+test("component labels clear the live readings at each step", async ({
+  page,
+}) => {
+  for (const id of ["fridge", "muscles", "suspension", "reflection"]) {
+    await page.goto("./#" + id + "?at=0");
+    const steps = page.locator(".steps button");
+    await expect(steps.first()).toBeVisible();
+    for (const step of await steps.all()) {
+      await step.click();
+      const overlap = await page
+        .locator(".stage svg")
+        .first()
+        .evaluate((svg) => {
+          const label = svg
+            .querySelector(":scope > g:last-child rect")!
+            .getBoundingClientRect();
+          return Array.from(svg.querySelectorAll("text"))
+            .slice(0, -1)
+            .filter((text) => {
+              const box = text.getBoundingClientRect();
+              return (
+                box.left < label.right &&
+                box.right > label.left &&
+                box.top < label.bottom &&
+                box.bottom > label.top
+              );
+            })
+            .map((text) => text.textContent);
+        });
+      expect(overlap, id).toEqual([]);
+    }
+  }
 });

@@ -54,6 +54,12 @@ export const suspension: Topic = {
   source:
     "https://eng.libretexts.org/Bookshelves/Civil_Engineering/Structural_Analysis_(Udoeyo)/01%3A_Chapters/1.06%3A_Arches_and_Cables",
   parameter: ["Cable sag", 10, 40, 25, "m"],
+  labelPositions: [
+    [329, 26],
+    [86, 26],
+    [329, 26],
+    [86, 26],
+  ],
   points: (_, sag) => [
     [182, deck],
     [233, (cableY(233, sag) + deck) / 2],

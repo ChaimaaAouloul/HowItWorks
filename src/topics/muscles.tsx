@@ -47,6 +47,11 @@ export const muscles: Topic = {
   source:
     "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
   parameter: ["Maximum bend", 30, 120, 90, "°"],
+  labelPositions: [
+    [321, 39],
+    [321, 190],
+    [91, 39],
+  ],
   points: () => [
     [207, 81],
     [elbow.x, elbow.y],

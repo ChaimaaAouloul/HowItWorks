@@ -31,7 +31,7 @@ export const fridge: Topic = {
     [
       "Drop the pressure",
       "Liquid passes through a narrow restriction. Its pressure drops and some of the liquid flashes into vapor. The colder mixture flows back into the evaporator.",
-      "Expansion restriction",
+      "Expansion valve",
     ],
   ],
   fact: "The condenser releases both the heat removed from the cabinet and the energy supplied as work. That is why the back or sides of a running fridge can feel warm.",
@@ -46,6 +46,12 @@ export const fridge: Topic = {
   source:
     "https://openstax.org/books/college-physics-2e/pages/15-5-applications-of-thermodynamics-heat-pumps-and-refrigerators",
   parameter: ["Heat removed", 1, 5, 3, "kJ"],
+  labelPositions: [
+    [313, 209],
+    [313, 209],
+    [313, 209],
+    [313, 209],
+  ],
   points: () => [
     [166, 109],
     [265, 72],

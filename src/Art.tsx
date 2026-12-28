@@ -316,9 +316,12 @@ export function Art({
     active === undefined
       ? null
       : (topic?.points(t, p) ?? anchors(lesson.id, t, p))[active];
-  const left = point && point[0] > 210;
-  const x = left ? 77 : 343;
-  const y = point && point[1] < 130 ? 239 : 39;
+  const labelPosition =
+    active === undefined ? undefined : topic?.labelPositions?.[active];
+  const [x, y] = labelPosition ?? [
+    point && point[0] > 210 ? 77 : 343,
+    point && point[1] < 130 ? 239 : 39,
+  ];
   return (
     <svg
       viewBox="0 0 420 280"

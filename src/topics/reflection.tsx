@@ -62,6 +62,11 @@ export const reflection: Topic = {
   source:
     "https://openstax.org/books/college-physics-2e/pages/25-4-total-internal-reflection",
   parameter: ["Angle in glass", 1, 80, 50, "°"],
+  labelPositions: [
+    [334, 34],
+    [334, 34],
+    [334, 34],
+  ],
   points: (_, angle) => [ray(-angle, 74), [210, 136], ray(angle, 74)],
   draw(t, angle) {
     const outgoing = airAngle(angle);
