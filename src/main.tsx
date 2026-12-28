@@ -101,13 +101,20 @@ function useStored<T>(key: string, parse: (value: unknown) => T) {
 }
 
 const playbackSpeeds = [0.25, 0.5, 1, 1.5, 2];
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function useClock(initial = 0, initialSpeed = 1, paused = false) {
-  const [playing, play] = useState(
-    !paused && !matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const [playing, play] = useState(!paused && !reducedMotion.matches);
   const [time, seek] = useState(initial);
   const [speed, setSpeed] = useState(initialSpeed);
+  useEffect(() => {
+    function pauseForReducedMotion() {
+      if (reducedMotion.matches) play(false);
+    }
+    reducedMotion.addEventListener("change", pauseForReducedMotion);
+    return () =>
+      reducedMotion.removeEventListener("change", pauseForReducedMotion);
+  }, []);
   useEffect(() => {
     if (!playing) return;
     let last = performance.now();

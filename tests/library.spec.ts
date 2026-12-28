@@ -978,3 +978,22 @@ test("unsolved quizzes keep category and search on return from a lesson", async 
   );
   await expect(page.locator("progress")).toHaveAttribute("value", "1");
 });
+
+test("turning on reduced motion pauses the preview and lesson until the reader restarts them", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("./");
+  await expect(page.getByLabel("Pause preview")).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.getByLabel("Play preview")).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.getByLabel("Play preview")).toBeVisible();
+  await page.getByLabel("Play preview").click();
+  await expect(page.getByLabel("Pause preview")).toBeVisible();
+  await page.goto("./#washer");
+  await expect(page.getByLabel("Pause", { exact: true })).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByLabel("Play", { exact: true }).click();
+  await expect(page.getByLabel("Pause", { exact: true })).toBeVisible();
+});
