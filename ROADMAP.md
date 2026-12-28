@@ -2,6 +2,7 @@
 
 ## Available
 
+- Track six particles across a settling tank and compare the time needed to sink with the time available.
 - Trace the two reductions that drive a mechanical clock’s hour hand.
 - Trace suspended dirt through flocculation, sedimentation and sand filtration.
 - Separate white light into a spectrum by varying a flint-glass prism’s wedge angle.
@@ -13,7 +14,7 @@
 - Compare the voltage on each side of a transformer during one AC cycle.
 - Follow the growth and decay of a single thunderstorm cell.
 - Compare a top-down lunar orbit to the illuminated fraction seen from Earth.
-- Compare straight flight and banked turns using the front and overhead views of an airplane.
+- Compare straight flight and banked turns using the rear and overhead views of an airplane.
 - Track a gas pocket as bread rises and its crumb sets.
 - Compare rays just below and above the critical angle at a glass–air boundary.
 - Compare pitch at two listeners on opposite sides of a moving source.
@@ -39,7 +40,7 @@
 | Nature | Why does lightning arrive before thunder? |
 | Space | How does the Sun make light? |
 | Physics | How does a converging lens form real and virtual images? |
-| Infrastructure | How does a wastewater settling tank separate solids? |
+| Infrastructure | How does a storm drain handle heavy rain? |
 | Everyday objects | How does a microwave heat food? |
 | Manufacturing | How is scrap glass recycled into bottles? |
 

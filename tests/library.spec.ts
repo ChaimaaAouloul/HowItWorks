@@ -1065,3 +1065,25 @@ test("banking increases inward acceleration and tightens a level turn at the sam
     /60 degree bank. 17\.0 meters per second squared inward acceleration. Turn radius 288 meters/,
   );
 });
+
+test("slower water lets more particles reach the settling tank floor", async ({
+  page,
+}) => {
+  await page.goto("./#settling?p=12&at=0.98");
+  const stage = page.locator(".stage");
+  const settled = stage.locator('[data-solid="settled"]');
+  await expect(settled).toHaveCount(4);
+  const speed = page.locator(".parameter input");
+  await speed.press("End");
+  await expect(settled).toHaveCount(2);
+  await expect(stage.locator("svg")).toHaveAccessibleDescription(
+    /40 seconds. 2 of the six/,
+  );
+  await speed.press("Home");
+  await expect(settled).toHaveCount(6);
+  await expect(stage.locator("svg")).toHaveAccessibleDescription(
+    /200 seconds. 6 of the six/,
+  );
+  await page.locator(".steps button").first().click();
+  await expect(settled).toHaveCount(0);
+});

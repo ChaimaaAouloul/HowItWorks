@@ -13,6 +13,7 @@ import { washer } from "./washer";
 import { transformer } from "./transformer";
 import { thunderstorm } from "./thunderstorm";
 import { moon } from "./moon";
+import { settling } from "./settling";
 import { banking } from "./banking";
 import { bread } from "./bread";
 import { reflection } from "./reflection";
@@ -97,4 +98,5 @@ export const topics = [
   thunderstorm,
   moon,
   banking,
+  settling,
 ];
