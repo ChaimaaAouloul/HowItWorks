@@ -80,6 +80,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Infrastructure | [Electrical transformers](https://chaimaaaouloul.github.io/HowItWorks/#transformer?p=12&at=0.25) · Compare input and output voltages as the number of turns changes |
 | Nature | [Thunderstorms](https://chaimaaaouloul.github.io/HowItWorks/#thunderstorm?p=10&at=0.54) · Trace rising warm air and the spreading, rain-cooled downdraft |
 | Space | [Phases of the Moon](https://chaimaaaouloul.github.io/HowItWorks/#moon?at=0.125) · Compare the Moon’s position in orbit with its appearance from Earth |
+| Transportation | [How airplanes turn](https://chaimaaaouloul.github.io/HowItWorks/#banking?p=45&at=0.87) · Tilt the wings and see how the direction of lift curves the flight path |
 | Manufacturing | [Float glass](https://chaimaaaouloul.github.io/HowItWorks/#glass) · Draw a thinner ribbon |
 
 <p align="center"><img width="72%" src="docs/hydropower.png" alt="Hydropower simulation with adjustable flow and calculated electrical power"> <img width="23%" src="docs/mobile.png" alt="Orbital mechanics lesson in a mobile browser"></p>

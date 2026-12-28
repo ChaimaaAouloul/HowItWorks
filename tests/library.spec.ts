@@ -1046,3 +1046,22 @@ test("lunar phases follow the orbit while view rotation preserves illumination",
   );
   await expect(diagram).toHaveAccessibleDescription(/50 percent.*180 degrees/);
 });
+
+test("banking increases inward acceleration and tightens a level turn at the same airspeed", async ({
+  page,
+}) => {
+  await page.goto("./#banking?at=0.87&p=30");
+  const diagram = page.locator(".stage svg");
+  const bank = page.getByRole("slider", { name: /Bank angle/ });
+  await expect(diagram).toHaveAccessibleDescription(
+    /30 degree bank. 5\.7 meters per second squared inward acceleration. Turn radius 865 meters/,
+  );
+  await bank.press("Home");
+  await expect(diagram).toHaveAccessibleDescription(
+    /0 degree bank. 0\.0 meters per second squared inward acceleration. Straight path/,
+  );
+  await bank.press("End");
+  await expect(diagram).toHaveAccessibleDescription(
+    /60 degree bank. 17\.0 meters per second squared inward acceleration. Turn radius 288 meters/,
+  );
+});

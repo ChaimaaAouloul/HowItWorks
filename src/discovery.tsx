@@ -30,6 +30,8 @@ const aliases: Record<string, string> = {
   motor: "dc motor electromagnetism",
   orbit: "satellites gravity",
   moon: "moon phases lunar waxing waning new full crescent gibbous quarter moonlight",
+  banking:
+    "plane aeroplane aircraft flight roll bank angle lift coordinated turn centripetal acceleration",
   pen: "ball point writing ink",
   photosynthesis: "plants sunlight",
   pump: "reciprocating water pump",
@@ -101,6 +103,7 @@ const connections: Record<string, string[]> = {
   alveoli: ["lungs", "heart", "photosynthesis"],
   orbit: ["rocket", "eclipse", "seasons"],
   moon: ["eclipse", "orbit", "seasons"],
+  banking: ["orbit", "bike", "rocket"],
   rain: ["dam", "seasons", "photosynthesis"],
   photosynthesis: ["rain", "seasons", "lungs"],
   waves: ["speaker", "pendulum", "earthquake"],
