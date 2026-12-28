@@ -27,14 +27,16 @@ function rim(angle: number, radius: number): Point {
 }
 
 function drawState(t: number, rpm: number) {
-  const angle = releaseAngle + (t - releaseTime) * 14 * (rpm / 800);
+  const angularSpeed = 7 * (rpm / 800);
+  const angle = releaseAngle + (t - releaseTime) * angularSpeed;
   const release = rim(releaseAngle, drum);
-  const travel = tangentLength * clamp((t - releaseTime) * 7);
+  const travel = Math.max(0, (t - releaseTime) * drum * angularSpeed);
   const tangent: Point = [
     release[0] - travel * Math.sin(releaseAngle),
     release[1] + travel * Math.cos(releaseAngle),
   ];
-  const drainFraction = clamp((t - 0.56) * 4);
+  const contactTime = releaseTime + tangentLength / (drum * angularSpeed);
+  const drainFraction = clamp((t - contactTime) / (0.81 - contactTime));
   const collected = rim(
     contactAngle + (Math.PI / 2 - contactAngle) * drainFraction,
     tub,
@@ -47,12 +49,12 @@ function drawState(t: number, rpm: number) {
   const drop: Point =
     t < releaseTime
       ? rim(angle, drum - 5 * (1 - clamp((t - 0.35) * 20)))
-      : t < releaseTime + 1 / 7
+      : t < contactTime
         ? tangent
         : t < 0.81
           ? collected
           : drain;
-  return { angle, drop, release };
+  return { angle, drop, release, contactTime };
 }
 
 export const washer: Topic = {
@@ -79,7 +81,7 @@ export const washer: Topic = {
       "Drain path",
     ],
   ],
-  stepTimes: [0.15, 0.48, 0.9],
+  stepTimes: [0.15, 0.46, 0.9],
   parameter: ["Spin speed", 400, 1200, 800, "rpm"],
   fact: "For the same drum, doubling the spin speed quadruples the inward acceleration needed to keep clothes moving in a circle.",
   detail:
@@ -99,12 +101,18 @@ export const washer: Topic = {
   ],
   points(t, rpm) {
     const { drop } = drawState(t, rpm);
-    return [[158, 58], drop, [309, 223]];
+    // Stop the callout just before the drop so its white pin cannot cover it.
+    const direction = Math.atan2(38 - drop[1], 325 - drop[0]);
+    return [
+      [158, 58],
+      [drop[0] + 12 * Math.cos(direction), drop[1] + 12 * Math.sin(direction)],
+      [309, 223],
+    ];
   },
   describeReading: (_, rpm) =>
     `At ${rpm} revolutions per minute, the rim acceleration is ${rimAcceleration(rpm).toFixed(1)} times standard gravity, directed toward the center.`,
   draw(t, rpm) {
-    const { angle, drop, release } = drawState(t, rpm);
+    const { angle, drop, release, contactTime } = drawState(t, rpm);
     const [x, y] = center;
     return (
       <>
@@ -147,7 +155,7 @@ export const washer: Topic = {
             />
           )}
         </g>
-        {t >= releaseTime && t < 0.56 && (
+        {t >= releaseTime && t < contactTime && (
           <path
             d={`M${release.join(" ")}L${rim(contactAngle, tub).join(" ")}`}
             stroke={blue}

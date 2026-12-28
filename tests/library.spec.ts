@@ -913,16 +913,14 @@ test("the washer drop leaves the drum and drains while rim acceleration scales w
   await expect(stage).toContainText("44.7 × gravity");
   expect(await radius()).toBeLessThan(68);
   await page.locator(".steps button").nth(1).click();
-  expect(await radius()).toBeGreaterThan(68);
+  const slowRadius = await radius();
+  expect(slowRadius).toBeGreaterThan(68);
+  const slider = page.locator(".parameter input");
+  await slider.press("End");
+  expect(await radius()).toBeGreaterThan(slowRadius);
+  expect(await radius()).toBeLessThan(87);
   await page.locator(".steps button").last().click();
   await expect(drop).toHaveAttribute("cy", "224");
-  const slider = page.locator(".parameter input");
-  await slider.focus();
-  await slider.press("Home");
-  await slider.press("ArrowRight");
-  const max = Number(await slider.getAttribute("max"));
-  expect(max).toBe(1200);
-  await slider.press("End");
   await expect(stage.locator("svg")).toHaveAccessibleDescription(
     /402.4 times standard gravity/,
   );
