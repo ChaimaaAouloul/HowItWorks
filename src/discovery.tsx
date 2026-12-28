@@ -68,9 +68,10 @@ export function findLessons(query: string) {
   const terms = phrase.split(/\s+/);
   function rank(title: string) {
     if (title === phrase) return 0;
-    if (title.includes(phrase)) return 1;
-    if (terms.some((term) => title.includes(term))) return 2;
-    return 3;
+    if (title.startsWith(phrase) || title.includes(" " + phrase)) return 1;
+    if (title.includes(phrase)) return 2;
+    if (terms.some((term) => title.includes(term))) return 3;
+    return 4;
   }
   return index
     .filter(({ text }) => terms.every((term) => text.includes(term)))

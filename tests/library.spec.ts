@@ -809,3 +809,16 @@ test("a canal lock raises a boat with a closed lower gate", async ({
   await expect(boat).toHaveAttribute("transform", / 87\)$/);
   await expect(upper).toHaveAttribute("data-open", "true");
 });
+
+test("search prefers a word starting with lock over the middle of clock", async ({
+  page,
+}) => {
+  await page.goto("./#explore");
+  await page.getByRole("searchbox").fill("lock");
+  await expect(page.locator("article h3").first()).toHaveText("Canal locks");
+  await page.getByRole("button", { name: "Search all topics" }).click();
+  const field = page.getByRole("dialog").getByRole("searchbox");
+  await field.fill("How does a lock work?");
+  await field.press("Enter");
+  await expect(page.locator("h1")).toHaveText("Canal locks");
+});
