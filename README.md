@@ -78,6 +78,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Human body | [How the eye focuses](https://chaimaaaouloul.github.io/HowItWorks/#vision?p=25) · See the lens change shape to bring near objects into focus |
 | Machines | [Washing machine spin cycle](https://chaimaaaouloul.github.io/HowItWorks/#washer?p=800) · Follow water from the spinning drum through a hole to the drain |
 | Infrastructure | [Electrical transformers](https://chaimaaaouloul.github.io/HowItWorks/#transformer?p=12&at=0.25) · Compare input and output voltages as the number of turns changes |
+| Nature | [Thunderstorms](https://chaimaaaouloul.github.io/HowItWorks/#thunderstorm?p=10&at=0.54) · Trace rising warm air and the spreading, rain-cooled downdraft |
 | Manufacturing | [Float glass](https://chaimaaaouloul.github.io/HowItWorks/#glass) · Draw a thinner ribbon |
 
 <p align="center"><img width="72%" src="docs/hydropower.png" alt="Hydropower simulation with adjustable flow and calculated electrical power"> <img width="23%" src="docs/mobile.png" alt="Orbital mechanics lesson in a mobile browser"></p>

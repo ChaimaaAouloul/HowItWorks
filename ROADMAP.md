@@ -11,6 +11,7 @@
 - Focus the eye on near objects by increasing its optical power.
 - Follow water from the perforated drum of a washing machine to its drain.
 - Compare the voltage on each side of a transformer during one AC cycle.
+- Follow the growth and decay of a single thunderstorm cell.
 - Track a gas pocket as bread rises and its crumb sets.
 - Compare rays just below and above the critical angle at a glass–air boundary.
 - Compare pitch at two listeners on opposite sides of a moving source.
@@ -33,7 +34,7 @@
 | Transportation | How does a helicopter control lift? |
 | Technology | How does a battery drive an electric circuit? |
 | Human body | How do platelets help stop bleeding after a cut? |
-| Nature | Why do thunderstorms build tall clouds? |
+| Nature | Why does lightning arrive before thunder? |
 | Space | How does the Sun make light? |
 | Physics | How does a converging lens form real and virtual images? |
 | Infrastructure | How does a wastewater settling tank separate solids? |

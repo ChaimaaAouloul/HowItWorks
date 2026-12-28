@@ -997,3 +997,25 @@ test("turning on reduced motion pauses the preview and lesson until the reader r
   await page.getByLabel("Play", { exact: true }).click();
   await expect(page.getByLabel("Pause", { exact: true })).toBeVisible();
 });
+
+test("a thunderstorm develops a downdraft before the rising current fades", async ({
+  page,
+}) => {
+  await page.goto("./#thunderstorm?at=0.2&p=5");
+  const stage = page.locator(".stage");
+  const rising = stage.locator('[data-air="up"]');
+  const sinking = stage.locator('[data-air="down"]');
+  await expect(rising).toBeVisible();
+  await expect(sinking).toHaveCount(0);
+  await expect(stage).toContainText("200 s");
+  await page.locator(".steps button").nth(1).click();
+  await expect(rising).toBeVisible();
+  await expect(sinking).toBeVisible();
+  await page.locator(".parameter input").press("End");
+  await expect(stage.locator("svg")).toHaveAccessibleDescription(
+    /50 seconds per kilometer/,
+  );
+  await page.locator(".steps button").last().click();
+  await expect(rising).toHaveCount(0);
+  await expect(stage.locator('[data-air="out"]')).toBeVisible();
+});
