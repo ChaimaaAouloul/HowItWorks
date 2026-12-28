@@ -197,3 +197,7 @@ Chromium endurance run on the 39-lesson build, revision fdd2d7a. Completed 104 t
 ## 2026-12-28T20:55:48Z
 
 The 52-lesson snapshot passed 216 tests. GitHub Actions deployed the Moon and airplane releases. The public catalog now lists 54 lessons and the thunderstorm page passed all four export checks at 320 px. The last three endurance updates were about an hour apart, missing the 15-minute cadence. The 1× water tower recording was interrupted twice. Next retry missing video combinations and verify the new settling tank model at both speed limits.
+
+## 2026-12-28T21:39:36.524Z
+
+Chromium endurance run on the 39-lesson build, revision fdd2d7a. Completed 144 two-loop playback checks with 144 fitting the viewport and 0 horizontal overflow observations. Latest case zipper at 390 px and 0.5×. Next continue through the viewport and speed matrix.
