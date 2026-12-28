@@ -858,3 +858,26 @@ test("accessible descriptions include readings after changing parameters", async
   await page.locator(".parameter input").press("ArrowRight");
   await expect(diagram).toHaveAccessibleDescription(/No light beam escapes/);
 });
+
+test("digestion releases single glucose units before absorption", async ({
+  page,
+}) => {
+  await page.goto("./#digestion?at=0&p=8");
+  const stage = page.locator(".stage");
+  const bonds = stage.locator("[data-chain] path");
+  await expect(bonds).toHaveCount(7);
+  await page.goto("./#digestion?at=0.3&p=8");
+  await expect(bonds).toHaveCount(4);
+  await page.locator(".steps button").nth(1).click();
+  await expect(bonds).toHaveCount(0);
+  await expect(stage.locator('[data-unit="8"]')).toHaveAttribute("cy", "121");
+  await page.locator(".steps button").last().click();
+  expect(
+    Number(await stage.locator('[data-unit="8"]').getAttribute("cy")),
+  ).toBeGreaterThan(204);
+  await page.locator(".parameter input").press("Home");
+  await expect(stage.locator('[data-unit="1"]')).toHaveAttribute(
+    "stroke-width",
+    "3",
+  );
+});

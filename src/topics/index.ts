@@ -7,6 +7,7 @@ import { treatment } from "./treatment";
 import { prism } from "./prism";
 import { lock } from "./lock";
 import { tower } from "./tower";
+import { digestion } from "./digestion";
 import { bread } from "./bread";
 import { reflection } from "./reflection";
 import { muscles } from "./muscles";
@@ -83,4 +84,5 @@ export const topics = [
   prism,
   lock,
   tower,
+  digestion,
 ];
