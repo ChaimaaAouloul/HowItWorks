@@ -775,3 +775,15 @@ test("settled flocs stay below the outlet as fine specks reach the sand", async 
   await expect(stage.locator('[data-speck="0"]')).toHaveAttribute("cy", "162");
   await expect(stage.locator('[data-speck="1"]')).toHaveAttribute("cy", "170");
 });
+
+test("a steeper prism separates violet from red while parallel faces send both straight", async ({
+  page,
+}) => {
+  await page.goto("./#prism?p=0&at=0.8");
+  const stage = page.locator(".stage");
+  await expect(stage).toContainText("Red · 0.0°");
+  await expect(stage).toContainText("Violet · 0.0°");
+  await page.getByRole("slider", { name: "Wedge angle" }).press("End");
+  await expect(stage).toContainText("Red · 29.7°");
+  await expect(stage).toContainText("Violet · 32.1°");
+});
