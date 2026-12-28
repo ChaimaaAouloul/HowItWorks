@@ -104,7 +104,7 @@ const playbackSpeeds = [0.25, 0.5, 1, 1.5, 2];
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function useClock(initial = 0, initialSpeed = 1, paused = false) {
-  const [playing, play] = useState(!paused && !reducedMotion.matches);
+  const [playing, play] = useState(() => !paused && !reducedMotion.matches);
   const [time, seek] = useState(initial);
   const [speed, setSpeed] = useState(initialSpeed);
   useEffect(() => {
@@ -112,6 +112,8 @@ function useClock(initial = 0, initialSpeed = 1, paused = false) {
       if (reducedMotion.matches) play(false);
     }
     reducedMotion.addEventListener("change", pauseForReducedMotion);
+    // The preference can change between the first render and subscription.
+    pauseForReducedMotion();
     return () =>
       reducedMotion.removeEventListener("change", pauseForReducedMotion);
   }, []);
