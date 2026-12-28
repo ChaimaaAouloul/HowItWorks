@@ -1,3 +1,4 @@
+import { microwave } from "./microwave";
 import { vacuum } from "./vacuum";
 import { fridge } from "./fridge";
 import { suspension } from "./suspension";
@@ -81,6 +82,7 @@ export const topics = [
   alveoli,
   turnout,
   vacuum,
+  microwave,
   fridge,
   suspension,
   muscles,

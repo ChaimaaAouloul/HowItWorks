@@ -16,6 +16,7 @@
 - Measure the delay between lightning and thunder at different distances.
 - Compare a top-down lunar orbit to the illuminated fraction seen from Earth.
 - Compare straight flight and banked turns using the rear and overhead views of an airplane.
+- Compare absorbed energy and water temperature in a microwave oven.
 - Track a gas pocket as bread rises and its crumb sets.
 - Compare rays just below and above the critical angle at a glass–air boundary.
 - Compare pitch at two listeners on opposite sides of a moving source.
@@ -42,7 +43,7 @@
 | Space | How does the Sun make light? |
 | Physics | How does a converging lens form real and virtual images? |
 | Infrastructure | How does a storm drain handle heavy rain? |
-| Everyday objects | How does a microwave heat food? |
+| Everyday objects | How does a spring-loaded umbrella open? |
 | Manufacturing | How is scrap glass recycled into bottles? |
 
 ## Quality goals

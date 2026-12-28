@@ -1134,3 +1134,26 @@ test("thunder arrives when the pressure wave reaches the listener", async ({
     /14.6 seconds. Thunder has arrived/,
   );
 });
+
+test("microwave absorbed power determines energy and temperature rise", async ({
+  page,
+}) => {
+  await page.goto("./#microwave?p=500&at=0.5");
+  const diagram = page.locator(".stage svg");
+  await expect(diagram).toHaveAccessibleDescription(
+    /30.0 seconds.*15000 joules.*34.4 degrees/,
+  );
+  const power = page.locator(".parameter input");
+  await power.press("Home");
+  await expect(diagram).toHaveAccessibleDescription(
+    /3000 joules.*22.9 degrees/,
+  );
+  await power.press("End");
+  await expect(diagram).toHaveAccessibleDescription(
+    /24000 joules.*43.0 degrees/,
+  );
+  await page.getByLabel("Timeline").press("Home");
+  await expect(diagram).toHaveAccessibleDescription(
+    /absorbed 0 joules.*20.0 degrees/,
+  );
+});
