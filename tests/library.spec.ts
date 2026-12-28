@@ -925,3 +925,26 @@ test("the washer drop leaves the drum and drains while rim acceleration scales w
     /402.4 times standard gravity/,
   );
 });
+
+test("transformer voltage follows the turns ratio and vanishes at peak flux", async ({
+  page,
+}) => {
+  await page.goto("./#transformer?p=12&at=0.25");
+  const stage = page.locator(".stage");
+  const diagram = stage.locator("svg");
+  await expect(stage.locator('[data-turn="input"]')).toHaveCount(6);
+  await expect(stage.locator('[data-turn="output"]')).toHaveCount(12);
+  await expect(diagram).toHaveAccessibleDescription(
+    /Input 12.0 volts. Output 24.0 volts/,
+  );
+  await page.locator(".steps button").nth(1).click();
+  await expect(diagram).toHaveAccessibleDescription(
+    /Output 0.0 volts. Magnetic flux -100 percent/,
+  );
+  await page.locator(".steps button").last().click();
+  await expect(stage).toContainText("Out -24.0 V");
+  await page.locator(".parameter input").press("Home");
+  await expect(stage.locator('[data-turn="output"]')).toHaveCount(2);
+  await expect(stage).toContainText("Out -4.0 V");
+  await expect(stage).toContainText("Step down");
+});

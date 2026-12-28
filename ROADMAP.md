@@ -10,6 +10,7 @@
 - Trace a glucose unit from a starch fragment through the intestinal lining.
 - Focus the eye on near objects by increasing its optical power.
 - Follow water from the perforated drum of a washing machine to its drain.
+- Compare the voltage on each side of a transformer during one AC cycle.
 - Track a gas pocket as bread rises and its crumb sets.
 - Compare rays just below and above the critical angle at a glass–air boundary.
 - Compare pitch at two listeners on opposite sides of a moving source.
@@ -35,7 +36,7 @@
 | Nature | Why do thunderstorms build tall clouds? |
 | Space | How does the Sun make light? |
 | Physics | How does a converging lens form real and virtual images? |
-| Infrastructure | How does a transformer step voltage up or down? |
+| Infrastructure | How does a wastewater settling tank separate solids? |
 | Everyday objects | How does a microwave heat food? |
 | Manufacturing | How is scrap glass recycled into bottles? |
 

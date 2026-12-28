@@ -10,6 +10,7 @@ import { tower } from "./tower";
 import { digestion } from "./digestion";
 import { vision } from "./vision";
 import { washer } from "./washer";
+import { transformer } from "./transformer";
 import { bread } from "./bread";
 import { reflection } from "./reflection";
 import { muscles } from "./muscles";
@@ -89,4 +90,5 @@ export const topics = [
   digestion,
   vision,
   washer,
+  transformer,
 ];
