@@ -208,7 +208,7 @@ p {
   width: 53%;
   margin-left: -3%;
 }
-svg {
+svg:where(:not(svg svg)) {
   display: block;
   width: 100%;
 }
@@ -310,7 +310,7 @@ article .save {
   width: 35px;
   height: 35px;
 }
-.art svg {
+.art > svg {
   width: 88%;
   margin: auto;
 }

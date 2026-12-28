@@ -720,3 +720,20 @@ test("a selected pocket expands during oven spring and stops as the crumb sets",
   await page.getByRole("slider", { name: "Tracked pocket" }).press("End");
   await expect(stage).toContainText("Pocket 12");
 });
+
+test("Doppler shift vanishes at rest and increases ahead of a moving source", async ({
+  page,
+}) => {
+  await page.goto("./#doppler?p=0&at=0.5");
+  const stage = page.locator(".stage");
+  await expect(stage).toContainText("Left · 440 Hz");
+  await expect(stage).toContainText("Right · 440 Hz");
+  const speed = page.getByRole("slider", { name: "Source speed" });
+  await speed.press("End");
+  await expect(stage).toContainText("Left · 341 Hz");
+  await expect(stage).toContainText("Right · 621 Hz");
+  await expect(stage).toContainText("Tone · 440 Hz");
+  const fronts = stage.locator("circle[cy='135']");
+  await expect(fronts.nth(1)).toHaveAttribute("cx", "203");
+  await expect(fronts.nth(2)).toHaveAttribute("cx", "196");
+});

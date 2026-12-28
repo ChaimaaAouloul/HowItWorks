@@ -4,7 +4,7 @@
 
 - Track a gas pocket as bread rises and its crumb sets.
 - Compare rays just below and above the critical angle at a glass–air boundary.
-
+- Compare pitch at two listeners on opposite sides of a moving source.
 - Follow light across an air–water boundary and compare angles using Snell’s law.
 - Follow a refrigerant through a compression cycle and compare heat removed with heat released.
 - Follow forces through a suspension bridge and vary the main cable sag.
@@ -26,7 +26,7 @@
 | Human body | How does digestion turn starch into absorbable sugar? |
 | Nature | Why do thunderstorms build tall clouds? |
 | Space | How does the Sun make light? |
-| Physics | Why does a moving sound source change pitch? |
+| Physics | How does a prism spread white light into a spectrum? |
 | Infrastructure | How does a water treatment plant remove suspended particles? |
 | Everyday objects | How does a microwave heat food? |
 | Manufacturing | How is scrap glass recycled into bottles? |
