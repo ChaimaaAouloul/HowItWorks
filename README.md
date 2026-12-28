@@ -84,6 +84,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Nature | [Why thunder follows lightning](https://chaimaaaouloul.github.io/HowItWorks/#thunder?p=3&at=0.5) · Follow a sound wave from a lightning channel to a house |
 | Infrastructure | [Wastewater settling tanks](https://chaimaaaouloul.github.io/HowItWorks/#settling?p=12&at=0.98) · Change the flow speed and see which particles settle before the outlet |
 | Transportation | [How airplanes turn](https://chaimaaaouloul.github.io/HowItWorks/#banking?p=45&at=0.87) · Tilt the wings and see how the direction of lift curves the flight path |
+| Nature | [Ocean waves in shallow water](https://chaimaaaouloul.github.io/HowItWorks/#ocean?p=4&at=0.5) · Raise the seabed and compare crest spacing at a fixed period |
 | Technology | [Battery voltage under load](https://chaimaaaouloul.github.io/HowItWorks/#battery?p=15&at=0.5) · Compare the voltage at the terminals before and after connecting a device |
 | Manufacturing | [Sorting glass for recycling](https://chaimaaaouloul.github.io/HowItWorks/#cullet?p=3&at=0.49) · Trigger an air jet to keep ceramic chips out of recycled glass |
 | Manufacturing | [Float glass](https://chaimaaaouloul.github.io/HowItWorks/#glass) · Draw a thinner ribbon |

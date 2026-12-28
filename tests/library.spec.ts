@@ -1205,3 +1205,22 @@ test("battery internal drop grows as load resistance falls and vanishes on open 
   await page.locator(".steps button").first().click();
   await expect(svg).toHaveAccessibleDescription(/Internal drop 0.00 volts/);
 });
+
+test("long waves travel twice as fast when water depth quadruples", async ({
+  page,
+}) => {
+  await page.goto("./#ocean?p=4&at=0.5");
+  const svg = page.locator(".stage svg");
+  await expect(svg).toHaveAccessibleDescription(
+    /Wave speed 6.26 .*Wavelength 150.3 .*Period 24/,
+  );
+  const depth = page.locator(".parameter input");
+  await depth.press("Home");
+  await expect(svg).toHaveAccessibleDescription(
+    /Wave speed 3.13 .*Wavelength 75.2 .*Period 24/,
+  );
+  await depth.press("End");
+  await expect(svg).toHaveAccessibleDescription(
+    /Wave speed 9.40 .*Wavelength 225.5 .*Period 24/,
+  );
+});

@@ -11,6 +11,7 @@
 - Trace a glucose unit from a starch fragment through the intestinal lining.
 - Focus the eye on near objects by increasing its optical power.
 - Follow water from the perforated drum of a washing machine to its drain.
+- Track wave speed and wavelength above a movable seabed.
 - Compare open-circuit battery voltage with the voltage available to a connected device.
 - Compare the voltage on each side of a transformer during one AC cycle.
 - Follow the growth and decay of a single thunderstorm cell.
@@ -41,7 +42,7 @@
 | Transportation | How does a helicopter control lift? |
 | Technology | How does a capacitive touchscreen detect a finger? |
 | Human body | How do platelets help stop bleeding after a cut? |
-| Nature | Why do ocean waves slow down in shallow water? |
+| Nature | How does a sea breeze develop? |
 | Space | How does the Sun make light? |
 | Physics | How does a converging lens form real and virtual images? |
 | Infrastructure | How does a storm drain handle heavy rain? |
