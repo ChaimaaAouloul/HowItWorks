@@ -45,6 +45,7 @@ import { lift } from "./lift";
 import { photosynthesis } from "./photosynthesis";
 import { seasons } from "./seasons";
 import { heart } from "./heart";
+import { clot } from "./clot";
 import { pendulum } from "./pendulum";
 import { eclipse } from "./eclipse";
 import { camera } from "./camera";
@@ -67,6 +68,7 @@ export const topics = [
   eclipse,
   pendulum,
   heart,
+  clot,
   seasons,
   photosynthesis,
   lift,

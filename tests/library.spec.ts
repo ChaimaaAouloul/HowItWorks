@@ -1275,3 +1275,25 @@ test("a detention basin stores excess inflow, overflows at capacity and drains a
     /Stored 4200 liters. Inflow 0, outlet 20, overflow 0.*/,
   );
 });
+
+test("platelets attach at a break and fibrin then reinforces the plug", async ({
+  page,
+}) => {
+  await page.goto("./#clot?p=66&at=0.05");
+  const svg = page.locator(".stage svg");
+  await expect(svg).toHaveAccessibleDescription(
+    /0 of 8 illustrated platelets attached/,
+  );
+  await page.locator(".steps button").nth(1).click();
+  await expect(svg).toHaveAccessibleDescription(
+    /7 of 8 illustrated platelets attached. Fibrin mesh not shown yet/,
+  );
+  await page.locator(".steps button").last().click();
+  await expect(svg).toHaveAccessibleDescription(
+    /8 of 8 illustrated platelets attached. Fibrin mesh forming/,
+  );
+  await page.locator(".parameter input").press("End");
+  await expect(svg).toHaveAccessibleDescription(
+    /Illustrated break width 94 units/,
+  );
+});

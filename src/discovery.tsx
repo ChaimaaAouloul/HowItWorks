@@ -28,6 +28,7 @@ const aliases: Record<string, string> = {
   thunder: "lightning thunder flash delay sound speed strike storm rumble",
   thunderstorm: "storm weather convection cumulus cumulonimbus rain cloud gust front updraft downdraft",
   heart: "blood circulation cardiac pump",
+  clot: "blood clotting platelet plug fibrin hemostasis cut wound vessel",
   lift: "hydraulics car jack",
   lock: "boat canal waterway sluice gates elevation",
   lungs: "breathing inhaling exhaling",
@@ -156,7 +157,8 @@ const connections: Record<string, string[]> = {
   reflection: ["refraction", "telescope", "glass"],
   eclipse: ["moon", "orbit", "camera"],
   pendulum: ["waves", "gears", "orbit"],
-  heart: ["lungs", "alveoli", "pump"],
+  heart: ["lungs", "clot", "pump"],
+  clot: ["heart", "alveoli", "muscles"],
   muscles: ["heart", "lift", "motor"],
   seasons: ["orbit", "eclipse", "rain"],
 };
