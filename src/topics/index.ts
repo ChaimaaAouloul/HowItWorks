@@ -28,6 +28,7 @@ import { toilet } from "./toilet";
 import { papermaking } from "./papermaking";
 import { earthquake } from "./earthquake";
 import { ocean } from "./ocean";
+import { lens } from "./lens";
 import { zipper } from "./zipper";
 import { motor } from "./motor";
 import { microphone } from "./microphone";
@@ -81,6 +82,7 @@ export const topics = [
   zipper,
   earthquake,
   ocean,
+  lens,
   papermaking,
   toilet,
   refraction,

@@ -1224,3 +1224,22 @@ test("long waves travel twice as fast when water depth quadruples", async ({
     /Wave speed 9.40 .*Wavelength 225.5 .*Period 24/,
   );
 });
+
+test("a converging lens transitions from real through parallel to virtual rays", async ({
+  page,
+}) => {
+  await page.goto("./#lens?p=6&at=0.9");
+  const svg = page.locator(".stage svg");
+  const distance = page.locator(".parameter input");
+  await expect(svg).toHaveAccessibleDescription(
+    /Real inverted image 30.0 centimeters beyond the lens. Image size 5.00/,
+  );
+  await distance.press("ArrowLeft");
+  await expect(svg).toHaveAccessibleDescription(
+    /Outgoing rays are parallel. No finite image/,
+  );
+  await distance.press("ArrowLeft");
+  await expect(svg).toHaveAccessibleDescription(
+    /Virtual upright image 20.0 centimeters before the lens. Image size 5.00/,
+  );
+});
