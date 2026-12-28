@@ -16,6 +16,7 @@ import { thunder } from "./thunder";
 import { thunderstorm } from "./thunderstorm";
 import { moon } from "./moon";
 import { settling } from "./settling";
+import { detention } from "./detention";
 import { banking } from "./banking";
 import { bread } from "./bread";
 import { reflection } from "./reflection";
@@ -111,4 +112,5 @@ export const topics = [
   moon,
   banking,
   settling,
+  detention,
 ];

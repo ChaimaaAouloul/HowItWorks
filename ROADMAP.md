@@ -11,6 +11,7 @@
 - Trace a glucose unit from a starch fragment through the intestinal lining.
 - Focus the eye on near objects by increasing its optical power.
 - Follow water from the perforated drum of a washing machine to its drain.
+- Compare storm inflow, stored runoff and overflow from a detention basin.
 - Trace rays through a converging lens to locate real and virtual images.
 - Track wave speed and wavelength above a movable seabed.
 - Compare open-circuit battery voltage with the voltage available to a connected device.
@@ -46,7 +47,7 @@
 | Nature | How does a sea breeze develop? |
 | Space | How does the Sun make light? |
 | Physics | Why does static charge attract a neutral object? |
-| Infrastructure | How does a storm drain handle heavy rain? |
+| Infrastructure | How does a sewage treatment plant use bacteria to clean water? |
 | Everyday objects | How does a spring-loaded umbrella open? |
 | Manufacturing | How does a chocolate tempering machine control crystal formation? |
 

@@ -1252,3 +1252,26 @@ test("a converging lens transitions from real through parallel to virtual rays",
     /Virtual upright image 20.0 centimeters before the lens. Image size 5.00/,
   );
 });
+
+test("a detention basin stores excess inflow, overflows at capacity and drains after rain", async ({
+  page,
+}) => {
+  await page.goto("./#detention?p=40&at=0.46");
+  const svg = page.locator(".stage svg");
+  await expect(svg).toHaveAccessibleDescription(
+    /Stored 9000 liters. Inflow 40, outlet 20, overflow 20 liters per second. Total overflow 2040 liters/,
+  );
+  const flow = page.locator(".parameter input");
+  await flow.press("Home");
+  await expect(svg).toHaveAccessibleDescription(
+    /Stored 0 liters. Inflow 10, outlet 10, overflow 0/,
+  );
+  await flow.press("End");
+  await expect(svg).toHaveAccessibleDescription(
+    /Stored 9000 liters. Inflow 50, outlet 20, overflow 30/,
+  );
+  await page.locator(".steps button").last().click();
+  await expect(svg).toHaveAccessibleDescription(
+    /Stored 4200 liters. Inflow 0, outlet 20, overflow 0.*/,
+  );
+});
