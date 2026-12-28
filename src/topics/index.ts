@@ -49,6 +49,7 @@ import { waves } from "./waves";
 import { speaker } from "./speaker";
 import { pen } from "./pen";
 import { dam } from "./dam";
+import { cullet } from "./cullet";
 import { glass } from "./glass";
 export const topics = [
   waves,
@@ -56,6 +57,7 @@ export const topics = [
   dam,
   pen,
   glass,
+  cullet,
   engine,
   camera,
   eclipse,

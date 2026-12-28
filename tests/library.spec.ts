@@ -1157,3 +1157,26 @@ test("microwave absorbed power determines energy and temperature rise", async ({
     /absorbed 0 joules.*20.0 degrees/,
   );
 });
+
+test("a timed air jet separates ceramic chips and accounts for every glass piece", async ({
+  page,
+}) => {
+  await page.goto("./#cullet?at=0.49&p=3");
+  const stage = page.locator(".stage");
+  await expect(stage.locator("[data-jet]")).toBeVisible();
+  await page.locator(".steps button").last().click();
+  const glass = stage.locator('[data-bin="glass"]');
+  const ceramic = stage.locator('[data-bin="ceramic"]');
+  await expect(glass).toHaveCount(5);
+  await expect(ceramic).toHaveCount(3);
+  const chips = page.locator(".parameter input");
+  await chips.press("Home");
+  await expect(glass).toHaveCount(8);
+  await expect(ceramic).toHaveCount(0);
+  await chips.press("End");
+  await expect(glass).toHaveCount(0);
+  await expect(ceramic).toHaveCount(8);
+  await expect(stage.locator("svg")).toHaveAccessibleDescription(
+    /0 pieces remaining/,
+  );
+});
