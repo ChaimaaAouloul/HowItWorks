@@ -214,6 +214,15 @@ test("search ranks titles first and supports result navigation by arrow keys", a
   await expect(field).toBeFocused();
   await field.press("Enter");
   await expect(page.locator("h1")).toHaveText("Pendulums");
+  await expect(page.getByRole("main")).toBeFocused();
+  await page.keyboard.press("Tab");
+  const allTopics = page.getByRole("link", { name: "All topics" });
+  await expect(allTopics).toBeFocused();
+  await allTopics.press("Enter");
+  await expect(page.getByRole("main")).toBeFocused();
+  const filter = page.getByRole("searchbox", { name: "Search topics" });
+  await filter.pressSequentially("gear");
+  await expect(filter).toBeFocused();
 });
 
 test("cancel and retry a portrait video export", async ({ page }, info) => {

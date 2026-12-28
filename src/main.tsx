@@ -577,6 +577,9 @@ function App() {
   const [saved, save] = useStored("saved", readLessonIds);
   const [done, finish] = useStored("done", readLessonIds);
   const id = hash.slice(1).split("?")[0];
+  const route = id || "explore";
+  const previousRoute = useRef(route);
+  const main = useRef<HTMLElement>(null);
   const item = lessons.find((l) => l.id === id);
   const library = id === "saved" || id === "progress";
   const toggle = (key: string) =>
@@ -594,6 +597,12 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
   }, [dark]);
+  useEffect(() => {
+    if (previousRoute.current === route) return;
+    previousRoute.current = route;
+    if (item && new URLSearchParams(hash.split("?")[1]).has("quiz")) return;
+    main.current?.focus({ preventScroll: true });
+  }, [hash, item, route]);
   useEffect(() => {
     const catalogTitle =
       id === "progress"
@@ -640,7 +649,7 @@ function App() {
         href="#main-content"
         onClick={(event) => {
           event.preventDefault();
-          document.getElementById("main-content")?.focus();
+          main.current?.focus();
         }}
       >
         Skip to content
@@ -659,7 +668,7 @@ function App() {
             ].map(([key, title, Icon]) => (
               <a
                 key={String(key)}
-                aria-current={(id || "explore") === key ? "page" : undefined}
+                aria-current={route === key ? "page" : undefined}
                 href={"#" + String(key)}
               >
                 <Icon />
@@ -683,7 +692,7 @@ function App() {
           </button>
         </div>
       </header>
-      <main id="main-content" className="wrap" tabIndex={-1}>
+      <main ref={main} id="main-content" className="wrap" tabIndex={-1}>
         {item ? (
           <>
             <div className="heading">
