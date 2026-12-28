@@ -133,3 +133,9 @@ Chromium endurance run on the 26-lesson build, revision bc86a62. Completed 152 t
 The 38-lesson build passed 148 local checks. The Pages deployment succeeded and three WebKit checks passed against the public suspension bridge and refrigerator. The endurance run reached case 152 before a Git authentication failure. The checkpoint pushed successfully on retry. The interval between the previous bridge and progress commits was 72 minutes and the following interval was 42 minutes, missing the requested cadence.
 
 The slow recording run timed out after 29 recordings. The resumed matrix produced a 48.008 s suspension bridge video. The new elbow lesson passed ten targeted checks after scoping quiz choices to buttons, since the diagram and the quiz both label the triceps. Next run the full suite and verify the deployed elbow model.
+
+## 2026-12-28T01:10:33Z
+
+The 40-lesson release passed 158 tests from a fixed snapshot, deployed successfully, and passed 160 automated axe scans across 320 and 1440 px in both themes. Public WebKit checks passed for the catalog, shared quiz keyboard focus and the transition to total internal reflection. One test in the earlier mutable local preview could not load Photosynthesis during a rebuild. Both targeted retests and the isolated suites passed.
+
+Component labels now avoid the readings in four newer lessons. All 16 targeted checks passed locally, and the label regression check passed on public WebKit. All 164 tests passed locally on the 41-lesson bread build. The Pages workflow is still running. The recording matrix completed its 38-lesson 0.25× pass across the original and resumed runs and is partway through 0.5×. The new 39-lesson endurance snapshot has logged 21 two-loop cases. Next verify the public bread model and continue both verification runs.
