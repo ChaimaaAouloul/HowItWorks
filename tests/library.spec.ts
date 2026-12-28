@@ -1087,3 +1087,31 @@ test("slower water lets more particles reach the settling tank floor", async ({
   await page.locator(".steps button").first().click();
   await expect(settled).toHaveCount(0);
 });
+
+test("quiz practice skips solved lessons, wraps around and links to completed progress", async ({
+  page,
+}) => {
+  const first = lessons[0];
+  const last = lessons[lessons.length - 1];
+  await page.addInitScript(
+    (ids) => {
+      localStorage.setItem("howitworks:done", JSON.stringify(ids));
+    },
+    lessons.slice(1, -1).map((item) => item.id),
+  );
+  await page.goto("./#" + last.id + "?quiz=1");
+  const quiz = page.locator("#quiz");
+  await quiz.getByRole("button", { name: last.quiz[2], exact: true }).click();
+  await expect(quiz.getByRole("link")).toHaveCount(0);
+  await quiz.getByRole("button", { name: last.quiz[1], exact: true }).click();
+  const next = quiz.getByRole("link", {
+    name: "Next unsolved quiz · " + first.title,
+  });
+  await expect(next).toHaveAttribute("href", "#" + first.id + "?quiz=1");
+  await next.press("Enter");
+  await expect(quiz).toBeFocused();
+  await expect(quiz).toHaveAccessibleDescription(first.quiz[0]);
+  await quiz.getByRole("button", { name: first.quiz[1], exact: true }).click();
+  await quiz.getByRole("link", { name: /All quizzes solved/ }).click();
+  await expect(page.locator("article")).toHaveCount(lessons.length);
+});

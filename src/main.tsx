@@ -222,7 +222,23 @@ function Cards({
     </div>
   );
 }
-function Player({ item, complete }: { item: Lesson; complete: () => void }) {
+function nextUnsolved(item: Lesson, done: string[]) {
+  const start = lessons.indexOf(item);
+  for (let offset = 1; offset < lessons.length; offset++) {
+    const candidate = lessons[(start + offset) % lessons.length];
+    if (!done.includes(candidate.id)) return candidate;
+  }
+}
+
+function Player({
+  item,
+  nextQuiz,
+  complete,
+}: {
+  item: Lesson;
+  nextQuiz?: Lesson;
+  complete: () => void;
+}) {
   const [label, min, max, defaultValue, unit] = item.parameter;
   const params = new URLSearchParams(location.hash.split("?")[1]);
   const [value, setValue] = useState(() => {
@@ -536,6 +552,17 @@ function Player({ item, complete }: { item: Lesson; complete: () => void }) {
                 ? "Correct! Lesson completed."
                 : "Try again.")}
           </b>
+          {answer === correct && (
+            <a
+              className="next-quiz"
+              href={nextQuiz ? "#" + nextQuiz.id + "?quiz=1" : "#progress"}
+            >
+              {nextQuiz
+                ? "Next unsolved quiz · " + nextQuiz.title
+                : "All quizzes solved · View progress"}
+              <ArrowRight aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
     </>
@@ -672,6 +699,7 @@ function App() {
             <Player
               key={hash}
               item={item}
+              nextQuiz={nextUnsolved(item, done)}
               complete={() => {
                 if (!done.includes(id)) finish([...done, id]);
               }}
