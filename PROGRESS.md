@@ -139,3 +139,7 @@ The slow recording run timed out after 29 recordings. The resumed matrix produce
 The 40-lesson release passed 158 tests from a fixed snapshot, deployed successfully, and passed 160 automated axe scans across 320 and 1440 px in both themes. Public WebKit checks passed for the catalog, shared quiz keyboard focus and the transition to total internal reflection. One test in the earlier mutable local preview could not load Photosynthesis during a rebuild. Both targeted retests and the isolated suites passed.
 
 Component labels now avoid the readings in four newer lessons. All 16 targeted checks passed locally, and the label regression check passed on public WebKit. All 164 tests passed locally on the 41-lesson bread build. The Pages workflow is still running. The recording matrix completed its 38-lesson 0.25× pass across the original and resumed runs and is partway through 0.5×. The new 39-lesson endurance snapshot has logged 21 two-loop cases. Next verify the public bread model and continue both verification runs.
+
+## 2026-12-28T01:55:12.953Z
+
+Chromium endurance run on the 39-lesson build, revision fdd2d7a. Completed 24 two-loop playback checks with 24 fitting the viewport and 0 horizontal overflow observations. Latest case telescope at 320 px and 0.5×. Next continue through the viewport and speed matrix.
