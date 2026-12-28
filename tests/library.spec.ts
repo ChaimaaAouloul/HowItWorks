@@ -787,3 +787,25 @@ test("a steeper prism separates violet from red while parallel faces send both s
   await expect(stage).toContainText("Red · 29.7°");
   await expect(stage).toContainText("Violet · 32.1°");
 });
+
+test("a canal lock raises a boat with a closed lower gate", async ({
+  page,
+}) => {
+  await page.goto("./#lock?p=3&at=0.3");
+  const stage = page.locator(".stage");
+  const boat = stage.locator("[data-boat]");
+  const upper = stage.locator('[data-gate="upper"]');
+  await expect(boat).toHaveAttribute("transform", "translate(203 192)");
+  await page.locator(".steps button").nth(1).click();
+  await expect(boat).toHaveAttribute("transform", "translate(203 160.5)");
+  await expect(stage.locator('[data-gate="lower"]')).toHaveAttribute(
+    "data-open",
+    "false",
+  );
+  await expect(upper).toHaveAttribute("data-open", "false");
+  await page.getByRole("slider", { name: "Height difference" }).press("End");
+  await expect(boat).toHaveAttribute("transform", "translate(203 139.5)");
+  await page.locator(".steps button").last().click();
+  await expect(boat).toHaveAttribute("transform", / 87\)$/);
+  await expect(upper).toHaveAttribute("data-open", "true");
+});

@@ -5,6 +5,7 @@
 - Trace the two reductions that drive a mechanical clock’s hour hand.
 - Trace suspended dirt through flocculation, sedimentation and sand filtration.
 - Separate white light into a spectrum by varying a flint-glass prism’s wedge angle.
+- Raise a boat by filling a canal lock chamber from the upper canal.
 - Track a gas pocket as bread rises and its crumb sets.
 - Compare rays just below and above the critical angle at a glass–air boundary.
 - Compare pitch at two listeners on opposite sides of a moving source.
@@ -30,7 +31,7 @@
 | Nature | Why do thunderstorms build tall clouds? |
 | Space | How does the Sun make light? |
 | Physics | How does a converging lens form real and virtual images? |
-| Infrastructure | How does a lock lift boats between canal levels? |
+| Infrastructure | How does a gravity-fed water tower maintain pressure? |
 | Everyday objects | How does a microwave heat food? |
 | Manufacturing | How is scrap glass recycled into bottles? |
 
