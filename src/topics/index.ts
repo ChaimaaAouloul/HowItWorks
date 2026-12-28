@@ -36,6 +36,7 @@ import { hearing } from "./hearing";
 import { friction } from "./friction";
 import { buoyancy } from "./buoyancy";
 import { bike } from "./bike";
+import { battery } from "./battery";
 import { circuit } from "./circuit";
 import { lift } from "./lift";
 import { photosynthesis } from "./photosynthesis";
@@ -67,6 +68,7 @@ export const topics = [
   photosynthesis,
   lift,
   circuit,
+  battery,
   bike,
   buoyancy,
   friction,

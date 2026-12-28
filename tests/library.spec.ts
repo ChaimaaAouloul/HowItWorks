@@ -1180,3 +1180,28 @@ test("a timed air jet separates ceramic chips and accounts for every glass piece
     /0 pieces remaining/,
   );
 });
+
+test("battery internal drop grows as load resistance falls and vanishes on open circuit", async ({
+  page,
+}) => {
+  await page.goto("./#battery?p=15&at=0.15");
+  const svg = page.locator(".stage svg");
+  await expect(svg).toHaveAccessibleDescription(
+    /Switch open. Current 0.00 amperes.*Terminal voltage 9.00/,
+  );
+  await page.locator(".steps button").nth(1).click();
+  await expect(svg).toHaveAccessibleDescription(
+    /Current 0.45 amperes. Internal drop 2.25 volts. Terminal voltage 6.75/,
+  );
+  const load = page.locator(".parameter input");
+  await load.press("Home");
+  await expect(svg).toHaveAccessibleDescription(
+    /Current 0.90 amperes.*Terminal voltage 4.50/,
+  );
+  await load.press("End");
+  await expect(svg).toHaveAccessibleDescription(
+    /Current 0.18 amperes.*Terminal voltage 8.10/,
+  );
+  await page.locator(".steps button").first().click();
+  await expect(svg).toHaveAccessibleDescription(/Internal drop 0.00 volts/);
+});

@@ -84,6 +84,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Nature | [Why thunder follows lightning](https://chaimaaaouloul.github.io/HowItWorks/#thunder?p=3&at=0.5) · Follow a sound wave from a lightning channel to a house |
 | Infrastructure | [Wastewater settling tanks](https://chaimaaaouloul.github.io/HowItWorks/#settling?p=12&at=0.98) · Change the flow speed and see which particles settle before the outlet |
 | Transportation | [How airplanes turn](https://chaimaaaouloul.github.io/HowItWorks/#banking?p=45&at=0.87) · Tilt the wings and see how the direction of lift curves the flight path |
+| Technology | [Battery voltage under load](https://chaimaaaouloul.github.io/HowItWorks/#battery?p=15&at=0.5) · Compare the voltage at the terminals before and after connecting a device |
 | Manufacturing | [Sorting glass for recycling](https://chaimaaaouloul.github.io/HowItWorks/#cullet?p=3&at=0.49) · Trigger an air jet to keep ceramic chips out of recycled glass |
 | Manufacturing | [Float glass](https://chaimaaaouloul.github.io/HowItWorks/#glass) · Draw a thinner ribbon |
 
@@ -91,7 +92,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 
 ## Use in a classroom
 
-Press `/` or use the search button to find words across lesson text and labels. Select a step to pause at a labeled frame. Drag the timeline or use its arrow keys. Share copies the selected parameter, playback speed and, when paused, the exact frame. Compare the same stroke with [equal pistons](https://chaimaaaouloul.github.io/HowItWorks/#lift?p=1&at=0.99) and [four times the output area](https://chaimaaaouloul.github.io/HowItWorks/#lift?p=4&at=0.99). The quiz share button jumps straight to the question. Bookmarks, solved quizzes and theme preferences stay in the current browser. Reduced motion starts the player paused.
+Press `/` or use the search button to find words across lesson text and labels. Select a step to pause at a labeled frame. Drag the timeline or use its arrow keys. Share copies the selected parameter, playback speed and, when paused, the exact frame. Compare the same stroke with [equal pistons](https://chaimaaaouloul.github.io/HowItWorks/#lift?p=1&at=0.99) and [four times the output area](https://chaimaaaouloul.github.io/HowItWorks/#lift?p=4&at=0.99). The quiz share button jumps straight to the question. After a correct answer, follow the next unsolved quiz or review your progress when all quizzes are complete. Bookmarks, solved quizzes and theme preferences stay in the current browser. Reduced motion starts the player paused.
 
 Download the labeled diagram as SVG, the [portrait fact card](docs/gears-fact.png) as PNG or a complete loop as GIF. For a captioned 720 × 1280 clip, choose **Vertical video** in a browser with canvas recording support. Keep the tab visible for one loop at your chosen speed. The browser saves MP4 or WebM depending on its encoder. Exports use the illustrated 2D scene. Everything runs in the browser.
 
