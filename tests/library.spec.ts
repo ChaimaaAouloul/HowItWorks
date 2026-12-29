@@ -1441,3 +1441,27 @@ test("compare lens cases, retain keyboard focus and share the selected state", a
   ).toHaveAttribute("aria-pressed", "true");
   await expect(lens).toHaveAccessibleDescription(/Virtual upright image/);
 });
+
+test("coastal breeze reverses with temperature contrast and fades at equality", async ({
+  page,
+}) => {
+  await page.goto("./#breeze?p=12&at=0.9");
+  const svg = page.locator(".stage svg");
+  await expect(svg).toHaveAccessibleDescription(
+    /Surface breeze from sea to land. Air rises over the land./,
+  );
+  await page
+    .getByRole("button", { name: "Equal temperatures", exact: true })
+    .click();
+  await expect(svg).toHaveAccessibleDescription(
+    /Sea 18 degrees Celsius. Land 18 degrees Celsius. No temperature-driven breeze/,
+  );
+  await expect(svg.getByText("No local breeze", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Land cooler", exact: true }).click();
+  await expect(svg).toHaveAccessibleDescription(
+    /Land 12 degrees Celsius. Surface breeze from land to sea. Air rises over the sea./,
+  );
+  await expect(svg.getByText("No local breeze", { exact: true })).toHaveCount(
+    0,
+  );
+});

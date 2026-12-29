@@ -13,6 +13,7 @@
 - Follow water from the perforated drum of a washing machine to its drain.
 - Compare melting, cooling and controlled reheating of dark chocolate.
 - Follow a shuttle through open warp threads and build a plain weave one pick at a time.
+- Compare onshore and offshore breezes as the land warms and cools.
 - Move a force along a lever and compare the opposing torques.
 - Tap a sensor grid to explore how a capacitive touchscreen locates a finger.
 - See platelets bind to damaged vessel walls and fibrin reinforce a plug.
@@ -39,7 +40,7 @@
 - Compare force and travel in a hydraulic lift or trace the inputs and outputs of photosynthesis.
 - Explore all ten subject areas, bookmark lessons and track solved quizzes.
 - Pause at a labeled step, adjust a model and share a simulation or quiz.
-- Compare starting conditions in six lessons and share the selected simulation.
+- Compare starting conditions in selected lessons and share the selected simulation.
 - Inspect a gear assembly in 3D and download 2D diagrams, fact cards and GIFs.
 
 ## Next investigations
@@ -50,7 +51,7 @@
 | Transportation | How does a helicopter control lift? |
 | Technology | How does a phone detect rotation? |
 | Human body | How do the kidneys filter blood? |
-| Nature | How does a sea breeze develop? |
+| Nature | How do meanders grow and form oxbow lakes? |
 | Space | How does the Sun make light? |
 | Physics | Why does static charge attract a neutral object? |
 | Infrastructure | How does a sewage treatment plant use bacteria to clean water? |

@@ -56,4 +56,13 @@ export const experiments: Partial<Record<string, Experiment>> = {
       ["Fourth pick", 4],
     ],
   },
+  breeze: {
+    question: "How does the breeze change as the land cools?",
+    time: 0.9,
+    cases: [
+      ["Land warmer", 8],
+      ["Equal temperatures", 0],
+      ["Land cooler", -6],
+    ],
+  },
 };

@@ -43,6 +43,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Space | [Orbits](https://chaimaaaouloul.github.io/HowItWorks/#orbit) · Change a satellite’s orbital radius |
 | Space | [Solar eclipses](https://chaimaaaouloul.github.io/HowItWorks/#eclipse) · Turn totality into a ring |
 | Nature | [Rain](https://chaimaaaouloul.github.io/HowItWorks/#rain) · Trace water from surface to cloud |
+| Nature | [Sea and land breezes](https://chaimaaaouloul.github.io/HowItWorks/#breeze?p=8&at=0.9) · Reverse a coastal circulation by cooling the land |
 | Nature | [Seasons](https://chaimaaaouloul.github.io/HowItWorks/#seasons) · Compare hours of daylight across latitudes |
 | Nature | [Photosynthesis](https://chaimaaaouloul.github.io/HowItWorks/#photosynthesis) · Follow water and carbon through a leaf |
 | Physics | [Electric circuits](https://chaimaaaouloul.github.io/HowItWorks/#circuit?p=3) · Double the voltage and compare heating power |
@@ -99,6 +100,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 <p align="center"><img width="72%" src="docs/hydropower.png" alt="Hydropower simulation with adjustable flow and calculated electrical power"> <img width="23%" src="docs/mobile.png" alt="Orbital mechanics lesson in a mobile browser"></p>
 
 ## Use in a classroom
+Use the comparison buttons in lessons such as [converging lenses](https://chaimaaaouloul.github.io/HowItWorks/#lens) to try different settings at the same point in the animation.
 
 Press `/` or use the search button to find words across lesson text and labels. Select a step to pause at a labeled frame. Drag the timeline or use its arrow keys. Share copies the selected parameter, playback speed and, when paused, the exact frame. Compare the same stroke with [equal pistons](https://chaimaaaouloul.github.io/HowItWorks/#lift?p=1&at=0.99) and [four times the output area](https://chaimaaaouloul.github.io/HowItWorks/#lift?p=4&at=0.99). The quiz share button jumps straight to the question. After a correct answer, follow the next unsolved quiz or review your progress when all quizzes are complete. Bookmarks, solved quizzes and theme preferences stay in the current browser. Reduced motion starts the player paused.
 
