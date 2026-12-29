@@ -85,6 +85,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Infrastructure | [Wastewater settling tanks](https://chaimaaaouloul.github.io/HowItWorks/#settling?p=12&at=0.98) · Change the flow speed and see which particles settle before the outlet |
 | Transportation | [How airplanes turn](https://chaimaaaouloul.github.io/HowItWorks/#banking?p=45&at=0.87) · Tilt the wings and see how the direction of lift curves the flight path |
 | Manufacturing | [Tempering dark chocolate](https://chaimaaaouloul.github.io/HowItWorks/#chocolate?p=31&at=0.95) · Compare cocoa butter crystal patterns as the chocolate warms |
+| Manufacturing | [Weaving on a loom](https://chaimaaaouloul.github.io/HowItWorks/#loom?p=4&at=0.98) · Reverse the warp threads and watch the weft interlace |
 | Machines | [Balancing a lever](https://chaimaaaouloul.github.io/HowItWorks/#lever?p=3&at=0.94) · Move a smaller force until it balances a larger one |
 | Technology | [Capacitive touchscreens](https://chaimaaaouloul.github.io/HowItWorks/#touchscreen?p=6&at=0.4) · Tap the grid and find the column with a smaller signal |
 | Human body | [How platelets plug a cut](https://chaimaaaouloul.github.io/HowItWorks/#clot?p=66&at=0.94) · See platelets cluster and fibrin form a mesh |

@@ -1390,3 +1390,54 @@ test("fact card export reports a failed PNG encode and supports retry", async ({
   await button.click();
   expect((await pending).suggestedFilename()).toBe("gears-fact.png");
 });
+
+test("each new loom pick reverses the shuttle and the visible weave", async ({
+  page,
+}) => {
+  await page.goto("./#loom?p=1&at=0.48");
+  const diagram = page.locator(".stage svg");
+  await expect(diagram).toHaveAccessibleDescription(
+    /Pick 1. Weft passes under odd and over even warp threads. Shuttle moving left to right/,
+  );
+  const pick = page.getByRole("slider", { name: "Pick number" });
+  await pick.press("ArrowRight");
+  await expect(diagram).toHaveAccessibleDescription(
+    /Pick 2. Weft passes over odd and under even warp threads. Shuttle moving right to left/,
+  );
+  await page.locator(".steps button").last().click();
+  await expect(diagram).toHaveAccessibleDescription(
+    /New weft packed against the cloth/,
+  );
+});
+
+test("compare lens cases, retain keyboard focus and share the selected state", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("./#lens?p=30&speed=2");
+  const experiment = page.getByRole("group", {
+    name: "How does the image change across the focal point?",
+  });
+  const lens = page.locator(".stage svg");
+  const focal = experiment.getByRole("button", { name: "5 cm" });
+  await focal.focus();
+  await focal.press("Enter");
+  await expect(focal).toBeFocused();
+  await expect(focal).toHaveAttribute("aria-pressed", "true");
+  await expect(lens).toHaveAccessibleDescription(/parallel. No finite image/);
+  await expect(
+    page.getByRole("button", { name: "Play", exact: true }),
+  ).toBeVisible();
+  await experiment.getByRole("button", { name: "4 cm" }).click();
+  await expect(focal).toHaveAttribute("aria-pressed", "false");
+  await expect(lens).toHaveAccessibleDescription(/Virtual upright image/);
+  await page.getByRole("button", { name: "Share", exact: true }).click();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(link).toContain("#lens?p=4&at=0.9&speed=2");
+  await page.goto(link);
+  await expect(
+    experiment.getByRole("button", { name: "4 cm" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(lens).toHaveAccessibleDescription(/Virtual upright image/);
+});

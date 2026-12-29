@@ -391,6 +391,18 @@ input[type="range"] {
   border-top: 1px solid var(--line);
   padding: 20px;
 }
+.experiment {
+  border-top: 1px solid var(--line);
+  padding: 16px 20px;
+}
+.experiment p {
+  font-size: 1rem;
+  font-weight: 650;
+  margin: 0 0 8px;
+}
+.experiment .filters {
+  margin: 0;
+}
 .actions {
   margin: 18px 0;
 }

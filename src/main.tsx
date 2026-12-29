@@ -28,6 +28,7 @@ import "@fontsource-variable/space-grotesk";
 import "./style.css";
 import { lessons, type Lesson } from "./lessons";
 import { Art } from "./Art";
+import { experiments } from "./experiments";
 import {
   downloadCard,
   downloadAnimation,
@@ -266,6 +267,7 @@ function Player({
     snapshot || params.has("quiz"),
   );
   const active = Math.floor(time * item.steps.length);
+  const experiment = experiments[item.id];
   const [question, correct, ...wrong] = item.quiz;
   const options = [...wrong];
   options.splice(item.title.length % 3, 0, correct);
@@ -462,6 +464,32 @@ function Player({
               onChange={(e) => setValue(+e.target.value)}
             />
           </label>
+          {experiment && (
+            <div
+              className="experiment"
+              role="group"
+              aria-labelledby="experiment-question"
+            >
+              <p id="experiment-question">{experiment.question}</p>
+              <div className="filters">
+                {experiment.cases.map(([name, preset]) => (
+                  <button
+                    key={preset}
+                    aria-pressed={
+                      !playing && value === preset && time === experiment.time
+                    }
+                    onClick={() => {
+                      play(false);
+                      seek(experiment.time);
+                      setValue(preset);
+                    }}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
         <div className="steps">
           <h2>Step by step</h2>

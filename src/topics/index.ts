@@ -45,6 +45,7 @@ import { touchscreen } from "./touchscreen";
 import { circuit } from "./circuit";
 import { lift } from "./lift";
 import { lever } from "./lever";
+import { loom } from "./loom";
 import { photosynthesis } from "./photosynthesis";
 import { seasons } from "./seasons";
 import { heart } from "./heart";
@@ -105,6 +106,7 @@ export const topics = [
   reflection,
   bread,
   chocolate,
+  loom,
   doppler,
   clock,
   treatment,
