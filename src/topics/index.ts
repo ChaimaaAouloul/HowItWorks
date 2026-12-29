@@ -19,6 +19,7 @@ import { settling } from "./settling";
 import { detention } from "./detention";
 import { banking } from "./banking";
 import { bread } from "./bread";
+import { chocolate } from "./chocolate";
 import { reflection } from "./reflection";
 import { muscles } from "./muscles";
 import { turnout } from "./turnout";
@@ -103,6 +104,7 @@ export const topics = [
   muscles,
   reflection,
   bread,
+  chocolate,
   doppler,
   clock,
   treatment,

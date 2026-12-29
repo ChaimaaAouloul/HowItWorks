@@ -1347,3 +1347,25 @@ test("movable lever targets follow the beam and equal torques keep it level", as
     /Right torque 400 newton-meters. Beam held level/,
   );
 });
+
+test("tempering melts less stable crystals while excessive reheating also melts Form V seeds", async ({
+  page,
+}) => {
+  await page.goto("./#chocolate?p=31&at=0.27");
+  const svg = page.locator(".stage svg");
+  await expect(svg).toHaveAccessibleDescription(
+    /45.0 degrees Celsius. Lower-melting crystals absent. Form V seeds absent/,
+  );
+  await page.locator(".steps button").nth(1).click();
+  await expect(svg).toHaveAccessibleDescription(
+    /28.0 degrees Celsius. Lower-melting crystals present. Form V seeds present/,
+  );
+  await page.locator(".steps button").last().click();
+  await expect(svg).toHaveAccessibleDescription(
+    /31.0 degrees Celsius. Lower-melting crystals absent. Form V seeds present/,
+  );
+  await page.locator(".parameter input").press("End");
+  await expect(svg).toHaveAccessibleDescription(
+    /36.0 degrees Celsius. Lower-melting crystals absent. Form V seeds absent/,
+  );
+});
