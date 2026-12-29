@@ -250,6 +250,7 @@ function Player({
     if (!raw?.trim() || !Number.isFinite(Number(raw))) return defaultValue;
     return Math.max(min, Math.min(max, Math.round(Number(raw))));
   });
+  const parameterText = item.parameterText?.(value) ?? `${value} ${unit}`.trim();
   const [model, showModel] = useState(false);
   const [answer, choose] = useState("");
   const [notice, notify] = useState("");
@@ -457,11 +458,11 @@ function Player({
             </select>
           </div>
           <label className="parameter">
-            {label} · {value} {unit}
+            {label} · {parameterText}
             <input
               type="range"
               aria-label={label}
-              aria-valuetext={`${value} ${unit}`.trim()}
+              aria-valuetext={parameterText}
               min={min}
               max={max}
               value={value}

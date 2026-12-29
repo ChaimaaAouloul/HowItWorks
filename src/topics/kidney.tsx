@@ -85,6 +85,7 @@ export const kidney: Topic = {
     ],
   ],
   parameter: ["Tracer", 1, 3, 2, ""],
+  parameterText: (value) => tracks[value - 1].name,
   stepTimes: [0.2, 0.49, 0.96],
   source:
     "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work",

@@ -39,6 +39,7 @@ export const turnout: Topic = {
   ],
   source: "https://www.youtube.com/watch?v=ZuR5QTlfOzk",
   parameter: ["Route", 1, 2, 2, ""],
+  parameterText: (value) => (value === 1 ? "Straight" : "Branch"),
   points: (t, p) => [
     [111, 59],
     [axle(t), 59 + (p === 2 ? rise(axle(t)) : 0)],

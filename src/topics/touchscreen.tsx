@@ -51,6 +51,7 @@ export const touchscreen: Topic = {
   ],
   stepTimes: [0.12, 0.4, 0.9],
   parameter: ["Finger position", 1, 12, 6, ""],
+  parameterText: (value) => grid[value - 1].label,
   targets: () => grid,
   fact: "Touchscreen electrodes can be made of a transparent conductor such as indium tin oxide, so you see the display beneath them.",
   detail:

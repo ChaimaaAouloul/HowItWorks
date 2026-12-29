@@ -537,7 +537,8 @@ test("railway switch routes share the approach and diverge after the blades", as
   page,
 }) => {
   await page.goto("./#turnout?p=2&at=0");
-  const route = page.locator(".parameter input");
+  const route = page.getByRole("slider", { name: "Route" });
+  await expect(route).toHaveAttribute("aria-valuetext", "Branch");
   const stage = page.locator(".stage");
   const axle = stage.locator('g[transform^="translate"]:has(> rect)');
   await expect(axle).toHaveAttribute("transform", "translate(30 114)");
@@ -545,6 +546,7 @@ test("railway switch routes share the approach and diverge after the blades", as
   await expect(stage).toContainText("2 · Branch");
   await expect(axle).toHaveAttribute("transform", / 210\./);
   await route.press("Home");
+  await expect(route).toHaveAttribute("aria-valuetext", "Straight");
   await expect(stage).toContainText("1 · Straight");
   await expect(axle).toHaveAttribute("transform", / 114\)/);
 });
@@ -1312,6 +1314,7 @@ test("a tapped crossing changes the touchscreen scan and stays in sync with keyb
   await page.goto("./#touchscreen?p=6&at=0.4");
   const svg = page.locator(".stage svg");
   const finger = page.getByRole("slider", { name: "Finger position" });
+  await expect(finger).toHaveAttribute("aria-valuetext", "Row 2, column 2");
   await expect(svg).toHaveAccessibleDescription(
     /Scanning row 2. Drop detected at Row 2, column 2/,
   );
@@ -1605,7 +1608,10 @@ test("kidney filter keeps cells in blood while filtered water has two possible p
   await expect(svg).toHaveAccessibleDescription(
     /Red blood cell. Stays in blood/,
   );
-  await page.locator(".parameter input").press("ArrowRight");
+  const tracer = page.getByRole("slider", { name: "Tracer" });
+  await expect(tracer).toHaveAttribute("aria-valuetext", "Red blood cell");
+  await tracer.press("ArrowRight");
+  await expect(tracer).toHaveAttribute("aria-valuetext", "Water A");
   await expect(svg).toHaveAccessibleDescription(/Water A. In the tubule/);
   await page.getByRole("button", { name: "Water A", exact: true }).click();
   await expect(svg).toHaveAccessibleDescription(/Water A. Returns to blood/);
