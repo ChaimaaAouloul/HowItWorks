@@ -40,7 +40,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Human body | [Hearing](https://chaimaaaouloul.github.io/HowItWorks/#hearing) · Follow sound from the eardrum into the cochlea |
 | Human body | [The heartbeat](https://chaimaaaouloul.github.io/HowItWorks/#heart) · Watch valves open, close and direct blood |
 | Human body | [Opposing arm muscles](https://chaimaaaouloul.github.io/HowItWorks/#muscles?p=90) · Flex and extend the elbow |
-| Space | [Orbits](https://chaimaaaouloul.github.io/HowItWorks/#orbit) · Change a satellite’s orbital radius |
+| Space | [Orbits](https://chaimaaaouloul.github.io/HowItWorks/#orbit?p=4&at=0.9) · Compare orbital period and speed at three radii |
 | Space | [Solar eclipses](https://chaimaaaouloul.github.io/HowItWorks/#eclipse) · Turn totality into a ring |
 | Nature | [Rain](https://chaimaaaouloul.github.io/HowItWorks/#rain) · Trace water from surface to cloud |
 | Nature | [Sea and land breezes](https://chaimaaaouloul.github.io/HowItWorks/#breeze?p=8&at=0.9) · Reverse a coastal circulation by cooling the land |
@@ -89,6 +89,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Manufacturing | [Weaving on a loom](https://chaimaaaouloul.github.io/HowItWorks/#loom?p=4&at=0.98) · Reverse the warp threads and watch the weft interlace |
 | Machines | [Balancing a lever](https://chaimaaaouloul.github.io/HowItWorks/#lever?p=3&at=0.94) · Move a smaller force until it balances a larger one |
 | Technology | [Capacitive touchscreens](https://chaimaaaouloul.github.io/HowItWorks/#touchscreen?p=6&at=0.4) · Tap the grid and find the column with a smaller signal |
+| Technology | [Gyroscopes in phones](https://chaimaaaouloul.github.io/HowItWorks/#gyroscope?p=90&at=0.91) · Reverse the sideways motion of a vibrating mass |
 | Human body | [How platelets plug a cut](https://chaimaaaouloul.github.io/HowItWorks/#clot?p=66&at=0.94) · See platelets cluster and fibrin form a mesh |
 | Infrastructure | [Stormwater detention basins](https://chaimaaaouloul.github.io/HowItWorks/#detention?p=50&at=0.46) · Store runoff and let it drain through a flow-limited outlet |
 | Physics | [Images through a converging lens](https://chaimaaaouloul.github.io/HowItWorks/#lens?p=4&at=0.9) · Trace rays from an object to its real or virtual image |

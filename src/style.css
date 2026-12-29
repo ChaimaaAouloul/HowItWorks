@@ -231,7 +231,7 @@ article .save {
 }
 .heading,
 footer,
-h3 {
+.card-title {
   justify-content: space-between;
 }
 .catalog {
@@ -243,6 +243,11 @@ h3 {
   margin: 26px 0 18px;
 }
 .heading h2 {
+  margin: 0;
+}
+.catalog .catalog-title {
+  font-size: 36px;
+  line-height: 1.1;
   margin: 0;
 }
 .search,
@@ -336,7 +341,7 @@ article .save {
 small {
   color: var(--muted);
 }
-h3 {
+.card-title {
   font-size: 26px;
   margin: 4px 0 0;
 }
@@ -508,7 +513,8 @@ input[type="range"] {
   .catalog {
     margin-top: 26px;
   }
-  h2 {
+  h2,
+  .catalog .catalog-title {
     font-size: 30px;
   }
   .search {

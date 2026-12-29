@@ -132,42 +132,6 @@ export const lessons: Lesson[] = [
     parameter: ["Breath depth", 20, 100, 85, "%"],
   },
   {
-    id: "orbit",
-    title: "Orbits",
-    category: "Space",
-    color: "#c8baff",
-    summary:
-      "A satellite moves sideways while gravity bends its path toward Earth. It keeps falling around the planet.",
-    steps: [
-      [
-        "Sideways motion",
-        "The black arrow points along the direction of travel. Without gravity the satellite would continue straight.",
-        "Velocity",
-      ],
-      [
-        "Gravity",
-        "The red arrow points toward Earth. This pull changes the direction of motion continuously.",
-        "Earth",
-      ],
-      [
-        "One lap",
-        "The satellite returns to its starting point. Move it farther out and compare how long a lap takes.",
-        "Satellite",
-      ],
-    ],
-    fact: "Astronauts float inside the space station because both the crew and the station are in free fall.",
-    detail:
-      "For a circular orbit, GM/r² = v²/r. The period scales with radius to the power 3/2. This compressed-time model uses distance from Earth’s center in Earth radii. Arrow lengths indicate direction only.",
-    quiz: [
-      "What happens to the period of a larger circular orbit around Earth?",
-      "It increases",
-      "It decreases",
-      "It stays the same",
-    ],
-    source: "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/",
-    parameter: ["Orbital radius", 2, 4, 3, "Earth radii"],
-  },
-  {
     id: "rain",
     title: "Rain",
     category: "Nature",

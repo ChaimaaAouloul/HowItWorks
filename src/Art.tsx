@@ -223,43 +223,6 @@ function scene(id: string, t: number, p: number) {
         </>
       );
     }
-    case "orbit": {
-      const angle = t * 360 * Math.pow(3 / p, 1.5);
-      return (
-        <g transform="translate(210 140)">
-          {range(33).map((i) => (
-            <circle
-              key={i}
-              cx={((i * 73) % 408) - 204}
-              cy={((i * 47) % 260) - 130}
-              r={(i % 3) + 1}
-              stroke="none"
-              fill={white}
-            />
-          ))}
-          <circle r={29 * p} strokeDasharray="5 7" strokeWidth="2" />
-          <circle r="29" fill={blue} />
-          <path
-            fill="#7fda94"
-            strokeWidth="1.5"
-            d="M-26-12L-14-23 0-18 3-9-7-3-4 6-12 19-17 4-25-2ZM16-20L26-11 28 4 14 10 8 4 13-5 9-11Z"
-          />
-          <g transform={`rotate(${angle}) translate(${29 * p} 0)`}>
-            <rect x="-30" y="-10" width="60" height="20" fill={blue} />
-            <path strokeWidth="1.5" d="M-20-10V10M20-10V10M-30 0H30" />
-            <rect x="-10" y="-15" width="20" height="30" fill={white} />
-            <Arrow x={0} y={20} angle={90} />
-            <Arrow
-              x={-32}
-              y={0}
-              angle={180}
-              color="#cf2736"
-              length={Math.min(37, 29 * p - 62)}
-            />
-          </g>
-        </g>
-      );
-    }
     case "rain":
       return (
         <>

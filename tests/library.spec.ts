@@ -136,7 +136,9 @@ test("search from a lesson by keyboard and from saved topics by touch", async ({
   await search.press("Enter");
   await expect(page.locator("h1")).toHaveText("Cameras");
   await page.getByText("Saved", { exact: true }).click();
-  await expect(page.locator("h2").first()).toHaveText("Saved topics");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Saved topics" }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Search all topics" }).click();
   await search.fill("zzzzmissing");
   await expect(dialog.getByRole("status")).toContainText("No matching");
@@ -1464,4 +1466,71 @@ test("coastal breeze reverses with temperature contrast and fades at equality", 
   await expect(svg.getByText("No local breeze", { exact: true })).toHaveCount(
     0,
   );
+});
+
+test("gyroscope deflection follows the drive velocity and reverses with rotation", async ({
+  page,
+}) => {
+  await page.goto("./#gyroscope?p=90&at=0.91");
+  const svg = page.locator(".stage svg");
+  await expect(svg).toHaveAccessibleDescription(
+    /Drive velocity right. Sideways acceleration downward, 0.133/,
+  );
+  await page.getByRole("button", { name: "Clockwise", exact: true }).click();
+  await expect(svg).toHaveAccessibleDescription(
+    /Drive velocity right. Sideways acceleration upward, 0.133/,
+  );
+  await page.getByRole("button", { name: "Stopped", exact: true }).click();
+  await expect(svg).toHaveAccessibleDescription(
+    /Rotation rate 0 degrees per second. Drive velocity right. Sideways acceleration zero/,
+  );
+  await page
+    .getByRole("button", { name: "Counterclockwise", exact: true })
+    .click();
+  await page.locator(".steps button").nth(1).click();
+  await expect(svg).toHaveAccessibleDescription(
+    /Drive velocity left. Sideways acceleration upward/,
+  );
+});
+
+test("the saved library and its lesson expose a named main landmark and a heading hierarchy", async ({
+  page,
+}) => {
+  await page.goto("./#gears");
+  await page
+    .getByRole("button", { name: "Bookmark Gears", exact: true })
+    .click();
+  await page.getByRole("link", { name: "Saved", exact: true }).click();
+  const saved = page.getByRole("main", { name: "Saved topics", exact: true });
+  await expect(saved).toBeFocused();
+  await expect(
+    saved.getByRole("heading", { level: 1, name: "Saved topics" }),
+  ).toBeVisible();
+  const card = saved.getByRole("heading", {
+    level: 2,
+    name: "Gears",
+    exact: true,
+  });
+  await expect(card).toBeVisible();
+  await card.click();
+  await expect(
+    page.getByRole("main", { name: "Gears", exact: true }),
+  ).toBeFocused();
+});
+
+test("a farther satellite moves slower and needs longer to complete a lap", async ({
+  page,
+}) => {
+  await page.goto("./#orbit?p=2&at=0.9");
+  const svg = page.locator(".stage svg");
+  await expect(svg).toHaveAccessibleDescription(
+    /Orbital speed 5.59 kilometers per second. Period 3.98 hours/,
+  );
+  await page.locator(".parameter input").press("End");
+  await expect(svg).toHaveAccessibleDescription(
+    /Orbital speed 3.95 kilometers per second. Period 11.25 hours/,
+  );
+  await expect(svg).toContainText("3.95 km/s · 11.25 h per lap");
+  await page.locator(".parameter input").press("Home");
+  await expect(svg).toContainText("5.59 km/s · 3.98 h per lap");
 });

@@ -14,8 +14,10 @@
 - Compare melting, cooling and controlled reheating of dark chocolate.
 - Follow a shuttle through open warp threads and build a plain weave one pick at a time.
 - Compare onshore and offshore breezes as the land warms and cools.
+- Compare orbital speed and time per lap at three distances from Earth.
 - Move a force along a lever and compare the opposing torques.
 - Tap a sensor grid to explore how a capacitive touchscreen locates a finger.
+- Trace how rotation deflects a vibrating mass in a phone gyroscope.
 - See platelets bind to damaged vessel walls and fibrin reinforce a plug.
 - Compare storm inflow, stored runoff and overflow from a detention basin.
 - Trace rays through a converging lens to locate real and virtual images.
@@ -49,7 +51,7 @@
 | --- | --- |
 | Machines | How does an escapement regulate a pendulum clock? |
 | Transportation | How does a helicopter control lift? |
-| Technology | How does a phone detect rotation? |
+| Technology | How does data travel through a packet-switched network? |
 | Human body | How do the kidneys filter blood? |
 | Nature | How do meanders grow and form oxbow lakes? |
 | Space | How does the Sun make light? |

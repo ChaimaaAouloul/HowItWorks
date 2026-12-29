@@ -28,16 +28,6 @@ export function anchors(id: string, t: number, p: number): Point[] {
         [251, 93],
         [289, 174],
       ];
-    case "orbit": {
-      const angle = a * Math.pow(3 / p, 1.5);
-      const x = 210 + 29 * p * Math.cos(angle),
-        y = 140 + 29 * p * Math.sin(angle);
-      return [
-        [x - 32 * Math.sin(angle), y + 32 * Math.cos(angle)],
-        [210, 140],
-        [x, y],
-      ];
-    }
     default:
       throw Error("Missing diagram anchors: " + id);
   }

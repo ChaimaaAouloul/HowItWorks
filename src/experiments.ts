@@ -65,4 +65,13 @@ export const experiments: Partial<Record<string, Experiment>> = {
       ["Land cooler", -6],
     ],
   },
+  gyroscope: {
+    question: "How does turning the other way change the sideways motion?",
+    time: 0.91,
+    cases: [
+      ["Clockwise", -90],
+      ["Stopped", 0],
+      ["Counterclockwise", 90],
+    ],
+  },
 };

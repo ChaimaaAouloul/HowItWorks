@@ -188,12 +188,15 @@ function Cards({
   saved,
   done,
   toggle,
+  atTopLevel = false,
 }: {
   items: Lesson[];
   saved: string[];
   done: string[];
   toggle: (id: string) => void;
+  atTopLevel?: boolean;
 }) {
+  const Title = atTopLevel ? "h2" : "h3";
   return (
     <div className="cards">
       {items.map((item) => (
@@ -207,10 +210,10 @@ function Cards({
                 {item.category}
                 {done.includes(item.id) && " · Completed"}
               </small>
-              <h3>
+              <Title className="card-title">
                 {item.title}
                 <ArrowRight />
-              </h3>
+              </Title>
             </div>
           </a>
           <Save
@@ -359,7 +362,7 @@ function Player({
   return (
     <>
       <div className="heading">
-        <h1>{item.title}</h1>
+        <h1 id="main-title">{item.title}</h1>
         <button onClick={() => share()}>
           <Share2 /> Share
         </button>
@@ -631,6 +634,13 @@ function App() {
   const main = useRef<HTMLElement>(null);
   const item = lessons.find((l) => l.id === id);
   const library = id === "saved" || id === "progress";
+  const CatalogHeading = library ? "h1" : "h2";
+  const catalogTitle =
+    id === "saved"
+      ? "Saved topics"
+      : id === "progress"
+        ? "Your progress"
+        : "Explore topics";
   const toggle = (key: string) =>
     save(
       saved.includes(key) ? saved.filter((s) => s !== key) : [...saved, key],
@@ -653,14 +663,9 @@ function App() {
     main.current?.focus({ preventScroll: true });
   }, [hash, item, route]);
   useEffect(() => {
-    const catalogTitle =
-      id === "progress"
-        ? "Your progress"
-        : id === "saved"
-          ? "Saved topics"
-          : "Explore";
-    document.title = (item?.title ?? catalogTitle) + " · HowItWorks";
-  }, [id, item]);
+    document.title =
+      (item?.title ?? (library ? catalogTitle : "Explore")) + " · HowItWorks";
+  }, [catalogTitle, item, library]);
   const filters = new URLSearchParams(hash.split("?")[1]);
   const query = filters.get("q") ?? "";
   const unsolved = id === "progress" && filters.get("quiz") === "unsolved";
@@ -741,7 +746,13 @@ function App() {
           </button>
         </div>
       </header>
-      <main ref={main} id="main-content" className="wrap" tabIndex={-1}>
+      <main
+        ref={main}
+        id="main-content"
+        className="wrap"
+        tabIndex={-1}
+        aria-labelledby="main-title"
+      >
         {item ? (
           <>
             <div className="heading">
@@ -770,13 +781,9 @@ function App() {
             {!library && <Feature />}
             <section>
               <div className="heading catalog">
-                <h2>
-                  {id === "saved"
-                    ? "Saved topics"
-                    : id === "progress"
-                      ? "Your progress"
-                      : "Explore topics"}
-                </h2>
+                <CatalogHeading id="main-title" className="catalog-title">
+                  {catalogTitle}
+                </CatalogHeading>
                 <label className="search">
                   <Search />
                   <input
@@ -836,6 +843,7 @@ function App() {
               {items.length ? (
                 <Cards
                   {...props}
+                  atTopLevel={library}
                   items={
                     !library && !query && category === "All"
                       ? [...items.slice(1), ...items.slice(0, 1)]

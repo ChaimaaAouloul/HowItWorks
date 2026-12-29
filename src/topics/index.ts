@@ -43,6 +43,8 @@ import { buoyancy } from "./buoyancy";
 import { bike } from "./bike";
 import { battery } from "./battery";
 import { touchscreen } from "./touchscreen";
+import { gyroscope } from "./gyroscope";
+import { orbit } from "./orbit";
 import { circuit } from "./circuit";
 import { lift } from "./lift";
 import { lever } from "./lever";
@@ -62,6 +64,7 @@ import { dam } from "./dam";
 import { cullet } from "./cullet";
 import { glass } from "./glass";
 export const topics = [
+  orbit,
   waves,
   speaker,
   dam,
@@ -81,6 +84,7 @@ export const topics = [
   circuit,
   battery,
   touchscreen,
+  gyroscope,
   bike,
   buoyancy,
   friction,
