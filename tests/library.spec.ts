@@ -1554,3 +1554,27 @@ test("packets queue behind a slower outgoing link and wait for complete receptio
   await page.locator(".steps button").last().click();
   await expect(svg).toHaveAccessibleDescription(/Waiting 0. Delivered 6 of 6/);
 });
+
+test("comparison results follow keyboard choices and clear on playback", async ({
+  page,
+}) => {
+  await page.goto("./#orbit?at=0.25");
+  const result = page.getByRole("status", { name: "Experiment result" });
+  await expect(result).toBeEmpty();
+  const inner = page.getByRole("button", {
+    name: "2 Earth radii",
+    exact: true,
+  });
+  await inner.focus();
+  await inner.press("Enter");
+  await expect(inner).toBeFocused();
+  await expect(result).toContainText("Period 3.98 hours");
+  const elapsed = (await result.innerText()).split("Elapsed ")[1];
+  expect(elapsed).toMatch(/3\.29 hours/);
+  await page
+    .getByRole("button", { name: "4 Earth radii", exact: true })
+    .click();
+  await expect(result).toContainText("Period 11.25 hours. Elapsed " + elapsed);
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(result).toBeEmpty();
+});

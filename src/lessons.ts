@@ -7,6 +7,7 @@ export type Lesson = {
   summary: string;
   steps: [string, string, string][];
   stepTimes?: number[];
+  describeReading?: (time: number, parameter: number) => string;
   targets?: (time: number, parameter: number) => {
     x: number;
     y: number;

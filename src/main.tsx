@@ -271,6 +271,7 @@ function Player({
   );
   const active = Math.floor(time * item.steps.length);
   const experiment = experiments[item.id];
+  const comparing = !playing && time === experiment?.time;
   const [question, correct, ...wrong] = item.quiz;
   const options = [...wrong];
   options.splice(item.title.length % 3, 0, correct);
@@ -478,9 +479,7 @@ function Player({
                 {experiment.cases.map(([name, preset]) => (
                   <button
                     key={preset}
-                    aria-pressed={
-                      !playing && value === preset && time === experiment.time
-                    }
+                    aria-pressed={comparing && value === preset}
                     onClick={() => {
                       play(false);
                       seek(experiment.time);
@@ -491,6 +490,9 @@ function Player({
                   </button>
                 ))}
               </div>
+              <output aria-label="Experiment result" aria-live="polite" aria-atomic="true">
+                {comparing && item.describeReading?.(time, value)}
+              </output>
             </div>
           )}
         </div>

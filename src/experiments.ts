@@ -5,6 +5,42 @@ type Experiment = {
 };
 
 export const experiments: Partial<Record<string, Experiment>> = {
+  orbit: {
+    question: "Which satellite goes farther around Earth in the same time?",
+    time: 0.45,
+    cases: [
+      ["2 Earth radii", 2],
+      ["3 Earth radii", 3],
+      ["4 Earth radii", 4],
+    ],
+  },
+  battery: {
+    question: "How does the load change the voltage at the terminals?",
+    time: 0.85,
+    cases: [
+      ["5 Ω", 5],
+      ["15 Ω", 15],
+      ["45 Ω", 45],
+    ],
+  },
+  banking: {
+    question: "How does a steeper bank change the turn radius?",
+    time: 0.87,
+    cases: [
+      ["0°", 0],
+      ["30°", 30],
+      ["60°", 60],
+    ],
+  },
+  settling: {
+    question: "How many particles settle before the water leaves?",
+    time: 0.98,
+    cases: [
+      ["5 cm/s", 5],
+      ["12 cm/s", 12],
+      ["25 cm/s", 25],
+    ],
+  },
   packets: {
     question: "When do packets have to wait?",
     time: 0.43,
