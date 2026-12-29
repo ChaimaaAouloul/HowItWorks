@@ -1534,3 +1534,23 @@ test("a farther satellite moves slower and needs longer to complete a lap", asyn
   await page.locator(".parameter input").press("Home");
   await expect(svg).toContainText("5.59 km/s · 3.98 h per lap");
 });
+
+test("packets queue behind a slower outgoing link and wait for complete reception", async ({
+  page,
+}) => {
+  await page.goto("./#packets?p=4&at=0.43");
+  const svg = page.locator(".stage svg");
+  await expect(svg).toHaveAccessibleDescription(
+    /Waiting 3. Delivered 2 of 6. Last packet finishes at 13.00/,
+  );
+  await page.getByRole("button", { name: "8 Mb/s", exact: true }).click();
+  await expect(svg).toHaveAccessibleDescription(
+    /Waiting 0. Delivered 5 of 6. Last packet finishes at 7.00/,
+  );
+  await page.locator(".parameter input").press("End");
+  await expect(svg).toHaveAccessibleDescription(
+    /Waiting 0. Delivered 5 of 6. Last packet finishes at 6.67/,
+  );
+  await page.locator(".steps button").last().click();
+  await expect(svg).toHaveAccessibleDescription(/Waiting 0. Delivered 6 of 6/);
+});

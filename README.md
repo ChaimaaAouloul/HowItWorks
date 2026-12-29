@@ -90,6 +90,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Machines | [Balancing a lever](https://chaimaaaouloul.github.io/HowItWorks/#lever?p=3&at=0.94) · Move a smaller force until it balances a larger one |
 | Technology | [Capacitive touchscreens](https://chaimaaaouloul.github.io/HowItWorks/#touchscreen?p=6&at=0.4) · Tap the grid and find the column with a smaller signal |
 | Technology | [Gyroscopes in phones](https://chaimaaaouloul.github.io/HowItWorks/#gyroscope?p=90&at=0.91) · Reverse the sideways motion of a vibrating mass |
+| Technology | [Internet packet queues](https://chaimaaaouloul.github.io/HowItWorks/#packets?p=4&at=0.43) · Compare the arrival and forwarding of six packets |
 | Human body | [How platelets plug a cut](https://chaimaaaouloul.github.io/HowItWorks/#clot?p=66&at=0.94) · See platelets cluster and fibrin form a mesh |
 | Infrastructure | [Stormwater detention basins](https://chaimaaaouloul.github.io/HowItWorks/#detention?p=50&at=0.46) · Store runoff and let it drain through a flow-limited outlet |
 | Physics | [Images through a converging lens](https://chaimaaaouloul.github.io/HowItWorks/#lens?p=4&at=0.9) · Trace rays from an object to its real or virtual image |

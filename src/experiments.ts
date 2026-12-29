@@ -5,6 +5,15 @@ type Experiment = {
 };
 
 export const experiments: Partial<Record<string, Experiment>> = {
+  packets: {
+    question: "When do packets have to wait?",
+    time: 0.43,
+    cases: [
+      ["4 Mb/s", 4],
+      ["8 Mb/s", 8],
+      ["12 Mb/s", 12],
+    ],
+  },
   lever: {
     question: "Where does the smaller force balance the larger one?",
     time: 0.94,

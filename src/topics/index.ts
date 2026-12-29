@@ -44,6 +44,7 @@ import { bike } from "./bike";
 import { battery } from "./battery";
 import { touchscreen } from "./touchscreen";
 import { gyroscope } from "./gyroscope";
+import { packets } from "./packets";
 import { orbit } from "./orbit";
 import { circuit } from "./circuit";
 import { lift } from "./lift";
@@ -85,6 +86,7 @@ export const topics = [
   battery,
   touchscreen,
   gyroscope,
+  packets,
   bike,
   buoyancy,
   friction,
