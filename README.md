@@ -76,6 +76,7 @@ What happens to a turbine when the river stops flowing? Why do astronauts float 
 | Everyday objects | [Ballpoint pens](https://chaimaaaouloul.github.io/HowItWorks/#pen) · Compare tip diameters |
 | Manufacturing | [Baking bread](https://chaimaaaouloul.github.io/HowItWorks/#bread?p=7) · Track a gas pocket through oven spring |
 | Human body | [Digesting starch](https://chaimaaaouloul.github.io/HowItWorks/#digestion?p=4) · Follow a sugar unit from starch to the bloodstream |
+| Human body | [Kidney filtration](https://chaimaaaouloul.github.io/HowItWorks/#kidney?p=2&at=0.7) · Follow water back to the bloodstream |
 | Human body | [How the eye focuses](https://chaimaaaouloul.github.io/HowItWorks/#vision?p=25) · See the lens change shape to bring near objects into focus |
 | Machines | [Washing machine spin cycle](https://chaimaaaouloul.github.io/HowItWorks/#washer?p=800) · Follow water from the spinning drum through a hole to the drain |
 | Infrastructure | [Electrical transformers](https://chaimaaaouloul.github.io/HowItWorks/#transformer?p=12&at=0.25) · Compare input and output voltages as the number of turns changes |

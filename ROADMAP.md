@@ -9,6 +9,7 @@
 - Raise a boat by filling a canal lock chamber from the upper canal.
 - Compare water pressure at different depths and along a level pipe.
 - Trace a glucose unit from a starch fragment through the intestinal lining.
+- Follow a red blood cell and two possible paths for filtered water through the kidney.
 - Focus the eye on near objects by increasing its optical power.
 - Follow water from the perforated drum of a washing machine to its drain.
 - Compare melting, cooling and controlled reheating of dark chocolate.
@@ -54,7 +55,7 @@
 | Machines | How does an escapement regulate a pendulum clock? |
 | Transportation | How does a helicopter control lift? |
 | Technology | How does a microphone signal become digital audio? |
-| Human body | How do the kidneys filter blood? |
+| Human body | How does a nerve cell send an electrical impulse? |
 | Nature | How do meanders grow and form oxbow lakes? |
 | Space | How does the Sun make light? |
 | Physics | Why does static charge attract a neutral object? |

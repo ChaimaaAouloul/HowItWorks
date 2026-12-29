@@ -5,6 +5,15 @@ type Experiment = {
 };
 
 export const experiments: Partial<Record<string, Experiment>> = {
+  kidney: {
+    question: "Where does each tracer end up?",
+    time: 0.96,
+    cases: [
+      ["Red blood cell", 1],
+      ["Water A", 2],
+      ["Water B", 3],
+    ],
+  },
   gps: {
     question: "How does a clock offset change the measured distance?",
     time: 0.93,

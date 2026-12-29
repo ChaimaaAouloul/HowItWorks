@@ -1596,3 +1596,19 @@ test("GPS clock offsets change the measured range after signal arrival", async (
   await page.getByRole("button", { name: "On time", exact: true }).click();
   await expect(svg).toHaveAccessibleDescription(/Range error 0 meters/);
 });
+
+test("kidney filter keeps cells in blood while filtered water has two possible paths", async ({
+  page,
+}) => {
+  await page.goto("./#kidney?p=1&at=0.49");
+  const svg = page.locator(".stage svg");
+  await expect(svg).toHaveAccessibleDescription(
+    /Red blood cell. Stays in blood/,
+  );
+  await page.locator(".parameter input").press("ArrowRight");
+  await expect(svg).toHaveAccessibleDescription(/Water A. In the tubule/);
+  await page.getByRole("button", { name: "Water A", exact: true }).click();
+  await expect(svg).toHaveAccessibleDescription(/Water A. Returns to blood/);
+  await page.getByRole("button", { name: "Water B", exact: true }).click();
+  await expect(svg).toHaveAccessibleDescription(/Water B. Leaves in urine/);
+});
