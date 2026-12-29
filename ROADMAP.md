@@ -11,6 +11,7 @@
 - Trace a glucose unit from a starch fragment through the intestinal lining.
 - Focus the eye on near objects by increasing its optical power.
 - Follow water from the perforated drum of a washing machine to its drain.
+- Move a force along a lever and compare the opposing torques.
 - Tap a sensor grid to explore how a capacitive touchscreen locates a finger.
 - See platelets bind to damaged vessel walls and fibrin reinforce a plug.
 - Compare storm inflow, stored runoff and overflow from a detention basin.

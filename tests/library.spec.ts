@@ -1328,3 +1328,22 @@ test("a tapped crossing changes the touchscreen scan and stays in sync with keyb
     page.getByRole("radio", { name: "Row 1, column 1" }),
   ).toBeChecked();
 });
+
+test("movable lever targets follow the beam and equal torques keep it level", async ({
+  page,
+}) => {
+  await page.goto("./#lever?p=4&at=0.94");
+  const svg = page.locator(".stage svg");
+  await expect(svg).toHaveAccessibleDescription(/Right down/);
+  await page.getByRole("radio", { name: "Position at 1 m" }).click();
+  await expect(svg).toHaveAccessibleDescription(/Left down/);
+  await page.getByRole("radio", { name: "Position at 2 m" }).click();
+  await expect(svg).toHaveAccessibleDescription(
+    /Left torque 200 newton-meters. Right torque 200 newton-meters. Balanced/,
+  );
+  await page.locator(".steps button").first().click();
+  await page.locator(".parameter input").press("End");
+  await expect(svg).toHaveAccessibleDescription(
+    /Right torque 400 newton-meters. Beam held level/,
+  );
+});

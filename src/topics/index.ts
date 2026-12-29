@@ -43,6 +43,7 @@ import { battery } from "./battery";
 import { touchscreen } from "./touchscreen";
 import { circuit } from "./circuit";
 import { lift } from "./lift";
+import { lever } from "./lever";
 import { photosynthesis } from "./photosynthesis";
 import { seasons } from "./seasons";
 import { heart } from "./heart";
@@ -73,6 +74,7 @@ export const topics = [
   seasons,
   photosynthesis,
   lift,
+  lever,
   circuit,
   battery,
   touchscreen,

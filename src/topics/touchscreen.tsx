@@ -51,7 +51,7 @@ export const touchscreen: Topic = {
   ],
   stepTimes: [0.12, 0.4, 0.9],
   parameter: ["Finger position", 1, 12, 6, ""],
-  targets: grid,
+  targets: () => grid,
   fact: "Touchscreen electrodes can be made of a transparent conductor such as indium tin oxide, so you see the display beneath them.",
   detail:
     "In this mutual-capacitance example, a nearby conductive finger reduces the coupling between a transmit electrode and a receive electrode. The bars show relative signals for the active row. The final frame recalls the row with the drop. This diagram uses one idealized touch at a time and exaggerated, uncalibrated changes. Real touch controllers sample many intersections and can estimate positions between them.",

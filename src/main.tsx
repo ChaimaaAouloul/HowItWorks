@@ -389,7 +389,7 @@ function Player({
             <Art lesson={item} t={time} p={value} active={active} />
             {item.targets && (
               <div role="radiogroup" aria-label={label}>
-                {item.targets.map((target) => (
+                {item.targets(time, value).map((target) => (
                   <input
                     key={target.value}
                     type="radio"
