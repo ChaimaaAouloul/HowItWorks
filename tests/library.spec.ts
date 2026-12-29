@@ -1369,3 +1369,24 @@ test("tempering melts less stable crystals while excessive reheating also melts 
     /36.0 degrees Celsius. Lower-melting crystals absent. Form V seeds absent/,
   );
 });
+
+test("fact card export reports a failed PNG encode and supports retry", async ({
+  page,
+}) => {
+  await page.goto("./#gears");
+  await page.evaluate(() => {
+    const encode = HTMLCanvasElement.prototype.toBlob;
+    HTMLCanvasElement.prototype.toBlob = function (callback) {
+      HTMLCanvasElement.prototype.toBlob = encode;
+      callback(null);
+    };
+  });
+  const button = page.getByRole("button", { name: "Fact card" });
+  await button.click();
+  await expect(page.locator(".actions [role=status]")).toContainText(
+    "Export failed",
+  );
+  const pending = page.waitForEvent("download");
+  await button.click();
+  expect((await pending).suggestedFilename()).toBe("gears-fact.png");
+});

@@ -59,9 +59,11 @@ export async function downloadCard(item: Lesson, svg: SVGElement) {
   ctx.font = "bold 34px sans-serif";
   ctx.fillStyle = item.color;
   ctx.fillText("HowItWorks   /   " + item.category, 74, 1495);
-  canvas.toBlob((blob) => {
-    if (blob) save(blob, item.id + "-fact.png");
-  });
+  const image = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve),
+  );
+  if (!image) throw new Error("Could not encode fact card");
+  save(image, item.id + "-fact.png");
 }
 
 export async function downloadAnimation(
@@ -78,9 +80,15 @@ export async function downloadAnimation(
   const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
   ctx.scale(0.4, 0.4);
   const gif = GIFEncoder();
+  const frameCount = 72;
+  // GIF stores centiseconds. Round cumulative timestamps to avoid timing drift.
+  const frameTime = (frame: number) =>
+    10 * Math.round((1200 * frame) / (frameCount * speed));
   try {
-    for (let frame = 0; frame < 72; frame++) {
-      flushSync(() => root.render(<Art lesson={item} p={p} t={frame / 72} />));
+    for (let frame = 0; frame < frameCount; frame++) {
+      flushSync(() =>
+        root.render(<Art lesson={item} p={p} t={frame / frameCount} />),
+      );
       ctx.fillStyle = item.color;
       ctx.fillRect(0, 0, 1260, 840);
       ctx.drawImage(
@@ -94,7 +102,7 @@ export async function downloadAnimation(
       const palette = quantize(data, 96);
       gif.writeFrame(applyPalette(data, palette), 504, 336, {
         palette,
-        delay: 12000 / 72 / speed,
+        delay: frameTime(frame + 1) - frameTime(frame),
       });
     }
     gif.finish();
