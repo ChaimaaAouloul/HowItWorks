@@ -1578,3 +1578,21 @@ test("comparison results follow keyboard choices and clear on playback", async (
   await page.getByRole("button", { name: "Play", exact: true }).click();
   await expect(result).toBeEmpty();
 });
+
+test("GPS clock offsets change the measured range after signal arrival", async ({
+  page,
+}) => {
+  await page.goto("./#gps?p=1&at=0.24");
+  const svg = page.locator(".stage svg");
+  await expect(svg).toHaveAccessibleDescription(/Signal in flight/);
+  await page.locator(".steps button").last().click();
+  await expect(svg).toHaveAccessibleDescription(
+    /True travel time 67.380 milliseconds. Measured time 67.381 milliseconds. Range error 300 meters/,
+  );
+  await page.getByRole("button", { name: "1 µs behind" }).click();
+  await expect(svg).toHaveAccessibleDescription(
+    /Measured time 67.379 milliseconds. Range error -300 meters/,
+  );
+  await page.getByRole("button", { name: "On time", exact: true }).click();
+  await expect(svg).toHaveAccessibleDescription(/Range error 0 meters/);
+});

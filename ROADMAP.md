@@ -19,6 +19,7 @@
 - Tap a sensor grid to explore how a capacitive touchscreen locates a finger.
 - Trace how rotation deflects a vibrating mass in a phone gyroscope.
 - Follow six packets through a store-and-forward router and compare waiting times.
+- Compare the GPS range errors from fast, slow and synchronized receiver clocks.
 - See platelets bind to damaged vessel walls and fibrin reinforce a plug.
 - Compare storm inflow, stored runoff and overflow from a detention basin.
 - Trace rays through a converging lens to locate real and virtual images.
@@ -52,7 +53,7 @@
 | --- | --- |
 | Machines | How does an escapement regulate a pendulum clock? |
 | Transportation | How does a helicopter control lift? |
-| Technology | How does a GPS receiver use signal travel times? |
+| Technology | How does a microphone signal become digital audio? |
 | Human body | How do the kidneys filter blood? |
 | Nature | How do meanders grow and form oxbow lakes? |
 | Space | How does the Sun make light? |

@@ -5,6 +5,15 @@ type Experiment = {
 };
 
 export const experiments: Partial<Record<string, Experiment>> = {
+  gps: {
+    question: "How does a clock offset change the measured distance?",
+    time: 0.93,
+    cases: [
+      ["1 µs behind", -1],
+      ["On time", 0],
+      ["1 µs ahead", 1],
+    ],
+  },
   orbit: {
     question: "Which satellite goes farther around Earth in the same time?",
     time: 0.45,
